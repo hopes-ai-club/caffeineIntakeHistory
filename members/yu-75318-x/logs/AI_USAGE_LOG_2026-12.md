@@ -17,13 +17,14 @@
 | 工程 | 調査／設計／実装／テスト／文書化 |
 | ツール | Codex、Figma MCP、Playwright、axe-core |
 | タスク概要 | Issue #39の外観をFigmaで設計し、6画面のライト／ダーク比較資料（61パターン・122フレーム）とデザインガイドを追加した。端末設定への追従、アプリ内での手動切り替え、選択の保存と初回描画前の復元を実装した。外観メニューのアイコンを `lucide-react` に置き換え、警告とエラーの配色、プリセットの折り返し、残量グラフのラベルとマーカーを調整した。監査で要確認となったクイック追加、履歴の表示期間、統計の表示期間を名前付きグループに変更した。 |
-| 採用状況 | 採用。デザイン資料、実装、操作グループの修正を3件のコミットに分け、PRに反映した。AI活用ログはPR作成後に追加した。 |
+| 採用状況 | 採用。デザイン資料、実装、操作グループの修正を3件のコミットに分け、PRに反映した。AI活用ログはPR作成後に追加した。追加依頼で、同じ架空データを使って両テーマの4画面と2つのモーダルを撮影し、スクリーンショット12枚と受け入れ条件8項目の結果を[エビデンス](../../../docs/evidence/appearance-theme/README.md)にまとめ、PR #71の本文にも掲載した。 |
 | プロンプトの要点 | 現行画面の状態をライトとダークで比較できるFigmaとHTML資料を作成し、アプリの実装に反映する。公式Lucideパッケージを使い、WCAGに基づく自動検査とChromeのアクセシビリティツリーで検証する。 |
 | 手戻り・誤り | 監査でFigma MCPの利用上限に達したため、Figmaの書き出し資料とデザインガイドの配色値を使った。シートを開く途中の透明度を拾ったaxe-coreの結果は、アニメーション完了を待って再走査した。Turbopackは実行環境のポート制限で停止し、Webpackで本番ビルドを検証した。 |
 | 所要時間 | 未計測 |
 | 学び | デザインのコントラスト計算、実装のaxe-core走査、アクセシビリティツリーの確認を組み合わせると、色の問題と操作部品の名前・ロール・状態の問題をそれぞれ確認できる。 |
 | 実施した検証 | 27件のテストをAsia/TokyoとAmerica/New_Yorkで実行し、lint、型チェック、Webpack本番ビルド、差分チェックも通過した。Chromeで両テーマの表示、キーボード操作、設定の保存と復元を確認した。axe-coreで両テーマの18状態を再走査し、対象3か所のARIA指摘が解消したことと、グループ・ボタンの名前および期間選択状態がChromeのアクセシビリティツリーに出ることを確認した。 |
-| 未検証事項 | Safari、VoiceOver、実機PWAの起動画面・ステータスバー、Starkでの検査は未実施。体内残量カードの表示文言とアクセシブルな名前の不一致はaxe-coreの残件。 |
-| 根拠コミット | `663dfe1` — docs(intake): add appearance design guide<br>`1c6805e` — feat(intake): add light and dark appearance modes<br>`70166c9` — fix(intake): expose named control groups |
+| 追加の画面検証 | Chromeで両テーマの自動適用と再読み込み時の初回描画、ホバー・フォーカス・選択・無効・警告・エラー、標準入力欄への配色の反映、320・402・1280px幅での表示を確認した。CSSで代表14組のコントラストが該当する基準を満たし、axe-coreで両テーマ18状態のうち自動判定できた箇所のコントラスト違反は0件だった。PR本文に掲載した画像12枚のリンクも確認した。 |
+| 未検証事項 | Safari、VoiceOver、OS固有の入力ピッカーを開いた状態、実機PWAの起動画面・ステータスバー、Starkでの検査は未実施。体内残量カードの表示文言とアクセシブルな名前の不一致はaxe-coreの残件。 |
+| 根拠コミット | `663dfe1` — docs(intake): add appearance design guide<br>`1c6805e` — feat(intake): add light and dark appearance modes<br>`70166c9` — fix(intake): expose named control groups<br>`23f80c8` — docs(intake): add light and dark screenshot evidence |
 | Issue | [#39](https://github.com/hopes-ai-club/caffeineIntakeHistory/issues/39) |
 | Pull Request | [#71 — Issue #39 外観デザインガイドとライト／ダーク切り替えを追加](https://github.com/hopes-ai-club/caffeineIntakeHistory/pull/71) |
