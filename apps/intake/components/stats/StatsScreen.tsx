@@ -87,7 +87,7 @@ export default function StatsScreen() {
         <h1 className="text-size-26 font-semibold tracking-[-0.01em]">統計</h1>
       </header>
 
-      <div aria-label="統計の表示期間" className="mb-space-20 grid grid-cols-3 gap-space-4 rounded-radius-14 bg-surface-row p-space-4">
+      <div role="group" aria-label="統計の表示期間" className="mb-space-20 grid grid-cols-3 gap-space-4 rounded-radius-14 bg-surface-row p-space-4">
         {PERIODS.map((item) => {
           const active = period === item.value;
           return (

@@ -211,8 +211,12 @@ export default function HomeScreen() {
       )}
       <div className="mt-auto pt-space-14">
         {notice && (!notice.ok || !failed) && <p role={notice.ok ? "status" : "alert"} className={`mb-space-10 break-words text-size-14 ${notice.ok ? "text-text-secondary" : "text-danger"}`}>{notice.text}</p>}
-        <div aria-label="クイック追加" className="flex items-center gap-space-10 pb-[12px]">
-          <div className="flex min-w-0 flex-1 flex-wrap gap-space-8">
+        <div className="flex items-center gap-space-10 pb-[12px]">
+          <div
+            role={candidates.length > 0 ? "group" : undefined}
+            aria-label={candidates.length > 0 ? "クイック追加" : undefined}
+            className="flex min-w-0 flex-1 flex-wrap gap-space-8"
+          >
             {candidates.map(candidate => (
               <button key={candidate.presetId === null ? `manual:${candidate.name}` : `preset:${candidate.presetId}`} type="button" onClick={() => quickAdd(candidate)}
                 aria-label={`${candidate.name} ${displayMg(candidate.caffeineMg)}mgを追加`}

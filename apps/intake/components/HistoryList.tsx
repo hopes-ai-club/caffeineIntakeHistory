@@ -207,7 +207,7 @@ export default function HistoryList() {
         )}
       </header>
 
-      <div aria-label="履歴の表示期間" className="mb-space-14 grid grid-cols-3 gap-space-4 rounded-radius-14 bg-surface-row p-space-4">
+      <div role="group" aria-label="履歴の表示期間" className="mb-space-14 grid grid-cols-3 gap-space-4 rounded-radius-14 bg-surface-row p-space-4">
         {PERIODS.map((item) => {
           const active = period === item.value;
           return (
