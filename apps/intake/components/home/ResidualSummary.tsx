@@ -25,6 +25,7 @@ export default function ResidualSummary({ records, now, dailyLimitMg, triggerRef
   const y = (mg: number) => 90 - mg / maximum * 82;
   const path = points.map((point, i) => `${i ? "L" : "M"}${x(Date.parse(point.at)).toFixed(1)},${y(point.residualMg).toFixed(1)}`).join(" ");
   const inRange = now >= start && now <= end;
+  const nowX = x(now.getTime());
 
   return (
     <button ref={triggerRef} type="button" onClick={onOpen} aria-label="体内残量の詳細を開く" aria-haspopup="dialog"
@@ -36,12 +37,23 @@ export default function ResidualSummary({ records, now, dailyLimitMg, triggerRef
       <span className="mt-space-8 block font-mono text-size-34 text-accent">
         {Math.round(current).toLocaleString("ja-JP")}<span className="ml-space-6 text-size-14 text-text-tertiary">mg</span>
       </span>
-      <svg aria-hidden="true" viewBox="0 0 300 96" preserveAspectRatio="none" width="100%" height="96">
-        <defs><linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#E8913F" stopOpacity=".3" /><stop offset="100%" stopColor="#E8913F" stopOpacity="0" /></linearGradient></defs>
-        <path d={`${path} L300,96 L0,96 Z`} fill={`url(#${gradientId})`} />
-        <path d={path} fill="none" stroke="#E8913F" strokeWidth="2" strokeLinejoin="round" />
-        {inRange && <><line x1={x(now.getTime())} x2={x(now.getTime())} y1="0" y2="96" stroke="rgba(244,238,229,.22)" strokeDasharray="3 4" /><circle cx={x(now.getTime())} cy={y(current)} r="4.5" fill="#E8913F" stroke="#17130F" strokeWidth="2" /></>}
-      </svg>
+      <span aria-hidden="true" className="relative block">
+        <svg viewBox="0 0 300 96" preserveAspectRatio="none" width="100%" height="96">
+          <defs>
+            <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="var(--color-accent)" stopOpacity=".3" />
+              <stop offset="100%" stopColor="var(--color-accent)" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path d={`${path} L300,96 L0,96 Z`} fill={`url(#${gradientId})`} />
+          <path d={path} fill="none" stroke="var(--color-accent)" strokeWidth="2" strokeLinejoin="round" />
+          {inRange && <line x1={nowX} x2={nowX} y1="0" y2="96" stroke="var(--color-chart-marker)" strokeDasharray="3 4" vectorEffect="non-scaling-stroke" />}
+        </svg>
+        {inRange && (
+          <span className="absolute size-[9px] -translate-1/2 rounded-full border-[1.5px] border-surface-card bg-accent"
+            style={{ left: `${nowX / 300 * 100}%`, top: y(current) }} />
+        )}
+      </span>
       <span aria-hidden="true" className="flex justify-between font-mono text-size-11 text-text-quaternary">
         {["06", "10", "14", "18", "22", "02"].map(label => <span key={label}>{label}</span>)}
       </span>

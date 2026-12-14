@@ -105,7 +105,7 @@ export default function StatsScreen() {
       </div>
 
       {recordsBroken ? (
-        <p role="alert" className="rounded-radius-18 border border-danger bg-surface-card p-space-16 text-size-14 leading-[1.55]">
+        <p role="alert" className="rounded-radius-18 border border-danger bg-danger-soft p-space-16 text-size-14 leading-[1.55] text-danger">
           記録を読み込めませんでした。正しい統計を計算できないため、値の表示を停止しています。
         </p>
       ) : loading ? (
@@ -122,7 +122,7 @@ export default function StatsScreen() {
           </p>
 
           {settingsBroken && (
-            <p role="alert" className="rounded-radius-16 border border-danger bg-surface-card p-space-14 text-size-13 leading-[1.55]">
+            <p role="alert" className="rounded-radius-16 border border-danger bg-danger-soft p-space-14 text-size-13 leading-[1.55] text-danger">
               設定を読み込めないため、上限超過日数は表示できません。
             </p>
           )}
@@ -164,7 +164,7 @@ export default function StatsScreen() {
                     <span className="shrink-0 font-mono text-size-14">{displayMg(drink.totalMg)}<span className="text-size-11 text-text-tertiary"> mg</span></span>
                   </div>
                   <div className="mt-space-8 flex items-center gap-space-10">
-                    <div aria-hidden="true" className="h-space-4 min-w-0 flex-1 overflow-hidden rounded-radius-99 bg-text-primary/[0.09]">
+                    <div aria-hidden="true" className="h-space-4 min-w-0 flex-1 overflow-hidden rounded-radius-99 bg-chart-track">
                       <div className="h-full rounded-radius-99 bg-accent" style={{ width: `${drink.totalMg / Math.max(stats.drinks[0].totalMg, 1) * 100}%` }} />
                     </div>
                     <span className="shrink-0 font-mono text-size-11 text-text-tertiary">{drink.count}回</span>

@@ -249,7 +249,7 @@ export default function HistoryList() {
             </label>
           </div>
           {customError && <p role="alert" className="mt-space-10 text-size-12 leading-[1.45] text-danger">{customError}</p>}
-          <button type="submit" disabled={!ready} className={`mt-space-12 w-full rounded-radius-99 bg-accent px-space-14 py-space-10 text-size-13 font-semibold text-bg-base disabled:opacity-50 ${focus}`}>
+          <button type="submit" disabled={!ready} className={`mt-space-12 w-full rounded-radius-99 bg-accent px-space-14 py-space-10 text-size-13 font-semibold text-on-accent disabled:opacity-50 ${focus}`}>
             この期間を表示
           </button>
         </form>
@@ -262,7 +262,7 @@ export default function HistoryList() {
       )}
 
       {broken ? (
-        <p role="alert" className="rounded-radius-18 border border-danger bg-surface-card p-space-16 text-size-14">
+        <p role="alert" className="rounded-radius-18 border border-danger bg-danger-soft p-space-16 text-size-14 text-danger">
           記録を読み込めませんでした。データを確認できないため、削除を停止しています。再読み込みしてお試しください。
         </p>
       ) : loading ? (
@@ -283,7 +283,7 @@ export default function HistoryList() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => toggleFilter(item.key, active)}
-                      className={`max-w-full rounded-radius-99 border px-space-14 py-[11px] text-left text-size-14 ${focus} ${active ? "border-accent bg-accent-soft" : "border-text-primary/[0.09] bg-surface-chip"}`}
+                      className={`max-w-full rounded-radius-99 border px-space-14 py-[11px] text-left text-size-14 ${focus} ${active ? "border-accent bg-accent-soft" : "border-border-subtle bg-surface-chip"}`}
                     >
                       <span className="break-words">{item.name}</span>{" "}
                       <span className={`inline-block font-mono ${active ? "text-accent" : "text-text-tertiary"}`}>{item.count}回・{displayMg(item.totalMg)}mg</span>
@@ -357,7 +357,7 @@ export default function HistoryList() {
                                   type="button"
                                   disabled={!timeDraftIsValid || timeDraft === initialTime}
                                   onClick={() => saveTime(record.id)}
-                                  className={`rounded-radius-99 bg-accent px-space-14 py-space-6 text-size-13 font-semibold text-bg-base disabled:opacity-40 ${focus}`}
+                                  className={`rounded-radius-99 bg-accent px-space-14 py-space-6 text-size-13 font-semibold text-on-accent disabled:opacity-40 ${focus}`}
                                 >保存</button>
                               </div>
                             </div>
@@ -371,7 +371,7 @@ export default function HistoryList() {
                             </p>
                             <div className="flex shrink-0 items-center gap-space-8">
                               <button type="button" onClick={cancelDelete} className={`rounded-radius-5 py-space-5 text-size-13 text-text-tertiary ${focus}`}>やめる</button>
-                              <button type="button" onClick={() => confirmDelete(record.id)} className={`rounded-radius-99 bg-danger px-space-14 py-space-6 text-size-13 font-semibold text-bg-base ${focus}`}>削除する</button>
+                              <button type="button" onClick={() => confirmDelete(record.id)} className={`rounded-radius-99 bg-danger px-space-14 py-space-6 text-size-13 font-semibold text-on-danger ${focus}`}>削除する</button>
                             </div>
                           </div>
                         ) : (
@@ -390,7 +390,7 @@ export default function HistoryList() {
                             <span className="max-w-[40%] break-all text-right font-mono text-size-15">{displayMg(record.caffeineMg)}<span className="text-size-11 text-text-tertiary"> mg</span></span>
                             {editMode && (
                               <button type="button" onClick={() => requestDelete(record.id)} aria-label={`${formatTime(new Date(record.consumedAt))}の${record.name}を削除`}
-                                className={`shrink-0 rounded-radius-99 bg-danger px-space-12 py-space-6 text-size-12 font-semibold text-bg-base ${focus}`}>削除</button>
+                                className={`shrink-0 rounded-radius-99 bg-danger px-space-12 py-space-6 text-size-12 font-semibold text-on-danger ${focus}`}>削除</button>
                             )}
                           </div>
                         )}
