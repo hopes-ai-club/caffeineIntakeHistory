@@ -1,0 +1,2212 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>04 設定・外観 | カフェインログのテーマデザイン</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #2b2118; background: #fbf8f4; font: 16px / 1.55 system-ui, sans-serif; }
+    main { padding: clamp(16px, 3vw, 40px); }
+    h1 { margin: 12px 0 8px; font-size: clamp(24px, 4vw, 36px); }
+    p { margin: 0 0 12px; }
+    a { color: #753805; text-underline-offset: 0.2em; }
+    nav, .references, .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+    nav a { padding: 7px 12px; border-radius: 999px; }
+    nav a[aria-current] { background: #eddccc; font-weight: 650; }
+    .controls { margin: 18px 0 8px; }
+    select { padding: 5px 8px; color: inherit; background: #fff; font: inherit; }
+    :focus-visible { outline: 2px solid #994a08; outline-offset: 2px; }
+    .canvas { overflow: auto; max-height: 76vh; border: 1px solid #b3a194; border-radius: 12px; background: #eee7e0; }
+    .canvas > svg { display: block; width: var(--drawing-width, 2756px); height: auto; }
+    svg text[font-family="IBM Plex Sans JP"] { font-family: "IBM Plex Sans JP", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif; }
+    svg text[font-family="IBM Plex Sans"] { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    svg text[font-family="IBM Plex Mono"] { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="ライト・ダーク比較の画面">
+      <a href="01-today.html">01 今日</a>
+      <a href="02-history.html">02 履歴</a>
+      <a href="03-stats.html">03 統計</a>
+      <a href="04-settings.html" aria-current="page">04 設定・外観</a>
+      <a href="05-intake-form.html">05 記録フォーム</a>
+      <a href="06-residual.html">06 体内残量</a>
+    </nav>
+    <h1>04 設定・外観</h1>
+    <p>左がライト、右がダークです。16フレームを同じ画面状態で比較できます。</p>
+    <p class="references">
+      <a href="https://www.figma.com/design/E0hMgoEVC6bq9w9vWAq7YU?node-id=4-1822">Figmaでレイヤーを見る</a>
+      <a href="https://www.figma.com/proto/E0hMgoEVC6bq9w9vWAq7YU/%E3%82%AB%E3%83%95%E3%82%A7%E3%82%A4%E3%83%B3%E3%83%AD%E3%82%B0-%C2%B7-Issue-39-%C2%B7-%E3%83%A9%E3%82%A4%E3%83%88%EF%BC%8F%E3%83%80%E3%83%BC%E3%82%AF?node-id=4-1826&amp;p=f&amp;t=nnBt3tJshQutSgx8-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=4%3A1826&amp;show-proto-sidebar=1">外観切り替えプロトタイプ</a>
+      <a href="https://github.com/hopes-ai-club/caffeineIntakeHistory/issues/39">Issue #39</a>
+    </p>
+    <div class="controls">
+      <label for="handoff-zoom">表示倍率</label>
+      <select id="handoff-zoom">
+        <option value="fit">全体表示</option>
+        <option value="0.75">75%</option>
+        <option value="1" selected>100%</option>
+      </select>
+      <span>上下左右にスクロールできます。</span>
+    </div>
+    <div class="canvas" id="handoff-canvas" tabindex="0" role="region" aria-label="04 設定・外観の比較">
+<svg width="2756" height="3112" viewBox="0 0 2756 3112" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="04 設定・外観">
+<path d="M40 42C40 40.8955 40.8954 40 42 40H2714C2715.1 40 2716 40.8954 2716 42V3070C2716 3071.1 2715.1 3072 2714 3072H42C40.8954 3072 40 3071.1 40 3070V42Z" fill="#E6DDD4"/>
+<path d="M42 40V41H2714V40V39H42V40ZM2716 42H2715V3070H2716H2717V42H2716ZM2714 3072V3071H42V3072V3073H2714V3072ZM40 3070H41V42H40H39V3070H40ZM42 3072V3071C41.4477 3071 41 3070.55 41 3070H40H39C39 3071.66 40.3431 3073 42 3073V3072ZM2716 3070H2715C2715 3070.55 2714.55 3071 2714 3071V3072V3073C2715.66 3073 2717 3071.66 2717 3070H2716ZM2714 40V41C2714.55 41 2715 41.4477 2715 42H2716H2717C2717 40.3431 2715.66 39 2714 39V40ZM42 40V39C40.3431 39 39 40.3432 39 42H40H41C41 41.4477 41.4477 41 42 41V40Z" fill="black" fill-opacity="0.1"/>
+<text id="04 設定・外観_2" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="32" font-weight="600" letter-spacing="0em"><tspan x="64" y="89.92">04 &#x8a2d;&#x5b9a;&#x30fb;&#x5916;&#x89b3;</tspan></text>
+<text id="左  LIGHT  /  右  DARK　・　402 px" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="13" font-weight="500" letter-spacing="0em"><tspan x="66" y="114.03">&#x5de6;  LIGHT  /  &#x53f3;  DARK&#x3000;&#x30fb;&#x3000;402 px</tspan></text>
+<text id="設定 · 外観メニューを閉じた状態" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="16" font-weight="600" letter-spacing="0em"><tspan x="64" y="154.96">&#x8a2d;&#x5b9a; &#xb7; &#x5916;&#x89b3;&#x30e1;&#x30cb;&#x30e5;&#x30fc;&#x3092;&#x9589;&#x3058;&#x305f;&#x72b6;&#x614b;</tspan></text>
+<g id="設定 · 外観メニューを閉じた状態 / Light">
+<rect width="402" height="874" transform="translate(64 170)" fill="#FBF8F4"/>
+<g id="画面コンテンツ" clip-path="url(#clip0_0_1)">
+<text id="設定" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="26" font-weight="600" letter-spacing="0em"><tspan x="84" y="257.56">&#x8a2d;&#x5b9a;</tspan></text>
+<g id="設定カード">
+<path d="M106 283.5H424C435.874 283.5 445.5 293.126 445.5 305V500.5C445.5 512.374 435.874 522 424 522H106C94.1259 522 84.5 512.374 84.5 500.5V305C84.5 293.126 94.1259 283.5 106 283.5Z" fill="white"/>
+<path d="M106 283.5H424C435.874 283.5 445.5 293.126 445.5 305V500.5C445.5 512.374 435.874 522 424 522H106C94.1259 522 84.5 512.374 84.5 500.5V305C84.5 293.126 94.1259 283.5 106 283.5Z" stroke="#DCCFC3"/>
+<g id="就寝時刻" clip-path="url(#clip1_0_1)">
+<text id="就寝時刻_2" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="101" y="316.15">&#x5c31;&#x5bdd;&#x6642;&#x523b;</tspan></text>
+<g id="就寝時刻の入力" clip-path="url(#clip2_0_1)">
+<text id="23:00" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="16" letter-spacing="0em"><tspan x="361" y="317.5">23:00</tspan></text>
+<g id="Icon / clock">
+<path id="Vector" d="M429.667 311.5C429.667 315.182 426.682 318.167 423 318.167C419.318 318.167 416.333 315.182 416.333 311.5C416.333 307.818 419.318 304.833 423 304.833C426.682 304.833 429.667 307.818 429.667 311.5Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_2" d="M423 307.5V311.5H425.667" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+</g>
+</g>
+<rect id="区切り線" x="101" y="337" width="330" height="1" fill="#DCCFC3"/>
+<g id="半減期モデル" clip-path="url(#clip3_0_1)">
+<text id="半減期モデル_2" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="101" y="368.65">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;</tspan></text>
+<text id="固定 5.0h" fill="#75685C" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="16" letter-spacing="0em"><tspan x="360" y="368.96">&#x56fa;&#x5b9a; 5.0h</tspan></text>
+</g>
+<rect id="区切り線_2" x="101" y="390" width="330" height="1" fill="#DCCFC3"/>
+<g id="1日の摂取上限" clip-path="url(#clip4_0_1)">
+<text id="1日の摂取上限_2" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="101" y="423.4">1&#x65e5;&#x306e;&#x6442;&#x53d6;&#x4e0a;&#x9650;</tspan></text>
+<g id="上限値" clip-path="url(#clip5_0_1)">
+<g id="数値入力" clip-path="url(#clip6_0_1)">
+<text id="400" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="17" letter-spacing="0em"><tspan x="378" y="422.375">400</tspan></text>
+<rect id="入力の下線" x="349" y="431" width="60" height="1.5" fill="#994A08"/>
+</g>
+<text id="mg" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="13" letter-spacing="0em"><tspan x="415" y="423.625">mg</tspan></text>
+</g>
+</g>
+<rect id="区切り線_3" x="101" y="446.5" width="330" height="1" fill="#DCCFC3"/>
+<g id="外観の設定" clip-path="url(#clip7_0_1)">
+<text id="外観" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="101" y="488.15">&#x5916;&#x89b3;</tspan></text>
+<g id="外観メニューボタン">
+<path d="M331 462H409C420.874 462 430.5 471.626 430.5 483.5C430.5 495.374 420.874 505 409 505H331C319.126 505 309.5 495.374 309.5 483.5C309.5 471.626 319.126 462 331 462Z" fill="white"/>
+<path d="M331 462H409C420.874 462 430.5 471.626 430.5 483.5C430.5 495.374 420.874 505 409 505H331C319.126 505 309.5 495.374 309.5 483.5C309.5 471.626 319.126 462 331 462Z" stroke="#897769"/>
+<g id="Icon / sun">
+<path id="Vector_3" d="M337.333 483.5C337.333 485.341 335.841 486.833 334 486.833C332.159 486.833 330.667 485.341 330.667 483.5C330.667 481.659 332.159 480.167 334 480.167C335.841 480.167 337.333 481.659 337.333 483.5Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_4" d="M334 475.167V476.833" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_5" d="M334 490.167V491.833" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_6" d="M328.108 477.608L329.283 478.783" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_7" d="M338.717 488.217L339.892 489.392" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_8" d="M325.667 483.5H327.333" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_9" d="M340.667 483.5H342.333" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_10" d="M329.283 488.217L328.108 489.392" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_11" d="M339.892 477.608L338.717 478.783" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+<text id="ライト" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="352" y="487.84">&#x30e9;&#x30a4;&#x30c8;</tspan></text>
+<g id="Icon / chevron-down">
+<path id="Vector_12" d="M406 481.5L410 485.5L414 481.5" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+</g>
+</g>
+</g>
+<text id="半減期モデルは要件どおりの固定値のため変更できません。" fill="#75685C" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="12" letter-spacing="0em"><tspan x="84" y="549.22">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;&#x306f;&#x8981;&#x4ef6;&#x3069;&#x304a;&#x308a;&#x306e;&#x56fa;&#x5b9a;&#x5024;&#x306e;&#x305f;&#x3081;&#x5909;&#x66f4;&#x3067;&#x304d;&#x307e;&#x305b;&#x3093;&#x3002;</tspan></text>
+</g>
+<g id="画面下部" clip-path="url(#clip8_0_1)">
+<g id="メインナビゲーション">
+<rect id="区切り線_4" x="84" y="970" width="362" height="1" fill="#DCCFC3"/>
+<g id="タブ">
+<g id="タブ / 今日">
+<mask id="stroke0_0_1" fill="white">
+<path d="M120 988C120 985.239 122.239 983 125 983H133C135.761 983 138 985.239 138 988V996C138 998.761 135.761 1001 133 1001H125C122.239 1001 120 998.761 120 996V988Z"/>
+</mask>
+<path id="タブ記号" d="M125 1001H133C135.761 1001 138 998.761 138 996V988C138 985.239 135.761 983 133 983H125C122.239 983 120 985.239 120 988V996C120 998.761 122.239 1001 125 1001Z" stroke-width="3" stroke="#897769" mask="url(#stroke0_0_1)"/>
+<text id="今日" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="118" y="1016.91">&#x4eca;&#x65e5;</tspan></text>
+</g>
+<g id="タブ / 履歴">
+<mask id="stroke1_0_1" fill="white">
+<path d="M210 988C210 985.239 212.239 983 215 983H223C225.761 983 228 985.239 228 988V996C228 998.761 225.761 1001 223 1001H215C212.239 1001 210 998.761 210 996V988Z"/>
+</mask>
+<path id="タブ記号_2" d="M215 1001H223C225.761 1001 228 998.761 228 996V988C228 985.239 225.761 983 223 983H215C212.239 983 210 985.239 210 988V996C210 998.761 212.239 1001 215 1001Z" stroke-width="3" stroke="#897769" mask="url(#stroke1_0_1)"/>
+<text id="履歴" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="208" y="1016.91">&#x5c65;&#x6b74;</tspan></text>
+</g>
+<g id="タブ / 統計">
+<circle id="タブ記号_3" cx="309" cy="992" r="8.25" stroke-width="1.5" stroke="#897769"/>
+<text id="統計" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="298" y="1016.91">&#x7d71;&#x8a08;</tspan></text>
+</g>
+<g id="タブ / 設定">
+<circle id="タブ記号_4" cx="399" cy="992" r="9" fill="#994A08"/>
+<text id="設定_2" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" font-weight="600" letter-spacing="0em"><tspan x="388" y="1016.91">&#x8a2d;&#x5b9a;</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<rect id="操作範囲 / 今日" x="84" y="970" width="90" height="55" fill="white" fill-opacity="0.01"/>
+<rect id="操作範囲 / 履歴" x="174" y="970" width="90" height="55" fill="white" fill-opacity="0.01"/>
+<rect id="操作範囲 / 統計" x="264" y="970" width="90" height="55" fill="white" fill-opacity="0.01"/>
+</g>
+<g id="設定 · 外観メニューを閉じた状態 / Dark">
+<rect width="402" height="874" transform="translate(488 170)" fill="#17130F"/>
+<g id="画面コンテンツ_2" clip-path="url(#clip9_0_1)">
+<text id="設定_3" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="26" font-weight="600" letter-spacing="0em"><tspan x="508" y="257.56">&#x8a2d;&#x5b9a;</tspan></text>
+<g id="設定カード_2">
+<path d="M530 283.5H848C859.874 283.5 869.5 293.126 869.5 305V500.5C869.5 512.374 859.874 522 848 522H530C518.126 522 508.5 512.374 508.5 500.5V305C508.5 293.126 518.126 283.5 530 283.5Z" fill="#221C16"/>
+<path d="M530 283.5H848C859.874 283.5 869.5 293.126 869.5 305V500.5C869.5 512.374 859.874 522 848 522H530C518.126 522 508.5 512.374 508.5 500.5V305C508.5 293.126 518.126 283.5 530 283.5Z" stroke="#3B3128"/>
+<g id="就寝時刻_3" clip-path="url(#clip10_0_1)">
+<text id="就寝時刻_4" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="525" y="316.15">&#x5c31;&#x5bdd;&#x6642;&#x523b;</tspan></text>
+<g id="就寝時刻の入力_2" clip-path="url(#clip11_0_1)">
+<text id="23:00_2" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="16" letter-spacing="0em"><tspan x="785" y="317.5">23:00</tspan></text>
+<g id="Icon / clock_2">
+<path id="Vector_13" d="M853.667 311.5C853.667 315.182 850.682 318.167 847 318.167C843.318 318.167 840.333 315.182 840.333 311.5C840.333 307.818 843.318 304.833 847 304.833C850.682 304.833 853.667 307.818 853.667 311.5Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_14" d="M847 307.5V311.5H849.667" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+</g>
+</g>
+<rect id="区切り線_5" x="525" y="337" width="330" height="1" fill="#3B3128"/>
+<g id="半減期モデル_3" clip-path="url(#clip12_0_1)">
+<text id="半減期モデル_4" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="525" y="368.65">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;</tspan></text>
+<text id="固定 5.0h_2" fill="#9B8D80" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="16" letter-spacing="0em"><tspan x="784" y="368.96">&#x56fa;&#x5b9a; 5.0h</tspan></text>
+</g>
+<rect id="区切り線_6" x="525" y="390" width="330" height="1" fill="#3B3128"/>
+<g id="1日の摂取上限_3" clip-path="url(#clip13_0_1)">
+<text id="1日の摂取上限_4" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="525" y="423.4">1&#x65e5;&#x306e;&#x6442;&#x53d6;&#x4e0a;&#x9650;</tspan></text>
+<g id="上限値_2" clip-path="url(#clip14_0_1)">
+<g id="数値入力_2" clip-path="url(#clip15_0_1)">
+<text id="400_2" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="17" letter-spacing="0em"><tspan x="802" y="422.375">400</tspan></text>
+<rect id="入力の下線_2" x="773" y="431" width="60" height="1.5" fill="#E8913F"/>
+</g>
+<text id="mg_2" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="13" letter-spacing="0em"><tspan x="839" y="423.625">mg</tspan></text>
+</g>
+</g>
+<rect id="区切り線_7" x="525" y="446.5" width="330" height="1" fill="#3B3128"/>
+<g id="外観の設定_2" clip-path="url(#clip16_0_1)">
+<text id="外観_2" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="525" y="488.15">&#x5916;&#x89b3;</tspan></text>
+<g id="外観メニューボタン_2">
+<path d="M755 462H833C844.874 462 854.5 471.626 854.5 483.5C854.5 495.374 844.874 505 833 505H755C743.126 505 733.5 495.374 733.5 483.5C733.5 471.626 743.126 462 755 462Z" fill="#221C16"/>
+<path d="M755 462H833C844.874 462 854.5 471.626 854.5 483.5C854.5 495.374 844.874 505 833 505H755C743.126 505 733.5 495.374 733.5 483.5C733.5 471.626 743.126 462 755 462Z" stroke="#827367"/>
+<g id="Icon / moon">
+<path id="Vector_15" d="M765.487 483.905C765.409 485.352 764.914 486.745 764.061 487.916C763.208 489.087 762.034 489.986 760.681 490.505C759.328 491.023 757.853 491.138 756.436 490.836C755.019 490.535 753.72 489.829 752.695 488.804C751.671 487.78 750.965 486.481 750.663 485.063C750.361 483.646 750.476 482.172 750.994 480.819C751.512 479.466 752.411 478.292 753.582 477.439C754.753 476.586 756.146 476.09 757.593 476.012C757.931 475.993 758.107 476.395 757.928 476.681C757.329 477.64 757.072 478.773 757.2 479.897C757.328 481.02 757.833 482.067 758.633 482.866C759.432 483.666 760.479 484.171 761.602 484.299C762.726 484.427 763.859 484.17 764.818 483.571C765.105 483.392 765.506 483.567 765.487 483.905Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+<text id="ダーク" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="776" y="487.84">&#x30c0;&#x30fc;&#x30af;</tspan></text>
+<g id="Icon / chevron-down_2">
+<path id="Vector_16" d="M830 481.5L834 485.5L838 481.5" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+</g>
+</g>
+</g>
+<text id="半減期モデルは要件どおりの固定値のため変更できません。_2" fill="#9B8D80" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="12" letter-spacing="0em"><tspan x="508" y="549.22">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;&#x306f;&#x8981;&#x4ef6;&#x3069;&#x304a;&#x308a;&#x306e;&#x56fa;&#x5b9a;&#x5024;&#x306e;&#x305f;&#x3081;&#x5909;&#x66f4;&#x3067;&#x304d;&#x307e;&#x305b;&#x3093;&#x3002;</tspan></text>
+</g>
+<g id="画面下部_2" clip-path="url(#clip17_0_1)">
+<g id="メインナビゲーション_2">
+<rect id="区切り線_8" x="508" y="970" width="362" height="1" fill="#3B3128"/>
+<g id="タブ_2">
+<g id="タブ / 今日_2">
+<mask id="stroke2_0_1" fill="white">
+<path d="M544 988C544 985.239 546.239 983 549 983H557C559.761 983 562 985.239 562 988V996C562 998.761 559.761 1001 557 1001H549C546.239 1001 544 998.761 544 996V988Z"/>
+</mask>
+<path id="タブ記号_5" d="M549 1001H557C559.761 1001 562 998.761 562 996V988C562 985.239 559.761 983 557 983H549C546.239 983 544 985.239 544 988V996C544 998.761 546.239 1001 549 1001Z" stroke-width="3" stroke="#827367" mask="url(#stroke2_0_1)"/>
+<text id="今日_2" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="542" y="1016.91">&#x4eca;&#x65e5;</tspan></text>
+</g>
+<g id="タブ / 履歴_2">
+<mask id="stroke3_0_1" fill="white">
+<path d="M634 988C634 985.239 636.239 983 639 983H647C649.761 983 652 985.239 652 988V996C652 998.761 649.761 1001 647 1001H639C636.239 1001 634 998.761 634 996V988Z"/>
+</mask>
+<path id="タブ記号_6" d="M639 1001H647C649.761 1001 652 998.761 652 996V988C652 985.239 649.761 983 647 983H639C636.239 983 634 985.239 634 988V996C634 998.761 636.239 1001 639 1001Z" stroke-width="3" stroke="#827367" mask="url(#stroke3_0_1)"/>
+<text id="履歴_2" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="632" y="1016.91">&#x5c65;&#x6b74;</tspan></text>
+</g>
+<g id="タブ / 統計_2">
+<circle id="タブ記号_7" cx="733" cy="992" r="8.25" stroke-width="1.5" stroke="#827367"/>
+<text id="統計_2" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="722" y="1016.91">&#x7d71;&#x8a08;</tspan></text>
+</g>
+<g id="タブ / 設定_2">
+<circle id="タブ記号_8" cx="823" cy="992" r="9" fill="#E8913F"/>
+<text id="設定_4" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" font-weight="600" letter-spacing="0em"><tspan x="812" y="1016.91">&#x8a2d;&#x5b9a;</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<rect id="操作範囲 / 今日_2" x="508" y="970" width="90" height="55" fill="white" fill-opacity="0.01"/>
+<rect id="操作範囲 / 履歴_2" x="598" y="970" width="90" height="55" fill="white" fill-opacity="0.01"/>
+<rect id="操作範囲 / 統計_2" x="688" y="970" width="90" height="55" fill="white" fill-opacity="0.01"/>
+</g>
+<text id="設定 · 外観メニューを開いた状態" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="16" font-weight="600" letter-spacing="0em"><tspan x="956" y="154.96">&#x8a2d;&#x5b9a; &#xb7; &#x5916;&#x89b3;&#x30e1;&#x30cb;&#x30e5;&#x30fc;&#x3092;&#x958b;&#x3044;&#x305f;&#x72b6;&#x614b;</tspan></text>
+<g id="設定 · 外観メニューを開いた状態 / Light">
+<rect width="402" height="874" transform="translate(956 170)" fill="#FBF8F4"/>
+<g id="画面コンテンツ_3" clip-path="url(#clip18_0_1)">
+<text id="設定_5" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="26" font-weight="600" letter-spacing="0em"><tspan x="976" y="257.56">&#x8a2d;&#x5b9a;</tspan></text>
+<g id="設定カード_3">
+<path d="M998 283.5H1316C1327.87 283.5 1337.5 293.126 1337.5 305V500.5C1337.5 512.374 1327.87 522 1316 522H998C986.126 522 976.5 512.374 976.5 500.5V305C976.5 293.126 986.126 283.5 998 283.5Z" fill="white"/>
+<path d="M998 283.5H1316C1327.87 283.5 1337.5 293.126 1337.5 305V500.5C1337.5 512.374 1327.87 522 1316 522H998C986.126 522 976.5 512.374 976.5 500.5V305C976.5 293.126 986.126 283.5 998 283.5Z" stroke="#DCCFC3"/>
+<g id="就寝時刻_5" clip-path="url(#clip19_0_1)">
+<text id="就寝時刻_6" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="993" y="316.15">&#x5c31;&#x5bdd;&#x6642;&#x523b;</tspan></text>
+<g id="就寝時刻の入力_3" clip-path="url(#clip20_0_1)">
+<text id="23:00_3" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="16" letter-spacing="0em"><tspan x="1253" y="317.5">23:00</tspan></text>
+<g id="Icon / clock_3">
+<path id="Vector_17" d="M1321.67 311.5C1321.67 315.182 1318.68 318.167 1315 318.167C1311.32 318.167 1308.33 315.182 1308.33 311.5C1308.33 307.818 1311.32 304.833 1315 304.833C1318.68 304.833 1321.67 307.818 1321.67 311.5Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_18" d="M1315 307.5V311.5H1317.67" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+</g>
+</g>
+<rect id="区切り線_9" x="993" y="337" width="330" height="1" fill="#DCCFC3"/>
+<g id="半減期モデル_5" clip-path="url(#clip21_0_1)">
+<text id="半減期モデル_6" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="993" y="368.65">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;</tspan></text>
+<text id="固定 5.0h_3" fill="#75685C" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="16" letter-spacing="0em"><tspan x="1252" y="368.96">&#x56fa;&#x5b9a; 5.0h</tspan></text>
+</g>
+<rect id="区切り線_10" x="993" y="390" width="330" height="1" fill="#DCCFC3"/>
+<g id="1日の摂取上限_5" clip-path="url(#clip22_0_1)">
+<text id="1日の摂取上限_6" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="993" y="423.4">1&#x65e5;&#x306e;&#x6442;&#x53d6;&#x4e0a;&#x9650;</tspan></text>
+<g id="上限値_3" clip-path="url(#clip23_0_1)">
+<g id="数値入力_3" clip-path="url(#clip24_0_1)">
+<text id="400_3" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="17" letter-spacing="0em"><tspan x="1270" y="422.375">400</tspan></text>
+<rect id="入力の下線_3" x="1241" y="431" width="60" height="1.5" fill="#994A08"/>
+</g>
+<text id="mg_3" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="13" letter-spacing="0em"><tspan x="1307" y="423.625">mg</tspan></text>
+</g>
+</g>
+<rect id="区切り線_11" x="993" y="446.5" width="330" height="1" fill="#DCCFC3"/>
+<g id="外観の設定_3" clip-path="url(#clip25_0_1)">
+<text id="外観_3" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="993" y="488.15">&#x5916;&#x89b3;</tspan></text>
+<g id="外観メニューボタン_3">
+<path d="M1223 462H1301C1312.87 462 1322.5 471.626 1322.5 483.5C1322.5 495.374 1312.87 505 1301 505H1223C1211.13 505 1201.5 495.374 1201.5 483.5C1201.5 471.626 1211.13 462 1223 462Z" fill="white"/>
+<path d="M1223 462H1301C1312.87 462 1322.5 471.626 1322.5 483.5C1322.5 495.374 1312.87 505 1301 505H1223C1211.13 505 1201.5 495.374 1201.5 483.5C1201.5 471.626 1211.13 462 1223 462Z" stroke="#897769"/>
+<g id="Icon / sun_2">
+<path id="Vector_19" d="M1229.33 483.5C1229.33 485.341 1227.84 486.833 1226 486.833C1224.16 486.833 1222.67 485.341 1222.67 483.5C1222.67 481.659 1224.16 480.167 1226 480.167C1227.84 480.167 1229.33 481.659 1229.33 483.5Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_20" d="M1226 475.167V476.833" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_21" d="M1226 490.167V491.833" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_22" d="M1220.11 477.608L1221.28 478.783" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_23" d="M1230.72 488.217L1231.89 489.392" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_24" d="M1217.67 483.5H1219.33" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_25" d="M1232.67 483.5H1234.33" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_26" d="M1221.28 488.217L1220.11 489.392" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_27" d="M1231.89 477.608L1230.72 478.783" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+<text id="ライト_2" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="1244" y="487.84">&#x30e9;&#x30a4;&#x30c8;</tspan></text>
+<g id="Icon / chevron-up">
+<path id="Vector_28" d="M1306 485.5L1302 481.5L1298 485.5" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+</g>
+</g>
+</g>
+<text id="半減期モデルは要件どおりの固定値のため変更できません。_3" fill="#75685C" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="12" letter-spacing="0em"><tspan x="976" y="549.22">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;&#x306f;&#x8981;&#x4ef6;&#x3069;&#x304a;&#x308a;&#x306e;&#x56fa;&#x5b9a;&#x5024;&#x306e;&#x305f;&#x3081;&#x5909;&#x66f4;&#x3067;&#x304d;&#x307e;&#x305b;&#x3093;&#x3002;</tspan></text>
+</g>
+<g id="画面下部_3" clip-path="url(#clip26_0_1)">
+<g id="メインナビゲーション_3">
+<rect id="区切り線_12" x="976" y="970" width="362" height="1" fill="#DCCFC3"/>
+<g id="タブ_3">
+<g id="タブ / 今日_3">
+<mask id="stroke4_0_1" fill="white">
+<path d="M1012 988C1012 985.239 1014.24 983 1017 983H1025C1027.76 983 1030 985.239 1030 988V996C1030 998.761 1027.76 1001 1025 1001H1017C1014.24 1001 1012 998.761 1012 996V988Z"/>
+</mask>
+<path id="タブ記号_9" d="M1017 1001H1025C1027.76 1001 1030 998.761 1030 996V988C1030 985.239 1027.76 983 1025 983H1017C1014.24 983 1012 985.239 1012 988V996C1012 998.761 1014.24 1001 1017 1001Z" stroke-width="3" stroke="#897769" mask="url(#stroke4_0_1)"/>
+<text id="今日_3" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="1010" y="1016.91">&#x4eca;&#x65e5;</tspan></text>
+</g>
+<g id="タブ / 履歴_3">
+<mask id="stroke5_0_1" fill="white">
+<path d="M1102 988C1102 985.239 1104.24 983 1107 983H1115C1117.76 983 1120 985.239 1120 988V996C1120 998.761 1117.76 1001 1115 1001H1107C1104.24 1001 1102 998.761 1102 996V988Z"/>
+</mask>
+<path id="タブ記号_10" d="M1107 1001H1115C1117.76 1001 1120 998.761 1120 996V988C1120 985.239 1117.76 983 1115 983H1107C1104.24 983 1102 985.239 1102 988V996C1102 998.761 1104.24 1001 1107 1001Z" stroke-width="3" stroke="#897769" mask="url(#stroke5_0_1)"/>
+<text id="履歴_3" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="1100" y="1016.91">&#x5c65;&#x6b74;</tspan></text>
+</g>
+<g id="タブ / 統計_3">
+<circle id="タブ記号_11" cx="1201" cy="992" r="8.25" stroke-width="1.5" stroke="#897769"/>
+<text id="統計_3" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="1190" y="1016.91">&#x7d71;&#x8a08;</tspan></text>
+</g>
+<g id="タブ / 設定_3">
+<circle id="タブ記号_12" cx="1291" cy="992" r="9" fill="#994A08"/>
+<text id="設定_6" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" font-weight="600" letter-spacing="0em"><tspan x="1280" y="1016.91">&#x8a2d;&#x5b9a;</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g id="外観ポップアップ" filter="url(#filter0_d_0_1)">
+<path d="M1091 528C1091 519.163 1098.16 512 1107 512H1307C1315.84 512 1323 519.163 1323 528V650C1323 658.837 1315.84 666 1307 666H1107C1098.16 666 1091 658.837 1091 650V528Z" fill="#FFFDF9"/>
+<path d="M1107 512.5H1307C1315.56 512.5 1322.5 519.44 1322.5 528V650C1322.5 658.56 1315.56 665.5 1307 665.5H1107C1098.44 665.5 1091.5 658.56 1091.5 650V528C1091.5 519.44 1098.44 512.5 1107 512.5Z" stroke="#DCCFC3"/>
+<g id="外観メニュー項目 0">
+<g id="モード選択 / auto" clip-path="url(#clip27_0_1)">
+<g id="端末に合わせる" clip-path="url(#clip28_0_1)">
+<g id="Icon / monitor">
+<path id="Vector_29" d="M1113.33 535.5H1126.67C1127.59 535.5 1128.33 536.246 1128.33 537.167V545.5C1128.33 546.42 1127.59 547.167 1126.67 547.167H1113.33C1112.41 547.167 1111.67 546.42 1111.67 545.5V537.167C1111.67 536.246 1112.41 535.5 1113.33 535.5Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_30" d="M1116.67 550.5H1123.33" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_31" d="M1120 547.167V550.5" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+<text id="端末に合わせる_2" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="1140" y="547.34">&#x7aef;&#x672b;&#x306b;&#x5408;&#x308f;&#x305b;&#x308b;</tspan></text>
+</g>
+</g>
+</g>
+<g id="外観メニュー項目 1">
+<path d="M1100 577C1100 571.477 1104.48 567 1110 567H1306C1311.52 567 1316 571.477 1316 577V601C1316 606.523 1311.52 611 1306 611H1110C1104.48 611 1100 606.523 1100 601V577Z" fill="#FAEADD"/>
+<g id="モード選択 / light" clip-path="url(#clip29_0_1)">
+<g id="ライト_3" clip-path="url(#clip30_0_1)">
+<g id="Icon / sun_3" clip-path="url(#clip31_0_1)">
+<path id="Vector_32" d="M1123.33 589C1123.33 590.841 1121.84 592.333 1120 592.333C1118.16 592.333 1116.67 590.841 1116.67 589C1116.67 587.159 1118.16 585.667 1120 585.667C1121.84 585.667 1123.33 587.159 1123.33 589Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_33" d="M1120 580.667V582.333" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_34" d="M1120 595.667V597.333" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_35" d="M1114.11 583.108L1115.28 584.283" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_36" d="M1124.72 593.717L1125.89 594.892" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_37" d="M1111.67 589H1113.33" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_38" d="M1126.67 589H1128.33" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_39" d="M1115.28 593.717L1114.11 594.892" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_40" d="M1125.89 583.108L1124.72 584.283" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+<text id="ライト_4" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" font-weight="500" letter-spacing="0em"><tspan x="1140" y="593.34">&#x30e9;&#x30a4;&#x30c8;</tspan></text>
+</g>
+<g id="Icon / check">
+<path id="Vector_41" d="M1302.67 584L1293.5 593.167L1289.33 589" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#994A08"/>
+</g>
+</g>
+</g>
+<g id="外観メニュー項目 2">
+<g id="モード選択 / dark" clip-path="url(#clip32_0_1)">
+<g id="ダーク_2" clip-path="url(#clip33_0_1)">
+<g id="Icon / moon_2">
+<path id="Vector_42" d="M1127.49 635.405C1127.41 636.852 1126.91 638.245 1126.06 639.416C1125.21 640.587 1124.03 641.486 1122.68 642.005C1121.33 642.523 1119.85 642.638 1118.44 642.336C1117.02 642.035 1115.72 641.329 1114.7 640.304C1113.67 639.28 1112.96 637.981 1112.66 636.563C1112.36 635.146 1112.48 633.672 1112.99 632.319C1113.51 630.966 1114.41 629.792 1115.58 628.939C1116.75 628.086 1118.15 627.59 1119.59 627.512C1119.93 627.493 1120.11 627.895 1119.93 628.181C1119.33 629.14 1119.07 630.273 1119.2 631.397C1119.33 632.52 1119.83 633.567 1120.63 634.366C1121.43 635.166 1122.48 635.671 1123.6 635.799C1124.73 635.927 1125.86 635.67 1126.82 635.071C1127.1 634.892 1127.51 635.067 1127.49 635.405Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+<text id="ダーク_3" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="1140" y="639.34">&#x30c0;&#x30fc;&#x30af;</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="設定 · 外観メニューを開いた状態 / Dark">
+<rect width="402" height="874" transform="translate(1380 170)" fill="#17130F"/>
+<g id="画面コンテンツ_4" clip-path="url(#clip34_0_1)">
+<text id="設定_7" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="26" font-weight="600" letter-spacing="0em"><tspan x="1400" y="257.56">&#x8a2d;&#x5b9a;</tspan></text>
+<g id="設定カード_4">
+<path d="M1422 283.5H1740C1751.87 283.5 1761.5 293.126 1761.5 305V500.5C1761.5 512.374 1751.87 522 1740 522H1422C1410.13 522 1400.5 512.374 1400.5 500.5V305C1400.5 293.126 1410.13 283.5 1422 283.5Z" fill="#221C16"/>
+<path d="M1422 283.5H1740C1751.87 283.5 1761.5 293.126 1761.5 305V500.5C1761.5 512.374 1751.87 522 1740 522H1422C1410.13 522 1400.5 512.374 1400.5 500.5V305C1400.5 293.126 1410.13 283.5 1422 283.5Z" stroke="#3B3128"/>
+<g id="就寝時刻_7" clip-path="url(#clip35_0_1)">
+<text id="就寝時刻_8" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="1417" y="316.15">&#x5c31;&#x5bdd;&#x6642;&#x523b;</tspan></text>
+<g id="就寝時刻の入力_4" clip-path="url(#clip36_0_1)">
+<text id="23:00_4" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="16" letter-spacing="0em"><tspan x="1677" y="317.5">23:00</tspan></text>
+<g id="Icon / clock_4">
+<path id="Vector_43" d="M1745.67 311.5C1745.67 315.182 1742.68 318.167 1739 318.167C1735.32 318.167 1732.33 315.182 1732.33 311.5C1732.33 307.818 1735.32 304.833 1739 304.833C1742.68 304.833 1745.67 307.818 1745.67 311.5Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_44" d="M1739 307.5V311.5H1741.67" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+</g>
+</g>
+<rect id="区切り線_13" x="1417" y="337" width="330" height="1" fill="#3B3128"/>
+<g id="半減期モデル_7" clip-path="url(#clip37_0_1)">
+<text id="半減期モデル_8" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="1417" y="368.65">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;</tspan></text>
+<text id="固定 5.0h_4" fill="#9B8D80" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="16" letter-spacing="0em"><tspan x="1676" y="368.96">&#x56fa;&#x5b9a; 5.0h</tspan></text>
+</g>
+<rect id="区切り線_14" x="1417" y="390" width="330" height="1" fill="#3B3128"/>
+<g id="1日の摂取上限_7" clip-path="url(#clip38_0_1)">
+<text id="1日の摂取上限_8" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="1417" y="423.4">1&#x65e5;&#x306e;&#x6442;&#x53d6;&#x4e0a;&#x9650;</tspan></text>
+<g id="上限値_4" clip-path="url(#clip39_0_1)">
+<g id="数値入力_4" clip-path="url(#clip40_0_1)">
+<text id="400_4" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="17" letter-spacing="0em"><tspan x="1694" y="422.375">400</tspan></text>
+<rect id="入力の下線_4" x="1665" y="431" width="60" height="1.5" fill="#E8913F"/>
+</g>
+<text id="mg_4" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="13" letter-spacing="0em"><tspan x="1731" y="423.625">mg</tspan></text>
+</g>
+</g>
+<rect id="区切り線_15" x="1417" y="446.5" width="330" height="1" fill="#3B3128"/>
+<g id="外観の設定_4" clip-path="url(#clip41_0_1)">
+<text id="外観_4" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="1417" y="488.15">&#x5916;&#x89b3;</tspan></text>
+<g id="外観メニューボタン_4">
+<path d="M1647 462H1725C1736.87 462 1746.5 471.626 1746.5 483.5C1746.5 495.374 1736.87 505 1725 505H1647C1635.13 505 1625.5 495.374 1625.5 483.5C1625.5 471.626 1635.13 462 1647 462Z" fill="#221C16"/>
+<path d="M1647 462H1725C1736.87 462 1746.5 471.626 1746.5 483.5C1746.5 495.374 1736.87 505 1725 505H1647C1635.13 505 1625.5 495.374 1625.5 483.5C1625.5 471.626 1635.13 462 1647 462Z" stroke="#827367"/>
+<g id="Icon / moon_3">
+<path id="Vector_45" d="M1657.49 483.905C1657.41 485.352 1656.91 486.745 1656.06 487.916C1655.21 489.087 1654.03 489.986 1652.68 490.505C1651.33 491.023 1649.85 491.138 1648.44 490.836C1647.02 490.535 1645.72 489.829 1644.7 488.804C1643.67 487.78 1642.97 486.481 1642.66 485.063C1642.36 483.646 1642.48 482.172 1642.99 480.819C1643.51 479.466 1644.41 478.292 1645.58 477.439C1646.75 476.586 1648.15 476.09 1649.59 476.012C1649.93 475.993 1650.11 476.395 1649.93 476.681C1649.33 477.64 1649.07 478.773 1649.2 479.897C1649.33 481.02 1649.83 482.067 1650.63 482.866C1651.43 483.666 1652.48 484.171 1653.6 484.299C1654.73 484.427 1655.86 484.17 1656.82 483.571C1657.11 483.392 1657.51 483.567 1657.49 483.905Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+<text id="ダーク_4" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="1668" y="487.84">&#x30c0;&#x30fc;&#x30af;</tspan></text>
+<g id="Icon / chevron-up_2">
+<path id="Vector_46" d="M1730 485.5L1726 481.5L1722 485.5" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+</g>
+</g>
+</g>
+<text id="半減期モデルは要件どおりの固定値のため変更できません。_4" fill="#9B8D80" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="12" letter-spacing="0em"><tspan x="1400" y="549.22">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;&#x306f;&#x8981;&#x4ef6;&#x3069;&#x304a;&#x308a;&#x306e;&#x56fa;&#x5b9a;&#x5024;&#x306e;&#x305f;&#x3081;&#x5909;&#x66f4;&#x3067;&#x304d;&#x307e;&#x305b;&#x3093;&#x3002;</tspan></text>
+</g>
+<g id="画面下部_4" clip-path="url(#clip42_0_1)">
+<g id="メインナビゲーション_4">
+<rect id="区切り線_16" x="1400" y="970" width="362" height="1" fill="#3B3128"/>
+<g id="タブ_4">
+<g id="タブ / 今日_4">
+<mask id="stroke6_0_1" fill="white">
+<path d="M1436 988C1436 985.239 1438.24 983 1441 983H1449C1451.76 983 1454 985.239 1454 988V996C1454 998.761 1451.76 1001 1449 1001H1441C1438.24 1001 1436 998.761 1436 996V988Z"/>
+</mask>
+<path id="タブ記号_13" d="M1441 1001H1449C1451.76 1001 1454 998.761 1454 996V988C1454 985.239 1451.76 983 1449 983H1441C1438.24 983 1436 985.239 1436 988V996C1436 998.761 1438.24 1001 1441 1001Z" stroke-width="3" stroke="#827367" mask="url(#stroke6_0_1)"/>
+<text id="今日_4" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="1434" y="1016.91">&#x4eca;&#x65e5;</tspan></text>
+</g>
+<g id="タブ / 履歴_4">
+<mask id="stroke7_0_1" fill="white">
+<path d="M1526 988C1526 985.239 1528.24 983 1531 983H1539C1541.76 983 1544 985.239 1544 988V996C1544 998.761 1541.76 1001 1539 1001H1531C1528.24 1001 1526 998.761 1526 996V988Z"/>
+</mask>
+<path id="タブ記号_14" d="M1531 1001H1539C1541.76 1001 1544 998.761 1544 996V988C1544 985.239 1541.76 983 1539 983H1531C1528.24 983 1526 985.239 1526 988V996C1526 998.761 1528.24 1001 1531 1001Z" stroke-width="3" stroke="#827367" mask="url(#stroke7_0_1)"/>
+<text id="履歴_4" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="1524" y="1016.91">&#x5c65;&#x6b74;</tspan></text>
+</g>
+<g id="タブ / 統計_4">
+<circle id="タブ記号_15" cx="1625" cy="992" r="8.25" stroke-width="1.5" stroke="#827367"/>
+<text id="統計_4" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="1614" y="1016.91">&#x7d71;&#x8a08;</tspan></text>
+</g>
+<g id="タブ / 設定_4">
+<circle id="タブ記号_16" cx="1715" cy="992" r="9" fill="#E8913F"/>
+<text id="設定_8" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" font-weight="600" letter-spacing="0em"><tspan x="1704" y="1016.91">&#x8a2d;&#x5b9a;</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g id="外観ポップアップ_2" filter="url(#filter1_d_0_1)">
+<path d="M1515 528C1515 519.163 1522.16 512 1531 512H1731C1739.84 512 1747 519.163 1747 528V650C1747 658.837 1739.84 666 1731 666H1531C1522.16 666 1515 658.837 1515 650V528Z" fill="#30261D"/>
+<path d="M1531 512.5H1731C1739.56 512.5 1746.5 519.44 1746.5 528V650C1746.5 658.56 1739.56 665.5 1731 665.5H1531C1522.44 665.5 1515.5 658.56 1515.5 650V528C1515.5 519.44 1522.44 512.5 1531 512.5Z" stroke="#3B3128"/>
+<g id="外観メニュー項目 0_2">
+<g id="モード選択 / auto_2" clip-path="url(#clip43_0_1)">
+<g id="端末に合わせる_3" clip-path="url(#clip44_0_1)">
+<g id="Icon / monitor_2">
+<path id="Vector_47" d="M1537.33 535.5H1550.67C1551.59 535.5 1552.33 536.246 1552.33 537.167V545.5C1552.33 546.42 1551.59 547.167 1550.67 547.167H1537.33C1536.41 547.167 1535.67 546.42 1535.67 545.5V537.167C1535.67 536.246 1536.41 535.5 1537.33 535.5Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_48" d="M1540.67 550.5H1547.33" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_49" d="M1544 547.167V550.5" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+<text id="端末に合わせる_4" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="1564" y="547.34">&#x7aef;&#x672b;&#x306b;&#x5408;&#x308f;&#x305b;&#x308b;</tspan></text>
+</g>
+</g>
+</g>
+<g id="外観メニュー項目 1_2">
+<g id="モード選択 / light_2" clip-path="url(#clip45_0_1)">
+<g id="ライト_5" clip-path="url(#clip46_0_1)">
+<g id="Icon / sun_4" clip-path="url(#clip47_0_1)">
+<path id="Vector_50" d="M1547.33 589C1547.33 590.841 1545.84 592.333 1544 592.333C1542.16 592.333 1540.67 590.841 1540.67 589C1540.67 587.159 1542.16 585.667 1544 585.667C1545.84 585.667 1547.33 587.159 1547.33 589Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_51" d="M1544 580.667V582.333" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_52" d="M1544 595.667V597.333" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_53" d="M1538.11 583.108L1539.28 584.283" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_54" d="M1548.72 593.717L1549.89 594.892" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_55" d="M1535.67 589H1537.33" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_56" d="M1550.67 589H1552.33" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_57" d="M1539.28 593.717L1538.11 594.892" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_58" d="M1549.89 583.108L1548.72 584.283" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+<text id="ライト_6" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="1564" y="593.34">&#x30e9;&#x30a4;&#x30c8;</tspan></text>
+</g>
+</g>
+</g>
+<g id="外観メニュー項目 2_2">
+<path d="M1524 623C1524 617.477 1528.48 613 1534 613H1730C1735.52 613 1740 617.477 1740 623V647C1740 652.523 1735.52 657 1730 657H1534C1528.48 657 1524 652.523 1524 647V623Z" fill="#372619"/>
+<g id="モード選択 / dark_2" clip-path="url(#clip48_0_1)">
+<g id="ダーク_5" clip-path="url(#clip49_0_1)">
+<g id="Icon / moon_4">
+<path id="Vector_59" d="M1551.49 635.405C1551.41 636.852 1550.91 638.245 1550.06 639.416C1549.21 640.587 1548.03 641.486 1546.68 642.005C1545.33 642.523 1543.85 642.638 1542.44 642.336C1541.02 642.035 1539.72 641.329 1538.7 640.304C1537.67 639.28 1536.97 637.981 1536.66 636.563C1536.36 635.146 1536.48 633.672 1536.99 632.319C1537.51 630.966 1538.41 629.792 1539.58 628.939C1540.75 628.086 1542.15 627.59 1543.59 627.512C1543.93 627.493 1544.11 627.895 1543.93 628.181C1543.33 629.14 1543.07 630.273 1543.2 631.397C1543.33 632.52 1543.83 633.567 1544.63 634.366C1545.43 635.166 1546.48 635.671 1547.6 635.799C1548.73 635.927 1549.86 635.67 1550.82 635.071C1551.11 634.892 1551.51 635.067 1551.49 635.405Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+<text id="ダーク_6" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" font-weight="500" letter-spacing="0em"><tspan x="1564" y="639.34">&#x30c0;&#x30fc;&#x30af;</tspan></text>
+</g>
+<g id="Icon / check_2">
+<path id="Vector_60" d="M1726.67 630L1717.5 639.167L1713.33 635" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#E8913F"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<text id="設定 · 端末に合わせる" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="16" font-weight="600" letter-spacing="0em"><tspan x="1848" y="154.96">&#x8a2d;&#x5b9a; &#xb7; &#x7aef;&#x672b;&#x306b;&#x5408;&#x308f;&#x305b;&#x308b;</tspan></text>
+<g id="設定 · 端末に合わせる / Light">
+<rect width="402" height="874" transform="translate(1848 170)" fill="#FBF8F4"/>
+<g id="画面コンテンツ_5" clip-path="url(#clip50_0_1)">
+<text id="設定_9" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="26" font-weight="600" letter-spacing="0em"><tspan x="1868" y="257.56">&#x8a2d;&#x5b9a;</tspan></text>
+<g id="設定カード_5">
+<path d="M1890 283.5H2208C2219.87 283.5 2229.5 293.126 2229.5 305V500.5C2229.5 512.374 2219.87 522 2208 522H1890C1878.13 522 1868.5 512.374 1868.5 500.5V305C1868.5 293.126 1878.13 283.5 1890 283.5Z" fill="white"/>
+<path d="M1890 283.5H2208C2219.87 283.5 2229.5 293.126 2229.5 305V500.5C2229.5 512.374 2219.87 522 2208 522H1890C1878.13 522 1868.5 512.374 1868.5 500.5V305C1868.5 293.126 1878.13 283.5 1890 283.5Z" stroke="#DCCFC3"/>
+<g id="就寝時刻_9" clip-path="url(#clip51_0_1)">
+<text id="就寝時刻_10" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="1885" y="316.15">&#x5c31;&#x5bdd;&#x6642;&#x523b;</tspan></text>
+<g id="就寝時刻の入力_5" clip-path="url(#clip52_0_1)">
+<text id="23:00_5" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="16" letter-spacing="0em"><tspan x="2145" y="317.5">23:00</tspan></text>
+<g id="Icon / clock_5">
+<path id="Vector_61" d="M2213.67 311.5C2213.67 315.182 2210.68 318.167 2207 318.167C2203.32 318.167 2200.33 315.182 2200.33 311.5C2200.33 307.818 2203.32 304.833 2207 304.833C2210.68 304.833 2213.67 307.818 2213.67 311.5Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_62" d="M2207 307.5V311.5H2209.67" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+</g>
+</g>
+<rect id="区切り線_17" x="1885" y="337" width="330" height="1" fill="#DCCFC3"/>
+<g id="半減期モデル_9" clip-path="url(#clip53_0_1)">
+<text id="半減期モデル_10" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="1885" y="368.65">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;</tspan></text>
+<text id="固定 5.0h_5" fill="#75685C" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="16" letter-spacing="0em"><tspan x="2144" y="368.96">&#x56fa;&#x5b9a; 5.0h</tspan></text>
+</g>
+<rect id="区切り線_18" x="1885" y="390" width="330" height="1" fill="#DCCFC3"/>
+<g id="1日の摂取上限_9" clip-path="url(#clip54_0_1)">
+<text id="1日の摂取上限_10" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="1885" y="423.4">1&#x65e5;&#x306e;&#x6442;&#x53d6;&#x4e0a;&#x9650;</tspan></text>
+<g id="上限値_5" clip-path="url(#clip55_0_1)">
+<g id="数値入力_5" clip-path="url(#clip56_0_1)">
+<text id="400_5" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="17" letter-spacing="0em"><tspan x="2162" y="422.375">400</tspan></text>
+<rect id="入力の下線_5" x="2133" y="431" width="60" height="1.5" fill="#994A08"/>
+</g>
+<text id="mg_5" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="13" letter-spacing="0em"><tspan x="2199" y="423.625">mg</tspan></text>
+</g>
+</g>
+<rect id="区切り線_19" x="1885" y="446.5" width="330" height="1" fill="#DCCFC3"/>
+<g id="外観の設定_5" clip-path="url(#clip57_0_1)">
+<text id="外観_5" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="1885" y="488.15">&#x5916;&#x89b3;</tspan></text>
+<g id="外観メニューボタン_5">
+<path d="M2059 462H2193C2204.87 462 2214.5 471.626 2214.5 483.5C2214.5 495.374 2204.87 505 2193 505H2059C2047.13 505 2037.5 495.374 2037.5 483.5C2037.5 471.626 2047.13 462 2059 462Z" fill="white"/>
+<path d="M2059 462H2193C2204.87 462 2214.5 471.626 2214.5 483.5C2214.5 495.374 2204.87 505 2193 505H2059C2047.13 505 2037.5 495.374 2037.5 483.5C2037.5 471.626 2047.13 462 2059 462Z" stroke="#897769"/>
+<g id="Icon / monitor_3">
+<path id="Vector_63" d="M2055.33 476H2068.67C2069.59 476 2070.33 476.746 2070.33 477.667V486C2070.33 486.92 2069.59 487.667 2068.67 487.667H2055.33C2054.41 487.667 2053.67 486.92 2053.67 486V477.667C2053.67 476.746 2054.41 476 2055.33 476Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_64" d="M2058.67 491H2065.33" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_65" d="M2062 487.667V491" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+<text id="端末に合わせる_5" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="2080" y="487.84">&#x7aef;&#x672b;&#x306b;&#x5408;&#x308f;&#x305b;&#x308b;</tspan></text>
+<g id="Icon / chevron-down_3">
+<path id="Vector_66" d="M2190 481.5L2194 485.5L2198 481.5" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+</g>
+</g>
+</g>
+<text id="半減期モデルは要件どおりの固定値のため変更できません。_5" fill="#75685C" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="12" letter-spacing="0em"><tspan x="1868" y="549.22">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;&#x306f;&#x8981;&#x4ef6;&#x3069;&#x304a;&#x308a;&#x306e;&#x56fa;&#x5b9a;&#x5024;&#x306e;&#x305f;&#x3081;&#x5909;&#x66f4;&#x3067;&#x304d;&#x307e;&#x305b;&#x3093;&#x3002;</tspan></text>
+</g>
+<g id="画面下部_5" clip-path="url(#clip58_0_1)">
+<g id="メインナビゲーション_5">
+<rect id="区切り線_20" x="1868" y="970" width="362" height="1" fill="#DCCFC3"/>
+<g id="タブ_5">
+<g id="タブ / 今日_5">
+<mask id="stroke8_0_1" fill="white">
+<path d="M1904 988C1904 985.239 1906.24 983 1909 983H1917C1919.76 983 1922 985.239 1922 988V996C1922 998.761 1919.76 1001 1917 1001H1909C1906.24 1001 1904 998.761 1904 996V988Z"/>
+</mask>
+<path id="タブ記号_17" d="M1909 1001H1917C1919.76 1001 1922 998.761 1922 996V988C1922 985.239 1919.76 983 1917 983H1909C1906.24 983 1904 985.239 1904 988V996C1904 998.761 1906.24 1001 1909 1001Z" stroke-width="3" stroke="#897769" mask="url(#stroke8_0_1)"/>
+<text id="今日_5" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="1902" y="1016.91">&#x4eca;&#x65e5;</tspan></text>
+</g>
+<g id="タブ / 履歴_5">
+<mask id="stroke9_0_1" fill="white">
+<path d="M1994 988C1994 985.239 1996.24 983 1999 983H2007C2009.76 983 2012 985.239 2012 988V996C2012 998.761 2009.76 1001 2007 1001H1999C1996.24 1001 1994 998.761 1994 996V988Z"/>
+</mask>
+<path id="タブ記号_18" d="M1999 1001H2007C2009.76 1001 2012 998.761 2012 996V988C2012 985.239 2009.76 983 2007 983H1999C1996.24 983 1994 985.239 1994 988V996C1994 998.761 1996.24 1001 1999 1001Z" stroke-width="3" stroke="#897769" mask="url(#stroke9_0_1)"/>
+<text id="履歴_5" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="1992" y="1016.91">&#x5c65;&#x6b74;</tspan></text>
+</g>
+<g id="タブ / 統計_5">
+<circle id="タブ記号_19" cx="2093" cy="992" r="8.25" stroke-width="1.5" stroke="#897769"/>
+<text id="統計_5" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="2082" y="1016.91">&#x7d71;&#x8a08;</tspan></text>
+</g>
+<g id="タブ / 設定_5">
+<circle id="タブ記号_20" cx="2183" cy="992" r="9" fill="#994A08"/>
+<text id="設定_10" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" font-weight="600" letter-spacing="0em"><tspan x="2172" y="1016.91">&#x8a2d;&#x5b9a;</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<rect id="操作範囲 / 今日_3" x="1868" y="970" width="90" height="55" fill="white" fill-opacity="0.01"/>
+<rect id="操作範囲 / 履歴_3" x="1958" y="970" width="90" height="55" fill="white" fill-opacity="0.01"/>
+<rect id="操作範囲 / 統計_3" x="2048" y="970" width="90" height="55" fill="white" fill-opacity="0.01"/>
+</g>
+<g id="設定 · 端末に合わせる / Dark">
+<rect width="402" height="874" transform="translate(2272 170)" fill="#17130F"/>
+<g id="画面コンテンツ_6" clip-path="url(#clip59_0_1)">
+<text id="設定_11" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="26" font-weight="600" letter-spacing="0em"><tspan x="2292" y="257.56">&#x8a2d;&#x5b9a;</tspan></text>
+<g id="設定カード_6">
+<path d="M2314 283.5H2632C2643.87 283.5 2653.5 293.126 2653.5 305V500.5C2653.5 512.374 2643.87 522 2632 522H2314C2302.13 522 2292.5 512.374 2292.5 500.5V305C2292.5 293.126 2302.13 283.5 2314 283.5Z" fill="#221C16"/>
+<path d="M2314 283.5H2632C2643.87 283.5 2653.5 293.126 2653.5 305V500.5C2653.5 512.374 2643.87 522 2632 522H2314C2302.13 522 2292.5 512.374 2292.5 500.5V305C2292.5 293.126 2302.13 283.5 2314 283.5Z" stroke="#3B3128"/>
+<g id="就寝時刻_11" clip-path="url(#clip60_0_1)">
+<text id="就寝時刻_12" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="2309" y="316.15">&#x5c31;&#x5bdd;&#x6642;&#x523b;</tspan></text>
+<g id="就寝時刻の入力_6" clip-path="url(#clip61_0_1)">
+<text id="23:00_6" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="16" letter-spacing="0em"><tspan x="2569" y="317.5">23:00</tspan></text>
+<g id="Icon / clock_6">
+<path id="Vector_67" d="M2637.67 311.5C2637.67 315.182 2634.68 318.167 2631 318.167C2627.32 318.167 2624.33 315.182 2624.33 311.5C2624.33 307.818 2627.32 304.833 2631 304.833C2634.68 304.833 2637.67 307.818 2637.67 311.5Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_68" d="M2631 307.5V311.5H2633.67" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+</g>
+</g>
+<rect id="区切り線_21" x="2309" y="337" width="330" height="1" fill="#3B3128"/>
+<g id="半減期モデル_11" clip-path="url(#clip62_0_1)">
+<text id="半減期モデル_12" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="2309" y="368.65">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;</tspan></text>
+<text id="固定 5.0h_6" fill="#9B8D80" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="16" letter-spacing="0em"><tspan x="2568" y="368.96">&#x56fa;&#x5b9a; 5.0h</tspan></text>
+</g>
+<rect id="区切り線_22" x="2309" y="390" width="330" height="1" fill="#3B3128"/>
+<g id="1日の摂取上限_11" clip-path="url(#clip63_0_1)">
+<text id="1日の摂取上限_12" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="2309" y="423.4">1&#x65e5;&#x306e;&#x6442;&#x53d6;&#x4e0a;&#x9650;</tspan></text>
+<g id="上限値_6" clip-path="url(#clip64_0_1)">
+<g id="数値入力_6" clip-path="url(#clip65_0_1)">
+<text id="400_6" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="17" letter-spacing="0em"><tspan x="2586" y="422.375">400</tspan></text>
+<rect id="入力の下線_6" x="2557" y="431" width="60" height="1.5" fill="#E8913F"/>
+</g>
+<text id="mg_6" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="13" letter-spacing="0em"><tspan x="2623" y="423.625">mg</tspan></text>
+</g>
+</g>
+<rect id="区切り線_23" x="2309" y="446.5" width="330" height="1" fill="#3B3128"/>
+<g id="外観の設定_6" clip-path="url(#clip66_0_1)">
+<text id="外観_6" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="2309" y="488.15">&#x5916;&#x89b3;</tspan></text>
+<g id="外観メニューボタン_6">
+<path d="M2483 462H2617C2628.87 462 2638.5 471.626 2638.5 483.5C2638.5 495.374 2628.87 505 2617 505H2483C2471.13 505 2461.5 495.374 2461.5 483.5C2461.5 471.626 2471.13 462 2483 462Z" fill="#221C16"/>
+<path d="M2483 462H2617C2628.87 462 2638.5 471.626 2638.5 483.5C2638.5 495.374 2628.87 505 2617 505H2483C2471.13 505 2461.5 495.374 2461.5 483.5C2461.5 471.626 2471.13 462 2483 462Z" stroke="#827367"/>
+<g id="Icon / monitor_4">
+<path id="Vector_69" d="M2479.33 476H2492.67C2493.59 476 2494.33 476.746 2494.33 477.667V486C2494.33 486.92 2493.59 487.667 2492.67 487.667H2479.33C2478.41 487.667 2477.67 486.92 2477.67 486V477.667C2477.67 476.746 2478.41 476 2479.33 476Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_70" d="M2482.67 491H2489.33" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_71" d="M2486 487.667V491" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+<text id="端末に合わせる_6" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="2504" y="487.84">&#x7aef;&#x672b;&#x306b;&#x5408;&#x308f;&#x305b;&#x308b;</tspan></text>
+<g id="Icon / chevron-down_4">
+<path id="Vector_72" d="M2614 481.5L2618 485.5L2622 481.5" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+</g>
+</g>
+</g>
+<text id="半減期モデルは要件どおりの固定値のため変更できません。_6" fill="#9B8D80" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="12" letter-spacing="0em"><tspan x="2292" y="549.22">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;&#x306f;&#x8981;&#x4ef6;&#x3069;&#x304a;&#x308a;&#x306e;&#x56fa;&#x5b9a;&#x5024;&#x306e;&#x305f;&#x3081;&#x5909;&#x66f4;&#x3067;&#x304d;&#x307e;&#x305b;&#x3093;&#x3002;</tspan></text>
+</g>
+<g id="画面下部_6" clip-path="url(#clip67_0_1)">
+<g id="メインナビゲーション_6">
+<rect id="区切り線_24" x="2292" y="970" width="362" height="1" fill="#3B3128"/>
+<g id="タブ_6">
+<g id="タブ / 今日_6">
+<mask id="stroke10_0_1" fill="white">
+<path d="M2328 988C2328 985.239 2330.24 983 2333 983H2341C2343.76 983 2346 985.239 2346 988V996C2346 998.761 2343.76 1001 2341 1001H2333C2330.24 1001 2328 998.761 2328 996V988Z"/>
+</mask>
+<path id="タブ記号_21" d="M2333 1001H2341C2343.76 1001 2346 998.761 2346 996V988C2346 985.239 2343.76 983 2341 983H2333C2330.24 983 2328 985.239 2328 988V996C2328 998.761 2330.24 1001 2333 1001Z" stroke-width="3" stroke="#827367" mask="url(#stroke10_0_1)"/>
+<text id="今日_6" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="2326" y="1016.91">&#x4eca;&#x65e5;</tspan></text>
+</g>
+<g id="タブ / 履歴_6">
+<mask id="stroke11_0_1" fill="white">
+<path d="M2418 988C2418 985.239 2420.24 983 2423 983H2431C2433.76 983 2436 985.239 2436 988V996C2436 998.761 2433.76 1001 2431 1001H2423C2420.24 1001 2418 998.761 2418 996V988Z"/>
+</mask>
+<path id="タブ記号_22" d="M2423 1001H2431C2433.76 1001 2436 998.761 2436 996V988C2436 985.239 2433.76 983 2431 983H2423C2420.24 983 2418 985.239 2418 988V996C2418 998.761 2420.24 1001 2423 1001Z" stroke-width="3" stroke="#827367" mask="url(#stroke11_0_1)"/>
+<text id="履歴_6" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="2416" y="1016.91">&#x5c65;&#x6b74;</tspan></text>
+</g>
+<g id="タブ / 統計_6">
+<circle id="タブ記号_23" cx="2517" cy="992" r="8.25" stroke-width="1.5" stroke="#827367"/>
+<text id="統計_6" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="2506" y="1016.91">&#x7d71;&#x8a08;</tspan></text>
+</g>
+<g id="タブ / 設定_6">
+<circle id="タブ記号_24" cx="2607" cy="992" r="9" fill="#E8913F"/>
+<text id="設定_12" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" font-weight="600" letter-spacing="0em"><tspan x="2596" y="1016.91">&#x8a2d;&#x5b9a;</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<rect id="操作範囲 / 今日_4" x="2292" y="970" width="90" height="55" fill="white" fill-opacity="0.01"/>
+<rect id="操作範囲 / 履歴_4" x="2382" y="970" width="90" height="55" fill="white" fill-opacity="0.01"/>
+<rect id="操作範囲 / 統計_4" x="2472" y="970" width="90" height="55" fill="white" fill-opacity="0.01"/>
+</g>
+<text id="設定 · 端末に合わせる（メニュー開）" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="16" font-weight="600" letter-spacing="0em"><tspan x="64" y="1130.96">&#x8a2d;&#x5b9a; &#xb7; &#x7aef;&#x672b;&#x306b;&#x5408;&#x308f;&#x305b;&#x308b;&#xff08;&#x30e1;&#x30cb;&#x30e5;&#x30fc;&#x958b;&#xff09;</tspan></text>
+<g id="設定 · 端末に合わせる（メニュー開） / Light">
+<rect width="402" height="874" transform="translate(64 1146)" fill="#FBF8F4"/>
+<g id="画面コンテンツ_7" clip-path="url(#clip68_0_1)">
+<text id="設定_13" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="26" font-weight="600" letter-spacing="0em"><tspan x="84" y="1233.56">&#x8a2d;&#x5b9a;</tspan></text>
+<g id="設定カード_7">
+<path d="M106 1259.5H424C435.874 1259.5 445.5 1269.13 445.5 1281V1476.5C445.5 1488.37 435.874 1498 424 1498H106C94.1259 1498 84.5 1488.37 84.5 1476.5V1281C84.5 1269.13 94.1259 1259.5 106 1259.5Z" fill="white"/>
+<path d="M106 1259.5H424C435.874 1259.5 445.5 1269.13 445.5 1281V1476.5C445.5 1488.37 435.874 1498 424 1498H106C94.1259 1498 84.5 1488.37 84.5 1476.5V1281C84.5 1269.13 94.1259 1259.5 106 1259.5Z" stroke="#DCCFC3"/>
+<g id="就寝時刻_13" clip-path="url(#clip69_0_1)">
+<text id="就寝時刻_14" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="101" y="1292.15">&#x5c31;&#x5bdd;&#x6642;&#x523b;</tspan></text>
+<g id="就寝時刻の入力_7" clip-path="url(#clip70_0_1)">
+<text id="23:00_7" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="16" letter-spacing="0em"><tspan x="361" y="1293.5">23:00</tspan></text>
+<g id="Icon / clock_7">
+<path id="Vector_73" d="M429.667 1287.5C429.667 1291.18 426.682 1294.17 423 1294.17C419.318 1294.17 416.333 1291.18 416.333 1287.5C416.333 1283.82 419.318 1280.83 423 1280.83C426.682 1280.83 429.667 1283.82 429.667 1287.5Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_74" d="M423 1283.5V1287.5H425.667" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+</g>
+</g>
+<rect id="区切り線_25" x="101" y="1313" width="330" height="1" fill="#DCCFC3"/>
+<g id="半減期モデル_13" clip-path="url(#clip71_0_1)">
+<text id="半減期モデル_14" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="101" y="1344.65">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;</tspan></text>
+<text id="固定 5.0h_7" fill="#75685C" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="16" letter-spacing="0em"><tspan x="360" y="1344.96">&#x56fa;&#x5b9a; 5.0h</tspan></text>
+</g>
+<rect id="区切り線_26" x="101" y="1366" width="330" height="1" fill="#DCCFC3"/>
+<g id="1日の摂取上限_13" clip-path="url(#clip72_0_1)">
+<text id="1日の摂取上限_14" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="101" y="1399.4">1&#x65e5;&#x306e;&#x6442;&#x53d6;&#x4e0a;&#x9650;</tspan></text>
+<g id="上限値_7" clip-path="url(#clip73_0_1)">
+<g id="数値入力_7" clip-path="url(#clip74_0_1)">
+<text id="400_7" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="17" letter-spacing="0em"><tspan x="378" y="1398.38">400</tspan></text>
+<rect id="入力の下線_7" x="349" y="1407" width="60" height="1.5" fill="#994A08"/>
+</g>
+<text id="mg_7" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="13" letter-spacing="0em"><tspan x="415" y="1399.62">mg</tspan></text>
+</g>
+</g>
+<rect id="区切り線_27" x="101" y="1422.5" width="330" height="1" fill="#DCCFC3"/>
+<g id="外観の設定_7" clip-path="url(#clip75_0_1)">
+<text id="外観_7" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="101" y="1464.15">&#x5916;&#x89b3;</tspan></text>
+<g id="外観メニューボタン_7">
+<path d="M275 1438H409C420.874 1438 430.5 1447.63 430.5 1459.5C430.5 1471.37 420.874 1481 409 1481H275C263.126 1481 253.5 1471.37 253.5 1459.5C253.5 1447.63 263.126 1438 275 1438Z" fill="white"/>
+<path d="M275 1438H409C420.874 1438 430.5 1447.63 430.5 1459.5C430.5 1471.37 420.874 1481 409 1481H275C263.126 1481 253.5 1471.37 253.5 1459.5C253.5 1447.63 263.126 1438 275 1438Z" stroke="#897769"/>
+<g id="Icon / monitor_5">
+<path id="Vector_75" d="M271.333 1452H284.667C285.587 1452 286.333 1452.75 286.333 1453.67V1462C286.333 1462.92 285.587 1463.67 284.667 1463.67H271.333C270.413 1463.67 269.667 1462.92 269.667 1462V1453.67C269.667 1452.75 270.413 1452 271.333 1452Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_76" d="M274.667 1467H281.333" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_77" d="M278 1463.67V1467" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+<text id="端末に合わせる_7" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="296" y="1463.84">&#x7aef;&#x672b;&#x306b;&#x5408;&#x308f;&#x305b;&#x308b;</tspan></text>
+<g id="Icon / chevron-up_3">
+<path id="Vector_78" d="M414 1461.5L410 1457.5L406 1461.5" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+</g>
+</g>
+</g>
+<text id="半減期モデルは要件どおりの固定値のため変更できません。_7" fill="#75685C" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="12" letter-spacing="0em"><tspan x="84" y="1525.22">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;&#x306f;&#x8981;&#x4ef6;&#x3069;&#x304a;&#x308a;&#x306e;&#x56fa;&#x5b9a;&#x5024;&#x306e;&#x305f;&#x3081;&#x5909;&#x66f4;&#x3067;&#x304d;&#x307e;&#x305b;&#x3093;&#x3002;</tspan></text>
+</g>
+<g id="画面下部_7" clip-path="url(#clip76_0_1)">
+<g id="メインナビゲーション_7">
+<rect id="区切り線_28" x="84" y="1946" width="362" height="1" fill="#DCCFC3"/>
+<g id="タブ_7">
+<g id="タブ / 今日_7">
+<mask id="stroke12_0_1" fill="white">
+<path d="M120 1964C120 1961.24 122.239 1959 125 1959H133C135.761 1959 138 1961.24 138 1964V1972C138 1974.76 135.761 1977 133 1977H125C122.239 1977 120 1974.76 120 1972V1964Z"/>
+</mask>
+<path id="タブ記号_25" d="M125 1977H133C135.761 1977 138 1974.76 138 1972V1964C138 1961.24 135.761 1959 133 1959H125C122.239 1959 120 1961.24 120 1964V1972C120 1974.76 122.239 1977 125 1977Z" stroke-width="3" stroke="#897769" mask="url(#stroke12_0_1)"/>
+<text id="今日_7" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="118" y="1992.91">&#x4eca;&#x65e5;</tspan></text>
+</g>
+<g id="タブ / 履歴_7">
+<mask id="stroke13_0_1" fill="white">
+<path d="M210 1964C210 1961.24 212.239 1959 215 1959H223C225.761 1959 228 1961.24 228 1964V1972C228 1974.76 225.761 1977 223 1977H215C212.239 1977 210 1974.76 210 1972V1964Z"/>
+</mask>
+<path id="タブ記号_26" d="M215 1977H223C225.761 1977 228 1974.76 228 1972V1964C228 1961.24 225.761 1959 223 1959H215C212.239 1959 210 1961.24 210 1964V1972C210 1974.76 212.239 1977 215 1977Z" stroke-width="3" stroke="#897769" mask="url(#stroke13_0_1)"/>
+<text id="履歴_7" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="208" y="1992.91">&#x5c65;&#x6b74;</tspan></text>
+</g>
+<g id="タブ / 統計_7">
+<circle id="タブ記号_27" cx="309" cy="1968" r="8.25" stroke-width="1.5" stroke="#897769"/>
+<text id="統計_7" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="298" y="1992.91">&#x7d71;&#x8a08;</tspan></text>
+</g>
+<g id="タブ / 設定_7">
+<circle id="タブ記号_28" cx="399" cy="1968" r="9" fill="#994A08"/>
+<text id="設定_14" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" font-weight="600" letter-spacing="0em"><tspan x="388" y="1992.91">&#x8a2d;&#x5b9a;</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g id="外観ポップアップ_3" filter="url(#filter2_d_0_1)">
+<path d="M199 1504C199 1495.16 206.163 1488 215 1488H415C423.837 1488 431 1495.16 431 1504V1626C431 1634.84 423.837 1642 415 1642H215C206.163 1642 199 1634.84 199 1626V1504Z" fill="#FFFDF9"/>
+<path d="M215 1488.5H415C423.56 1488.5 430.5 1495.44 430.5 1504V1626C430.5 1634.56 423.56 1641.5 415 1641.5H215C206.44 1641.5 199.5 1634.56 199.5 1626V1504C199.5 1495.44 206.44 1488.5 215 1488.5Z" stroke="#DCCFC3"/>
+<g id="外観メニュー項目 0_3">
+<path d="M208 1507C208 1501.48 212.477 1497 218 1497H414C419.523 1497 424 1501.48 424 1507V1531C424 1536.52 419.523 1541 414 1541H218C212.477 1541 208 1536.52 208 1531V1507Z" fill="#FAEADD"/>
+<g id="モード選択 / auto_3" clip-path="url(#clip77_0_1)">
+<g id="端末に合わせる_8" clip-path="url(#clip78_0_1)">
+<g id="Icon / monitor_6">
+<path id="Vector_79" d="M221.333 1511.5H234.667C235.587 1511.5 236.333 1512.25 236.333 1513.17V1521.5C236.333 1522.42 235.587 1523.17 234.667 1523.17H221.333C220.413 1523.17 219.667 1522.42 219.667 1521.5V1513.17C219.667 1512.25 220.413 1511.5 221.333 1511.5Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_80" d="M224.667 1526.5H231.333" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_81" d="M228 1523.17V1526.5" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+<text id="端末に合わせる_9" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" font-weight="500" letter-spacing="0em"><tspan x="248" y="1523.34">&#x7aef;&#x672b;&#x306b;&#x5408;&#x308f;&#x305b;&#x308b;</tspan></text>
+</g>
+<g id="Icon / check_3">
+<path id="Vector_82" d="M410.667 1514L401.5 1523.17L397.333 1519" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#994A08"/>
+</g>
+</g>
+</g>
+<g id="外観メニュー項目 1_3">
+<g id="モード選択 / light_3" clip-path="url(#clip79_0_1)">
+<g id="ライト_7" clip-path="url(#clip80_0_1)">
+<g id="Icon / sun_5" clip-path="url(#clip81_0_1)">
+<path id="Vector_83" d="M231.333 1565C231.333 1566.84 229.841 1568.33 228 1568.33C226.159 1568.33 224.667 1566.84 224.667 1565C224.667 1563.16 226.159 1561.67 228 1561.67C229.841 1561.67 231.333 1563.16 231.333 1565Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_84" d="M228 1556.67V1558.33" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_85" d="M228 1571.67V1573.33" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_86" d="M222.108 1559.11L223.283 1560.28" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_87" d="M232.717 1569.72L233.892 1570.89" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_88" d="M219.667 1565H221.333" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_89" d="M234.667 1565H236.333" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_90" d="M223.283 1569.72L222.108 1570.89" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_91" d="M233.892 1559.11L232.717 1560.28" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+<text id="ライト_8" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="248" y="1569.34">&#x30e9;&#x30a4;&#x30c8;</tspan></text>
+</g>
+</g>
+</g>
+<g id="外観メニュー項目 2_3">
+<g id="モード選択 / dark_3" clip-path="url(#clip82_0_1)">
+<g id="ダーク_7" clip-path="url(#clip83_0_1)">
+<g id="Icon / moon_5">
+<path id="Vector_92" d="M235.487 1611.41C235.409 1612.85 234.914 1614.25 234.061 1615.42C233.208 1616.59 232.034 1617.49 230.681 1618C229.328 1618.52 227.853 1618.64 226.436 1618.34C225.019 1618.03 223.72 1617.33 222.695 1616.3C221.671 1615.28 220.965 1613.98 220.663 1612.56C220.361 1611.15 220.476 1609.67 220.994 1608.32C221.512 1606.97 222.411 1605.79 223.582 1604.94C224.753 1604.09 226.146 1603.59 227.593 1603.51C227.931 1603.49 228.107 1603.9 227.928 1604.18C227.329 1605.14 227.072 1606.27 227.2 1607.4C227.328 1608.52 227.833 1609.57 228.633 1610.37C229.432 1611.17 230.479 1611.67 231.602 1611.8C232.726 1611.93 233.859 1611.67 234.818 1611.07C235.105 1610.89 235.506 1611.07 235.487 1611.41Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+<text id="ダーク_8" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="248" y="1615.34">&#x30c0;&#x30fc;&#x30af;</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="設定 · 端末に合わせる（メニュー開） / Dark">
+<rect width="402" height="874" transform="translate(488 1146)" fill="#17130F"/>
+<g id="画面コンテンツ_8" clip-path="url(#clip84_0_1)">
+<text id="設定_15" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="26" font-weight="600" letter-spacing="0em"><tspan x="508" y="1233.56">&#x8a2d;&#x5b9a;</tspan></text>
+<g id="設定カード_8">
+<path d="M530 1259.5H848C859.874 1259.5 869.5 1269.13 869.5 1281V1476.5C869.5 1488.37 859.874 1498 848 1498H530C518.126 1498 508.5 1488.37 508.5 1476.5V1281C508.5 1269.13 518.126 1259.5 530 1259.5Z" fill="#221C16"/>
+<path d="M530 1259.5H848C859.874 1259.5 869.5 1269.13 869.5 1281V1476.5C869.5 1488.37 859.874 1498 848 1498H530C518.126 1498 508.5 1488.37 508.5 1476.5V1281C508.5 1269.13 518.126 1259.5 530 1259.5Z" stroke="#3B3128"/>
+<g id="就寝時刻_15" clip-path="url(#clip85_0_1)">
+<text id="就寝時刻_16" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="525" y="1292.15">&#x5c31;&#x5bdd;&#x6642;&#x523b;</tspan></text>
+<g id="就寝時刻の入力_8" clip-path="url(#clip86_0_1)">
+<text id="23:00_8" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="16" letter-spacing="0em"><tspan x="785" y="1293.5">23:00</tspan></text>
+<g id="Icon / clock_8">
+<path id="Vector_93" d="M853.667 1287.5C853.667 1291.18 850.682 1294.17 847 1294.17C843.318 1294.17 840.333 1291.18 840.333 1287.5C840.333 1283.82 843.318 1280.83 847 1280.83C850.682 1280.83 853.667 1283.82 853.667 1287.5Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_94" d="M847 1283.5V1287.5H849.667" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+</g>
+</g>
+<rect id="区切り線_29" x="525" y="1313" width="330" height="1" fill="#3B3128"/>
+<g id="半減期モデル_15" clip-path="url(#clip87_0_1)">
+<text id="半減期モデル_16" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="525" y="1344.65">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;</tspan></text>
+<text id="固定 5.0h_8" fill="#9B8D80" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="16" letter-spacing="0em"><tspan x="784" y="1344.96">&#x56fa;&#x5b9a; 5.0h</tspan></text>
+</g>
+<rect id="区切り線_30" x="525" y="1366" width="330" height="1" fill="#3B3128"/>
+<g id="1日の摂取上限_15" clip-path="url(#clip88_0_1)">
+<text id="1日の摂取上限_16" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="525" y="1399.4">1&#x65e5;&#x306e;&#x6442;&#x53d6;&#x4e0a;&#x9650;</tspan></text>
+<g id="上限値_8" clip-path="url(#clip89_0_1)">
+<g id="数値入力_8" clip-path="url(#clip90_0_1)">
+<text id="400_8" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="17" letter-spacing="0em"><tspan x="802" y="1398.38">400</tspan></text>
+<rect id="入力の下線_8" x="773" y="1407" width="60" height="1.5" fill="#E8913F"/>
+</g>
+<text id="mg_8" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="13" letter-spacing="0em"><tspan x="839" y="1399.62">mg</tspan></text>
+</g>
+</g>
+<rect id="区切り線_31" x="525" y="1422.5" width="330" height="1" fill="#3B3128"/>
+<g id="外観の設定_8" clip-path="url(#clip91_0_1)">
+<text id="外観_8" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="525" y="1464.15">&#x5916;&#x89b3;</tspan></text>
+<g id="外観メニューボタン_8">
+<path d="M699 1438H833C844.874 1438 854.5 1447.63 854.5 1459.5C854.5 1471.37 844.874 1481 833 1481H699C687.126 1481 677.5 1471.37 677.5 1459.5C677.5 1447.63 687.126 1438 699 1438Z" fill="#221C16"/>
+<path d="M699 1438H833C844.874 1438 854.5 1447.63 854.5 1459.5C854.5 1471.37 844.874 1481 833 1481H699C687.126 1481 677.5 1471.37 677.5 1459.5C677.5 1447.63 687.126 1438 699 1438Z" stroke="#827367"/>
+<g id="Icon / monitor_7">
+<path id="Vector_95" d="M695.333 1452H708.667C709.587 1452 710.333 1452.75 710.333 1453.67V1462C710.333 1462.92 709.587 1463.67 708.667 1463.67H695.333C694.413 1463.67 693.667 1462.92 693.667 1462V1453.67C693.667 1452.75 694.413 1452 695.333 1452Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_96" d="M698.667 1467H705.333" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_97" d="M702 1463.67V1467" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+<text id="端末に合わせる_10" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="720" y="1463.84">&#x7aef;&#x672b;&#x306b;&#x5408;&#x308f;&#x305b;&#x308b;</tspan></text>
+<g id="Icon / chevron-up_4">
+<path id="Vector_98" d="M838 1461.5L834 1457.5L830 1461.5" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+</g>
+</g>
+</g>
+<text id="半減期モデルは要件どおりの固定値のため変更できません。_8" fill="#9B8D80" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="12" letter-spacing="0em"><tspan x="508" y="1525.22">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;&#x306f;&#x8981;&#x4ef6;&#x3069;&#x304a;&#x308a;&#x306e;&#x56fa;&#x5b9a;&#x5024;&#x306e;&#x305f;&#x3081;&#x5909;&#x66f4;&#x3067;&#x304d;&#x307e;&#x305b;&#x3093;&#x3002;</tspan></text>
+</g>
+<g id="画面下部_8" clip-path="url(#clip92_0_1)">
+<g id="メインナビゲーション_8">
+<rect id="区切り線_32" x="508" y="1946" width="362" height="1" fill="#3B3128"/>
+<g id="タブ_8">
+<g id="タブ / 今日_8">
+<mask id="stroke14_0_1" fill="white">
+<path d="M544 1964C544 1961.24 546.239 1959 549 1959H557C559.761 1959 562 1961.24 562 1964V1972C562 1974.76 559.761 1977 557 1977H549C546.239 1977 544 1974.76 544 1972V1964Z"/>
+</mask>
+<path id="タブ記号_29" d="M549 1977H557C559.761 1977 562 1974.76 562 1972V1964C562 1961.24 559.761 1959 557 1959H549C546.239 1959 544 1961.24 544 1964V1972C544 1974.76 546.239 1977 549 1977Z" stroke-width="3" stroke="#827367" mask="url(#stroke14_0_1)"/>
+<text id="今日_8" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="542" y="1992.91">&#x4eca;&#x65e5;</tspan></text>
+</g>
+<g id="タブ / 履歴_8">
+<mask id="stroke15_0_1" fill="white">
+<path d="M634 1964C634 1961.24 636.239 1959 639 1959H647C649.761 1959 652 1961.24 652 1964V1972C652 1974.76 649.761 1977 647 1977H639C636.239 1977 634 1974.76 634 1972V1964Z"/>
+</mask>
+<path id="タブ記号_30" d="M639 1977H647C649.761 1977 652 1974.76 652 1972V1964C652 1961.24 649.761 1959 647 1959H639C636.239 1959 634 1961.24 634 1964V1972C634 1974.76 636.239 1977 639 1977Z" stroke-width="3" stroke="#827367" mask="url(#stroke15_0_1)"/>
+<text id="履歴_8" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="632" y="1992.91">&#x5c65;&#x6b74;</tspan></text>
+</g>
+<g id="タブ / 統計_8">
+<circle id="タブ記号_31" cx="733" cy="1968" r="8.25" stroke-width="1.5" stroke="#827367"/>
+<text id="統計_8" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="722" y="1992.91">&#x7d71;&#x8a08;</tspan></text>
+</g>
+<g id="タブ / 設定_8">
+<circle id="タブ記号_32" cx="823" cy="1968" r="9" fill="#E8913F"/>
+<text id="設定_16" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" font-weight="600" letter-spacing="0em"><tspan x="812" y="1992.91">&#x8a2d;&#x5b9a;</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g id="外観ポップアップ_4" filter="url(#filter3_d_0_1)">
+<path d="M623 1504C623 1495.16 630.163 1488 639 1488H839C847.837 1488 855 1495.16 855 1504V1626C855 1634.84 847.837 1642 839 1642H639C630.163 1642 623 1634.84 623 1626V1504Z" fill="#30261D"/>
+<path d="M639 1488.5H839C847.56 1488.5 854.5 1495.44 854.5 1504V1626C854.5 1634.56 847.56 1641.5 839 1641.5H639C630.44 1641.5 623.5 1634.56 623.5 1626V1504C623.5 1495.44 630.44 1488.5 639 1488.5Z" stroke="#3B3128"/>
+<g id="外観メニュー項目 0_4">
+<path d="M632 1507C632 1501.48 636.477 1497 642 1497H838C843.523 1497 848 1501.48 848 1507V1531C848 1536.52 843.523 1541 838 1541H642C636.477 1541 632 1536.52 632 1531V1507Z" fill="#372619"/>
+<g id="モード選択 / auto_4" clip-path="url(#clip93_0_1)">
+<g id="端末に合わせる_11" clip-path="url(#clip94_0_1)">
+<g id="Icon / monitor_8">
+<path id="Vector_99" d="M645.333 1511.5H658.667C659.587 1511.5 660.333 1512.25 660.333 1513.17V1521.5C660.333 1522.42 659.587 1523.17 658.667 1523.17H645.333C644.413 1523.17 643.667 1522.42 643.667 1521.5V1513.17C643.667 1512.25 644.413 1511.5 645.333 1511.5Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_100" d="M648.667 1526.5H655.333" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_101" d="M652 1523.17V1526.5" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+<text id="端末に合わせる_12" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" font-weight="500" letter-spacing="0em"><tspan x="672" y="1523.34">&#x7aef;&#x672b;&#x306b;&#x5408;&#x308f;&#x305b;&#x308b;</tspan></text>
+</g>
+<g id="Icon / check_4">
+<path id="Vector_102" d="M834.667 1514L825.5 1523.17L821.333 1519" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#E8913F"/>
+</g>
+</g>
+</g>
+<g id="外観メニュー項目 1_4">
+<g id="モード選択 / light_4" clip-path="url(#clip95_0_1)">
+<g id="ライト_9" clip-path="url(#clip96_0_1)">
+<g id="Icon / sun_6" clip-path="url(#clip97_0_1)">
+<path id="Vector_103" d="M655.333 1565C655.333 1566.84 653.841 1568.33 652 1568.33C650.159 1568.33 648.667 1566.84 648.667 1565C648.667 1563.16 650.159 1561.67 652 1561.67C653.841 1561.67 655.333 1563.16 655.333 1565Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_104" d="M652 1556.67V1558.33" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_105" d="M652 1571.67V1573.33" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_106" d="M646.108 1559.11L647.283 1560.28" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_107" d="M656.717 1569.72L657.892 1570.89" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_108" d="M643.667 1565H645.333" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_109" d="M658.667 1565H660.333" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_110" d="M647.283 1569.72L646.108 1570.89" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_111" d="M657.892 1559.11L656.717 1560.28" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+<text id="ライト_10" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="672" y="1569.34">&#x30e9;&#x30a4;&#x30c8;</tspan></text>
+</g>
+</g>
+</g>
+<g id="外観メニュー項目 2_4">
+<g id="モード選択 / dark_4" clip-path="url(#clip98_0_1)">
+<g id="ダーク_9" clip-path="url(#clip99_0_1)">
+<g id="Icon / moon_6">
+<path id="Vector_112" d="M659.487 1611.41C659.409 1612.85 658.914 1614.25 658.061 1615.42C657.208 1616.59 656.034 1617.49 654.681 1618C653.328 1618.52 651.853 1618.64 650.436 1618.34C649.019 1618.03 647.72 1617.33 646.695 1616.3C645.671 1615.28 644.965 1613.98 644.663 1612.56C644.361 1611.15 644.476 1609.67 644.994 1608.32C645.512 1606.97 646.411 1605.79 647.582 1604.94C648.753 1604.09 650.146 1603.59 651.593 1603.51C651.931 1603.49 652.107 1603.9 651.928 1604.18C651.329 1605.14 651.072 1606.27 651.2 1607.4C651.328 1608.52 651.833 1609.57 652.633 1610.37C653.432 1611.17 654.479 1611.67 655.602 1611.8C656.726 1611.93 657.859 1611.67 658.818 1611.07C659.105 1610.89 659.506 1611.07 659.487 1611.41Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+<text id="ダーク_10" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="672" y="1615.34">&#x30c0;&#x30fc;&#x30af;</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+<text id="設定 · 上限値を編集中" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="16" font-weight="600" letter-spacing="0em"><tspan x="956" y="1130.96">&#x8a2d;&#x5b9a; &#xb7; &#x4e0a;&#x9650;&#x5024;&#x3092;&#x7de8;&#x96c6;&#x4e2d;</tspan></text>
+<g id="設定 · 上限値を編集中 / Light">
+<rect width="402" height="874" transform="translate(956 1146)" fill="#FBF8F4"/>
+<g id="画面コンテンツ_9" clip-path="url(#clip100_0_1)">
+<text id="設定_17" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="26" font-weight="600" letter-spacing="0em"><tspan x="976" y="1233.56">&#x8a2d;&#x5b9a;</tspan></text>
+<g id="設定カード_9">
+<path d="M998 1259.5H1316C1327.87 1259.5 1337.5 1269.13 1337.5 1281V1480.5C1337.5 1492.37 1327.87 1502 1316 1502H998C986.126 1502 976.5 1492.37 976.5 1480.5V1281C976.5 1269.13 986.126 1259.5 998 1259.5Z" fill="white"/>
+<path d="M998 1259.5H1316C1327.87 1259.5 1337.5 1269.13 1337.5 1281V1480.5C1337.5 1492.37 1327.87 1502 1316 1502H998C986.126 1502 976.5 1492.37 976.5 1480.5V1281C976.5 1269.13 986.126 1259.5 998 1259.5Z" stroke="#DCCFC3"/>
+<g id="就寝時刻_17" clip-path="url(#clip101_0_1)">
+<text id="就寝時刻_18" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="993" y="1292.15">&#x5c31;&#x5bdd;&#x6642;&#x523b;</tspan></text>
+<g id="就寝時刻の入力_9" clip-path="url(#clip102_0_1)">
+<text id="23:00_9" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="16" letter-spacing="0em"><tspan x="1253" y="1293.5">23:00</tspan></text>
+<g id="Icon / clock_9">
+<path id="Vector_113" d="M1321.67 1287.5C1321.67 1291.18 1318.68 1294.17 1315 1294.17C1311.32 1294.17 1308.33 1291.18 1308.33 1287.5C1308.33 1283.82 1311.32 1280.83 1315 1280.83C1318.68 1280.83 1321.67 1283.82 1321.67 1287.5Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_114" d="M1315 1283.5V1287.5H1317.67" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+</g>
+</g>
+<rect id="区切り線_33" x="993" y="1313" width="330" height="1" fill="#DCCFC3"/>
+<g id="半減期モデル_17" clip-path="url(#clip103_0_1)">
+<text id="半減期モデル_18" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="993" y="1344.65">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;</tspan></text>
+<text id="固定 5.0h_9" fill="#75685C" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="16" letter-spacing="0em"><tspan x="1252" y="1344.96">&#x56fa;&#x5b9a; 5.0h</tspan></text>
+</g>
+<rect id="区切り線_34" x="993" y="1366" width="330" height="1" fill="#DCCFC3"/>
+<g id="1日の摂取上限_17" clip-path="url(#clip104_0_1)">
+<text id="1日の摂取上限_18" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="993" y="1401.4">1&#x65e5;&#x306e;&#x6442;&#x53d6;&#x4e0a;&#x9650;</tspan></text>
+<g id="上限値_9" clip-path="url(#clip105_0_1)">
+<g id="数値入力_9">
+<g clip-path="url(#clip106_0_1)">
+<text id="350" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="17" letter-spacing="0em"><tspan x="1268" y="1400.38">350</tspan></text>
+<rect id="入力の下線_9" x="1239" y="1409" width="60" height="1.5" fill="#994A08"/>
+</g>
+<path d="M1246 1382H1296C1298.21 1382 1300 1383.79 1300 1386V1407.5C1300 1409.71 1298.21 1411.5 1296 1411.5H1246C1243.79 1411.5 1242 1409.71 1242 1407.5V1386C1242 1383.79 1243.79 1382 1246 1382Z" stroke="#994A08" stroke-width="2"/>
+</g>
+<text id="mg_9" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="13" letter-spacing="0em"><tspan x="1307" y="1401.62">mg</tspan></text>
+</g>
+</g>
+<rect id="区切り線_35" x="993" y="1426.5" width="330" height="1" fill="#DCCFC3"/>
+<g id="外観の設定_9" clip-path="url(#clip107_0_1)">
+<text id="外観_9" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="993" y="1468.15">&#x5916;&#x89b3;</tspan></text>
+<g id="外観メニューボタン_9">
+<path d="M1223 1442H1301C1312.87 1442 1322.5 1451.63 1322.5 1463.5C1322.5 1475.37 1312.87 1485 1301 1485H1223C1211.13 1485 1201.5 1475.37 1201.5 1463.5C1201.5 1451.63 1211.13 1442 1223 1442Z" fill="white"/>
+<path d="M1223 1442H1301C1312.87 1442 1322.5 1451.63 1322.5 1463.5C1322.5 1475.37 1312.87 1485 1301 1485H1223C1211.13 1485 1201.5 1475.37 1201.5 1463.5C1201.5 1451.63 1211.13 1442 1223 1442Z" stroke="#897769"/>
+<g id="Icon / sun_7">
+<path id="Vector_115" d="M1229.33 1463.5C1229.33 1465.34 1227.84 1466.83 1226 1466.83C1224.16 1466.83 1222.67 1465.34 1222.67 1463.5C1222.67 1461.66 1224.16 1460.17 1226 1460.17C1227.84 1460.17 1229.33 1461.66 1229.33 1463.5Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_116" d="M1226 1455.17V1456.83" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_117" d="M1226 1470.17V1471.83" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_118" d="M1220.11 1457.61L1221.28 1458.78" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_119" d="M1230.72 1468.22L1231.89 1469.39" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_120" d="M1217.67 1463.5H1219.33" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_121" d="M1232.67 1463.5H1234.33" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_122" d="M1221.28 1468.22L1220.11 1469.39" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_123" d="M1231.89 1457.61L1230.72 1458.78" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+<text id="ライト_11" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="1244" y="1467.84">&#x30e9;&#x30a4;&#x30c8;</tspan></text>
+<g id="Icon / chevron-down_5">
+<path id="Vector_124" d="M1298 1461.5L1302 1465.5L1306 1461.5" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+</g>
+</g>
+</g>
+<text id="半減期モデルは要件どおりの固定値のため変更できません。_9" fill="#75685C" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="12" letter-spacing="0em"><tspan x="976" y="1529.22">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;&#x306f;&#x8981;&#x4ef6;&#x3069;&#x304a;&#x308a;&#x306e;&#x56fa;&#x5b9a;&#x5024;&#x306e;&#x305f;&#x3081;&#x5909;&#x66f4;&#x3067;&#x304d;&#x307e;&#x305b;&#x3093;&#x3002;</tspan></text>
+</g>
+<g id="画面下部_9" clip-path="url(#clip108_0_1)">
+<g id="メインナビゲーション_9">
+<rect id="区切り線_36" x="976" y="1946" width="362" height="1" fill="#DCCFC3"/>
+<g id="タブ_9">
+<g id="タブ / 今日_9">
+<mask id="stroke16_0_1" fill="white">
+<path d="M1012 1964C1012 1961.24 1014.24 1959 1017 1959H1025C1027.76 1959 1030 1961.24 1030 1964V1972C1030 1974.76 1027.76 1977 1025 1977H1017C1014.24 1977 1012 1974.76 1012 1972V1964Z"/>
+</mask>
+<path id="タブ記号_33" d="M1017 1977H1025C1027.76 1977 1030 1974.76 1030 1972V1964C1030 1961.24 1027.76 1959 1025 1959H1017C1014.24 1959 1012 1961.24 1012 1964V1972C1012 1974.76 1014.24 1977 1017 1977Z" stroke-width="3" stroke="#897769" mask="url(#stroke16_0_1)"/>
+<text id="今日_9" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="1010" y="1992.91">&#x4eca;&#x65e5;</tspan></text>
+</g>
+<g id="タブ / 履歴_9">
+<mask id="stroke17_0_1" fill="white">
+<path d="M1102 1964C1102 1961.24 1104.24 1959 1107 1959H1115C1117.76 1959 1120 1961.24 1120 1964V1972C1120 1974.76 1117.76 1977 1115 1977H1107C1104.24 1977 1102 1974.76 1102 1972V1964Z"/>
+</mask>
+<path id="タブ記号_34" d="M1107 1977H1115C1117.76 1977 1120 1974.76 1120 1972V1964C1120 1961.24 1117.76 1959 1115 1959H1107C1104.24 1959 1102 1961.24 1102 1964V1972C1102 1974.76 1104.24 1977 1107 1977Z" stroke-width="3" stroke="#897769" mask="url(#stroke17_0_1)"/>
+<text id="履歴_9" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="1100" y="1992.91">&#x5c65;&#x6b74;</tspan></text>
+</g>
+<g id="タブ / 統計_9">
+<circle id="タブ記号_35" cx="1201" cy="1968" r="8.25" stroke-width="1.5" stroke="#897769"/>
+<text id="統計_9" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="1190" y="1992.91">&#x7d71;&#x8a08;</tspan></text>
+</g>
+<g id="タブ / 設定_9">
+<circle id="タブ記号_36" cx="1291" cy="1968" r="9" fill="#994A08"/>
+<text id="設定_18" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" font-weight="600" letter-spacing="0em"><tspan x="1280" y="1992.91">&#x8a2d;&#x5b9a;</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="設定 · 上限値を編集中 / Dark">
+<rect width="402" height="874" transform="translate(1380 1146)" fill="#17130F"/>
+<g id="画面コンテンツ_10" clip-path="url(#clip109_0_1)">
+<text id="設定_19" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="26" font-weight="600" letter-spacing="0em"><tspan x="1400" y="1233.56">&#x8a2d;&#x5b9a;</tspan></text>
+<g id="設定カード_10">
+<path d="M1422 1259.5H1740C1751.87 1259.5 1761.5 1269.13 1761.5 1281V1480.5C1761.5 1492.37 1751.87 1502 1740 1502H1422C1410.13 1502 1400.5 1492.37 1400.5 1480.5V1281C1400.5 1269.13 1410.13 1259.5 1422 1259.5Z" fill="#221C16"/>
+<path d="M1422 1259.5H1740C1751.87 1259.5 1761.5 1269.13 1761.5 1281V1480.5C1761.5 1492.37 1751.87 1502 1740 1502H1422C1410.13 1502 1400.5 1492.37 1400.5 1480.5V1281C1400.5 1269.13 1410.13 1259.5 1422 1259.5Z" stroke="#3B3128"/>
+<g id="就寝時刻_19" clip-path="url(#clip110_0_1)">
+<text id="就寝時刻_20" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="1417" y="1292.15">&#x5c31;&#x5bdd;&#x6642;&#x523b;</tspan></text>
+<g id="就寝時刻の入力_10" clip-path="url(#clip111_0_1)">
+<text id="23:00_10" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="16" letter-spacing="0em"><tspan x="1677" y="1293.5">23:00</tspan></text>
+<g id="Icon / clock_10">
+<path id="Vector_125" d="M1745.67 1287.5C1745.67 1291.18 1742.68 1294.17 1739 1294.17C1735.32 1294.17 1732.33 1291.18 1732.33 1287.5C1732.33 1283.82 1735.32 1280.83 1739 1280.83C1742.68 1280.83 1745.67 1283.82 1745.67 1287.5Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_126" d="M1739 1283.5V1287.5H1741.67" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+</g>
+</g>
+<rect id="区切り線_37" x="1417" y="1313" width="330" height="1" fill="#3B3128"/>
+<g id="半減期モデル_19" clip-path="url(#clip112_0_1)">
+<text id="半減期モデル_20" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="1417" y="1344.65">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;</tspan></text>
+<text id="固定 5.0h_10" fill="#9B8D80" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="16" letter-spacing="0em"><tspan x="1676" y="1344.96">&#x56fa;&#x5b9a; 5.0h</tspan></text>
+</g>
+<rect id="区切り線_38" x="1417" y="1366" width="330" height="1" fill="#3B3128"/>
+<g id="1日の摂取上限_19" clip-path="url(#clip113_0_1)">
+<text id="1日の摂取上限_20" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="1417" y="1401.4">1&#x65e5;&#x306e;&#x6442;&#x53d6;&#x4e0a;&#x9650;</tspan></text>
+<g id="上限値_10" clip-path="url(#clip114_0_1)">
+<g id="数値入力_10">
+<g clip-path="url(#clip115_0_1)">
+<text id="350_2" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="17" letter-spacing="0em"><tspan x="1692" y="1400.38">350</tspan></text>
+<rect id="入力の下線_10" x="1663" y="1409" width="60" height="1.5" fill="#E8913F"/>
+</g>
+<path d="M1670 1382H1720C1722.21 1382 1724 1383.79 1724 1386V1407.5C1724 1409.71 1722.21 1411.5 1720 1411.5H1670C1667.79 1411.5 1666 1409.71 1666 1407.5V1386C1666 1383.79 1667.79 1382 1670 1382Z" stroke="#E8913F" stroke-width="2"/>
+</g>
+<text id="mg_10" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="13" letter-spacing="0em"><tspan x="1731" y="1401.62">mg</tspan></text>
+</g>
+</g>
+<rect id="区切り線_39" x="1417" y="1426.5" width="330" height="1" fill="#3B3128"/>
+<g id="外観の設定_10" clip-path="url(#clip116_0_1)">
+<text id="外観_10" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="1417" y="1468.15">&#x5916;&#x89b3;</tspan></text>
+<g id="外観メニューボタン_10">
+<path d="M1647 1442H1725C1736.87 1442 1746.5 1451.63 1746.5 1463.5C1746.5 1475.37 1736.87 1485 1725 1485H1647C1635.13 1485 1625.5 1475.37 1625.5 1463.5C1625.5 1451.63 1635.13 1442 1647 1442Z" fill="#221C16"/>
+<path d="M1647 1442H1725C1736.87 1442 1746.5 1451.63 1746.5 1463.5C1746.5 1475.37 1736.87 1485 1725 1485H1647C1635.13 1485 1625.5 1475.37 1625.5 1463.5C1625.5 1451.63 1635.13 1442 1647 1442Z" stroke="#827367"/>
+<g id="Icon / moon_7">
+<path id="Vector_127" d="M1657.49 1463.91C1657.41 1465.35 1656.91 1466.75 1656.06 1467.92C1655.21 1469.09 1654.03 1469.99 1652.68 1470.5C1651.33 1471.02 1649.85 1471.14 1648.44 1470.84C1647.02 1470.53 1645.72 1469.83 1644.7 1468.8C1643.67 1467.78 1642.97 1466.48 1642.66 1465.06C1642.36 1463.65 1642.48 1462.17 1642.99 1460.82C1643.51 1459.47 1644.41 1458.29 1645.58 1457.44C1646.75 1456.59 1648.15 1456.09 1649.59 1456.01C1649.93 1455.99 1650.11 1456.4 1649.93 1456.68C1649.33 1457.64 1649.07 1458.77 1649.2 1459.9C1649.33 1461.02 1649.83 1462.07 1650.63 1462.87C1651.43 1463.67 1652.48 1464.17 1653.6 1464.3C1654.73 1464.43 1655.86 1464.17 1656.82 1463.57C1657.11 1463.39 1657.51 1463.57 1657.49 1463.91Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+<text id="ダーク_11" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="1668" y="1467.84">&#x30c0;&#x30fc;&#x30af;</tspan></text>
+<g id="Icon / chevron-down_6">
+<path id="Vector_128" d="M1722 1461.5L1726 1465.5L1730 1461.5" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+</g>
+</g>
+</g>
+<text id="半減期モデルは要件どおりの固定値のため変更できません。_10" fill="#9B8D80" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="12" letter-spacing="0em"><tspan x="1400" y="1529.22">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;&#x306f;&#x8981;&#x4ef6;&#x3069;&#x304a;&#x308a;&#x306e;&#x56fa;&#x5b9a;&#x5024;&#x306e;&#x305f;&#x3081;&#x5909;&#x66f4;&#x3067;&#x304d;&#x307e;&#x305b;&#x3093;&#x3002;</tspan></text>
+</g>
+<g id="画面下部_10" clip-path="url(#clip117_0_1)">
+<g id="メインナビゲーション_10">
+<rect id="区切り線_40" x="1400" y="1946" width="362" height="1" fill="#3B3128"/>
+<g id="タブ_10">
+<g id="タブ / 今日_10">
+<mask id="stroke18_0_1" fill="white">
+<path d="M1436 1964C1436 1961.24 1438.24 1959 1441 1959H1449C1451.76 1959 1454 1961.24 1454 1964V1972C1454 1974.76 1451.76 1977 1449 1977H1441C1438.24 1977 1436 1974.76 1436 1972V1964Z"/>
+</mask>
+<path id="タブ記号_37" d="M1441 1977H1449C1451.76 1977 1454 1974.76 1454 1972V1964C1454 1961.24 1451.76 1959 1449 1959H1441C1438.24 1959 1436 1961.24 1436 1964V1972C1436 1974.76 1438.24 1977 1441 1977Z" stroke-width="3" stroke="#827367" mask="url(#stroke18_0_1)"/>
+<text id="今日_10" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="1434" y="1992.91">&#x4eca;&#x65e5;</tspan></text>
+</g>
+<g id="タブ / 履歴_10">
+<mask id="stroke19_0_1" fill="white">
+<path d="M1526 1964C1526 1961.24 1528.24 1959 1531 1959H1539C1541.76 1959 1544 1961.24 1544 1964V1972C1544 1974.76 1541.76 1977 1539 1977H1531C1528.24 1977 1526 1974.76 1526 1972V1964Z"/>
+</mask>
+<path id="タブ記号_38" d="M1531 1977H1539C1541.76 1977 1544 1974.76 1544 1972V1964C1544 1961.24 1541.76 1959 1539 1959H1531C1528.24 1959 1526 1961.24 1526 1964V1972C1526 1974.76 1528.24 1977 1531 1977Z" stroke-width="3" stroke="#827367" mask="url(#stroke19_0_1)"/>
+<text id="履歴_10" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="1524" y="1992.91">&#x5c65;&#x6b74;</tspan></text>
+</g>
+<g id="タブ / 統計_10">
+<circle id="タブ記号_39" cx="1625" cy="1968" r="8.25" stroke-width="1.5" stroke="#827367"/>
+<text id="統計_10" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="1614" y="1992.91">&#x7d71;&#x8a08;</tspan></text>
+</g>
+<g id="タブ / 設定_10">
+<circle id="タブ記号_40" cx="1715" cy="1968" r="9" fill="#E8913F"/>
+<text id="設定_20" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" font-weight="600" letter-spacing="0em"><tspan x="1704" y="1992.91">&#x8a2d;&#x5b9a;</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+<text id="設定 · 上限値の入力エラー" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="16" font-weight="600" letter-spacing="0em"><tspan x="1848" y="1130.96">&#x8a2d;&#x5b9a; &#xb7; &#x4e0a;&#x9650;&#x5024;&#x306e;&#x5165;&#x529b;&#x30a8;&#x30e9;&#x30fc;</tspan></text>
+<g id="設定 · 上限値の入力エラー / Light">
+<rect width="402" height="874" transform="translate(1848 1146)" fill="#FBF8F4"/>
+<g id="画面コンテンツ_11" clip-path="url(#clip118_0_1)">
+<text id="設定_21" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="26" font-weight="600" letter-spacing="0em"><tspan x="1868" y="1233.56">&#x8a2d;&#x5b9a;</tspan></text>
+<g id="設定カード_11">
+<path d="M1890 1259.5H2208C2219.87 1259.5 2229.5 1269.13 2229.5 1281V1476.5C2229.5 1488.37 2219.87 1498 2208 1498H1890C1878.13 1498 1868.5 1488.37 1868.5 1476.5V1281C1868.5 1269.13 1878.13 1259.5 1890 1259.5Z" fill="white"/>
+<path d="M1890 1259.5H2208C2219.87 1259.5 2229.5 1269.13 2229.5 1281V1476.5C2229.5 1488.37 2219.87 1498 2208 1498H1890C1878.13 1498 1868.5 1488.37 1868.5 1476.5V1281C1868.5 1269.13 1878.13 1259.5 1890 1259.5Z" stroke="#DCCFC3"/>
+<g id="就寝時刻_21" clip-path="url(#clip119_0_1)">
+<text id="就寝時刻_22" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="1885" y="1292.15">&#x5c31;&#x5bdd;&#x6642;&#x523b;</tspan></text>
+<g id="就寝時刻の入力_11" clip-path="url(#clip120_0_1)">
+<text id="23:00_11" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="16" letter-spacing="0em"><tspan x="2145" y="1293.5">23:00</tspan></text>
+<g id="Icon / clock_11">
+<path id="Vector_129" d="M2213.67 1287.5C2213.67 1291.18 2210.68 1294.17 2207 1294.17C2203.32 1294.17 2200.33 1291.18 2200.33 1287.5C2200.33 1283.82 2203.32 1280.83 2207 1280.83C2210.68 1280.83 2213.67 1283.82 2213.67 1287.5Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_130" d="M2207 1283.5V1287.5H2209.67" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+</g>
+</g>
+<rect id="区切り線_41" x="1885" y="1313" width="330" height="1" fill="#DCCFC3"/>
+<g id="半減期モデル_21" clip-path="url(#clip121_0_1)">
+<text id="半減期モデル_22" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="1885" y="1344.65">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;</tspan></text>
+<text id="固定 5.0h_11" fill="#75685C" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="16" letter-spacing="0em"><tspan x="2144" y="1344.96">&#x56fa;&#x5b9a; 5.0h</tspan></text>
+</g>
+<rect id="区切り線_42" x="1885" y="1366" width="330" height="1" fill="#DCCFC3"/>
+<g id="1日の摂取上限_21" clip-path="url(#clip122_0_1)">
+<text id="1日の摂取上限_22" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="1885" y="1399.4">1&#x65e5;&#x306e;&#x6442;&#x53d6;&#x4e0a;&#x9650;</tspan></text>
+<g id="上限値_11" clip-path="url(#clip123_0_1)">
+<g id="数値入力_11" clip-path="url(#clip124_0_1)">
+<text id="0" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="17" letter-spacing="0em"><tspan x="2182" y="1398.38">0</tspan></text>
+<rect id="入力の下線_11" x="2133" y="1407" width="60" height="1.5" fill="#B42339"/>
+</g>
+<text id="mg_11" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="13" letter-spacing="0em"><tspan x="2199" y="1399.62">mg</tspan></text>
+</g>
+</g>
+<rect id="区切り線_43" x="1885" y="1422.5" width="330" height="1" fill="#DCCFC3"/>
+<g id="外観の設定_11" clip-path="url(#clip125_0_1)">
+<text id="外観_11" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="1885" y="1464.15">&#x5916;&#x89b3;</tspan></text>
+<g id="外観メニューボタン_11">
+<path d="M2115 1438H2193C2204.87 1438 2214.5 1447.63 2214.5 1459.5C2214.5 1471.37 2204.87 1481 2193 1481H2115C2103.13 1481 2093.5 1471.37 2093.5 1459.5C2093.5 1447.63 2103.13 1438 2115 1438Z" fill="white"/>
+<path d="M2115 1438H2193C2204.87 1438 2214.5 1447.63 2214.5 1459.5C2214.5 1471.37 2204.87 1481 2193 1481H2115C2103.13 1481 2093.5 1471.37 2093.5 1459.5C2093.5 1447.63 2103.13 1438 2115 1438Z" stroke="#897769"/>
+<g id="Icon / sun_8">
+<path id="Vector_131" d="M2121.33 1459.5C2121.33 1461.34 2119.84 1462.83 2118 1462.83C2116.16 1462.83 2114.67 1461.34 2114.67 1459.5C2114.67 1457.66 2116.16 1456.17 2118 1456.17C2119.84 1456.17 2121.33 1457.66 2121.33 1459.5Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_132" d="M2118 1451.17V1452.83" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_133" d="M2118 1466.17V1467.83" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_134" d="M2112.11 1453.61L2113.28 1454.78" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_135" d="M2122.72 1464.22L2123.89 1465.39" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_136" d="M2109.67 1459.5H2111.33" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_137" d="M2124.67 1459.5H2126.33" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_138" d="M2113.28 1464.22L2112.11 1465.39" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_139" d="M2123.89 1453.61L2122.72 1454.78" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+<text id="ライト_12" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="2136" y="1463.84">&#x30e9;&#x30a4;&#x30c8;</tspan></text>
+<g id="Icon / chevron-down_7">
+<path id="Vector_140" d="M2190 1457.5L2194 1461.5L2198 1457.5" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+</g>
+</g>
+</g>
+<text id="半減期モデルは要件どおりの固定値のため変更できません。_11" fill="#75685C" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="12" letter-spacing="0em"><tspan x="1868" y="1525.22">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;&#x306f;&#x8981;&#x4ef6;&#x3069;&#x304a;&#x308a;&#x306e;&#x56fa;&#x5b9a;&#x5024;&#x306e;&#x305f;&#x3081;&#x5909;&#x66f4;&#x3067;&#x304d;&#x307e;&#x305b;&#x3093;&#x3002;</tspan></text>
+<text id="1以上の数値を入力してください。" fill="#B42339" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="1868" y="1559.34">1&#x4ee5;&#x4e0a;&#x306e;&#x6570;&#x5024;&#x3092;&#x5165;&#x529b;&#x3057;&#x3066;&#x304f;&#x3060;&#x3055;&#x3044;&#x3002;</tspan></text>
+</g>
+<g id="画面下部_11" clip-path="url(#clip126_0_1)">
+<g id="メインナビゲーション_11">
+<rect id="区切り線_44" x="1868" y="1946" width="362" height="1" fill="#DCCFC3"/>
+<g id="タブ_11">
+<g id="タブ / 今日_11">
+<mask id="stroke20_0_1" fill="white">
+<path d="M1904 1964C1904 1961.24 1906.24 1959 1909 1959H1917C1919.76 1959 1922 1961.24 1922 1964V1972C1922 1974.76 1919.76 1977 1917 1977H1909C1906.24 1977 1904 1974.76 1904 1972V1964Z"/>
+</mask>
+<path id="タブ記号_41" d="M1909 1977H1917C1919.76 1977 1922 1974.76 1922 1972V1964C1922 1961.24 1919.76 1959 1917 1959H1909C1906.24 1959 1904 1961.24 1904 1964V1972C1904 1974.76 1906.24 1977 1909 1977Z" stroke-width="3" stroke="#897769" mask="url(#stroke20_0_1)"/>
+<text id="今日_11" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="1902" y="1992.91">&#x4eca;&#x65e5;</tspan></text>
+</g>
+<g id="タブ / 履歴_11">
+<mask id="stroke21_0_1" fill="white">
+<path d="M1994 1964C1994 1961.24 1996.24 1959 1999 1959H2007C2009.76 1959 2012 1961.24 2012 1964V1972C2012 1974.76 2009.76 1977 2007 1977H1999C1996.24 1977 1994 1974.76 1994 1972V1964Z"/>
+</mask>
+<path id="タブ記号_42" d="M1999 1977H2007C2009.76 1977 2012 1974.76 2012 1972V1964C2012 1961.24 2009.76 1959 2007 1959H1999C1996.24 1959 1994 1961.24 1994 1964V1972C1994 1974.76 1996.24 1977 1999 1977Z" stroke-width="3" stroke="#897769" mask="url(#stroke21_0_1)"/>
+<text id="履歴_11" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="1992" y="1992.91">&#x5c65;&#x6b74;</tspan></text>
+</g>
+<g id="タブ / 統計_11">
+<circle id="タブ記号_43" cx="2093" cy="1968" r="8.25" stroke-width="1.5" stroke="#897769"/>
+<text id="統計_11" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="2082" y="1992.91">&#x7d71;&#x8a08;</tspan></text>
+</g>
+<g id="タブ / 設定_11">
+<circle id="タブ記号_44" cx="2183" cy="1968" r="9" fill="#994A08"/>
+<text id="設定_22" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" font-weight="600" letter-spacing="0em"><tspan x="2172" y="1992.91">&#x8a2d;&#x5b9a;</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="設定 · 上限値の入力エラー / Dark">
+<rect width="402" height="874" transform="translate(2272 1146)" fill="#17130F"/>
+<g id="画面コンテンツ_12" clip-path="url(#clip127_0_1)">
+<text id="設定_23" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="26" font-weight="600" letter-spacing="0em"><tspan x="2292" y="1233.56">&#x8a2d;&#x5b9a;</tspan></text>
+<g id="設定カード_12">
+<path d="M2314 1259.5H2632C2643.87 1259.5 2653.5 1269.13 2653.5 1281V1476.5C2653.5 1488.37 2643.87 1498 2632 1498H2314C2302.13 1498 2292.5 1488.37 2292.5 1476.5V1281C2292.5 1269.13 2302.13 1259.5 2314 1259.5Z" fill="#221C16"/>
+<path d="M2314 1259.5H2632C2643.87 1259.5 2653.5 1269.13 2653.5 1281V1476.5C2653.5 1488.37 2643.87 1498 2632 1498H2314C2302.13 1498 2292.5 1488.37 2292.5 1476.5V1281C2292.5 1269.13 2302.13 1259.5 2314 1259.5Z" stroke="#3B3128"/>
+<g id="就寝時刻_23" clip-path="url(#clip128_0_1)">
+<text id="就寝時刻_24" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="2309" y="1292.15">&#x5c31;&#x5bdd;&#x6642;&#x523b;</tspan></text>
+<g id="就寝時刻の入力_12" clip-path="url(#clip129_0_1)">
+<text id="23:00_12" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="16" letter-spacing="0em"><tspan x="2569" y="1293.5">23:00</tspan></text>
+<g id="Icon / clock_12">
+<path id="Vector_141" d="M2637.67 1287.5C2637.67 1291.18 2634.68 1294.17 2631 1294.17C2627.32 1294.17 2624.33 1291.18 2624.33 1287.5C2624.33 1283.82 2627.32 1280.83 2631 1280.83C2634.68 1280.83 2637.67 1283.82 2637.67 1287.5Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_142" d="M2631 1283.5V1287.5H2633.67" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+</g>
+</g>
+<rect id="区切り線_45" x="2309" y="1313" width="330" height="1" fill="#3B3128"/>
+<g id="半減期モデル_23" clip-path="url(#clip130_0_1)">
+<text id="半減期モデル_24" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="2309" y="1344.65">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;</tspan></text>
+<text id="固定 5.0h_12" fill="#9B8D80" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="16" letter-spacing="0em"><tspan x="2568" y="1344.96">&#x56fa;&#x5b9a; 5.0h</tspan></text>
+</g>
+<rect id="区切り線_46" x="2309" y="1366" width="330" height="1" fill="#3B3128"/>
+<g id="1日の摂取上限_23" clip-path="url(#clip131_0_1)">
+<text id="1日の摂取上限_24" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="2309" y="1399.4">1&#x65e5;&#x306e;&#x6442;&#x53d6;&#x4e0a;&#x9650;</tspan></text>
+<g id="上限値_12" clip-path="url(#clip132_0_1)">
+<g id="数値入力_12" clip-path="url(#clip133_0_1)">
+<text id="0_2" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="17" letter-spacing="0em"><tspan x="2606" y="1398.38">0</tspan></text>
+<rect id="入力の下線_12" x="2557" y="1407" width="60" height="1.5" fill="#EF886C"/>
+</g>
+<text id="mg_12" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="13" letter-spacing="0em"><tspan x="2623" y="1399.62">mg</tspan></text>
+</g>
+</g>
+<rect id="区切り線_47" x="2309" y="1422.5" width="330" height="1" fill="#3B3128"/>
+<g id="外観の設定_12" clip-path="url(#clip134_0_1)">
+<text id="外観_12" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="2309" y="1464.15">&#x5916;&#x89b3;</tspan></text>
+<g id="外観メニューボタン_12">
+<path d="M2539 1438H2617C2628.87 1438 2638.5 1447.63 2638.5 1459.5C2638.5 1471.37 2628.87 1481 2617 1481H2539C2527.13 1481 2517.5 1471.37 2517.5 1459.5C2517.5 1447.63 2527.13 1438 2539 1438Z" fill="#221C16"/>
+<path d="M2539 1438H2617C2628.87 1438 2638.5 1447.63 2638.5 1459.5C2638.5 1471.37 2628.87 1481 2617 1481H2539C2527.13 1481 2517.5 1471.37 2517.5 1459.5C2517.5 1447.63 2527.13 1438 2539 1438Z" stroke="#827367"/>
+<g id="Icon / moon_8">
+<path id="Vector_143" d="M2549.49 1459.91C2549.41 1461.35 2548.91 1462.75 2548.06 1463.92C2547.21 1465.09 2546.03 1465.99 2544.68 1466.5C2543.33 1467.02 2541.85 1467.14 2540.44 1466.84C2539.02 1466.53 2537.72 1465.83 2536.7 1464.8C2535.67 1463.78 2534.97 1462.48 2534.66 1461.06C2534.36 1459.65 2534.48 1458.17 2534.99 1456.82C2535.51 1455.47 2536.41 1454.29 2537.58 1453.44C2538.75 1452.59 2540.15 1452.09 2541.59 1452.01C2541.93 1451.99 2542.11 1452.4 2541.93 1452.68C2541.33 1453.64 2541.07 1454.77 2541.2 1455.9C2541.33 1457.02 2541.83 1458.07 2542.63 1458.87C2543.43 1459.67 2544.48 1460.17 2545.6 1460.3C2546.73 1460.43 2547.86 1460.17 2548.82 1459.57C2549.11 1459.39 2549.51 1459.57 2549.49 1459.91Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+<text id="ダーク_12" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="2560" y="1463.84">&#x30c0;&#x30fc;&#x30af;</tspan></text>
+<g id="Icon / chevron-down_8">
+<path id="Vector_144" d="M2614 1457.5L2618 1461.5L2622 1457.5" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+</g>
+</g>
+</g>
+<text id="半減期モデルは要件どおりの固定値のため変更できません。_12" fill="#9B8D80" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="12" letter-spacing="0em"><tspan x="2292" y="1525.22">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;&#x306f;&#x8981;&#x4ef6;&#x3069;&#x304a;&#x308a;&#x306e;&#x56fa;&#x5b9a;&#x5024;&#x306e;&#x305f;&#x3081;&#x5909;&#x66f4;&#x3067;&#x304d;&#x307e;&#x305b;&#x3093;&#x3002;</tspan></text>
+<text id="1以上の数値を入力してください。_2" fill="#EF886C" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="2292" y="1559.34">1&#x4ee5;&#x4e0a;&#x306e;&#x6570;&#x5024;&#x3092;&#x5165;&#x529b;&#x3057;&#x3066;&#x304f;&#x3060;&#x3055;&#x3044;&#x3002;</tspan></text>
+</g>
+<g id="画面下部_12" clip-path="url(#clip135_0_1)">
+<g id="メインナビゲーション_12">
+<rect id="区切り線_48" x="2292" y="1946" width="362" height="1" fill="#3B3128"/>
+<g id="タブ_12">
+<g id="タブ / 今日_12">
+<mask id="stroke22_0_1" fill="white">
+<path d="M2328 1964C2328 1961.24 2330.24 1959 2333 1959H2341C2343.76 1959 2346 1961.24 2346 1964V1972C2346 1974.76 2343.76 1977 2341 1977H2333C2330.24 1977 2328 1974.76 2328 1972V1964Z"/>
+</mask>
+<path id="タブ記号_45" d="M2333 1977H2341C2343.76 1977 2346 1974.76 2346 1972V1964C2346 1961.24 2343.76 1959 2341 1959H2333C2330.24 1959 2328 1961.24 2328 1964V1972C2328 1974.76 2330.24 1977 2333 1977Z" stroke-width="3" stroke="#827367" mask="url(#stroke22_0_1)"/>
+<text id="今日_12" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="2326" y="1992.91">&#x4eca;&#x65e5;</tspan></text>
+</g>
+<g id="タブ / 履歴_12">
+<mask id="stroke23_0_1" fill="white">
+<path d="M2418 1964C2418 1961.24 2420.24 1959 2423 1959H2431C2433.76 1959 2436 1961.24 2436 1964V1972C2436 1974.76 2433.76 1977 2431 1977H2423C2420.24 1977 2418 1974.76 2418 1972V1964Z"/>
+</mask>
+<path id="タブ記号_46" d="M2423 1977H2431C2433.76 1977 2436 1974.76 2436 1972V1964C2436 1961.24 2433.76 1959 2431 1959H2423C2420.24 1959 2418 1961.24 2418 1964V1972C2418 1974.76 2420.24 1977 2423 1977Z" stroke-width="3" stroke="#827367" mask="url(#stroke23_0_1)"/>
+<text id="履歴_12" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="2416" y="1992.91">&#x5c65;&#x6b74;</tspan></text>
+</g>
+<g id="タブ / 統計_12">
+<circle id="タブ記号_47" cx="2517" cy="1968" r="8.25" stroke-width="1.5" stroke="#827367"/>
+<text id="統計_12" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="2506" y="1992.91">&#x7d71;&#x8a08;</tspan></text>
+</g>
+<g id="タブ / 設定_12">
+<circle id="タブ記号_48" cx="2607" cy="1968" r="9" fill="#E8913F"/>
+<text id="設定_24" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" font-weight="600" letter-spacing="0em"><tspan x="2596" y="1992.91">&#x8a2d;&#x5b9a;</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+<text id="設定 · 設定の保存エラー" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="16" font-weight="600" letter-spacing="0em"><tspan x="64" y="2106.96">&#x8a2d;&#x5b9a; &#xb7; &#x8a2d;&#x5b9a;&#x306e;&#x4fdd;&#x5b58;&#x30a8;&#x30e9;&#x30fc;</tspan></text>
+<g id="設定 · 設定の保存エラー / Light">
+<rect width="402" height="874" transform="translate(64 2122)" fill="#FBF8F4"/>
+<g id="画面コンテンツ_13" clip-path="url(#clip136_0_1)">
+<text id="設定_25" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="26" font-weight="600" letter-spacing="0em"><tspan x="84" y="2209.56">&#x8a2d;&#x5b9a;</tspan></text>
+<g id="設定カード_13">
+<path d="M106 2235.5H424C435.874 2235.5 445.5 2245.13 445.5 2257V2452.5C445.5 2464.37 435.874 2474 424 2474H106C94.1259 2474 84.5 2464.37 84.5 2452.5V2257C84.5 2245.13 94.1259 2235.5 106 2235.5Z" fill="white"/>
+<path d="M106 2235.5H424C435.874 2235.5 445.5 2245.13 445.5 2257V2452.5C445.5 2464.37 435.874 2474 424 2474H106C94.1259 2474 84.5 2464.37 84.5 2452.5V2257C84.5 2245.13 94.1259 2235.5 106 2235.5Z" stroke="#DCCFC3"/>
+<g id="就寝時刻_25" clip-path="url(#clip137_0_1)">
+<text id="就寝時刻_26" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="101" y="2268.15">&#x5c31;&#x5bdd;&#x6642;&#x523b;</tspan></text>
+<g id="就寝時刻の入力_13" clip-path="url(#clip138_0_1)">
+<text id="23:00_13" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="16" letter-spacing="0em"><tspan x="361" y="2269.5">23:00</tspan></text>
+<g id="Icon / clock_13">
+<path id="Vector_145" d="M429.667 2263.5C429.667 2267.18 426.682 2270.17 423 2270.17C419.318 2270.17 416.333 2267.18 416.333 2263.5C416.333 2259.82 419.318 2256.83 423 2256.83C426.682 2256.83 429.667 2259.82 429.667 2263.5Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_146" d="M423 2259.5V2263.5H425.667" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+</g>
+</g>
+<rect id="区切り線_49" x="101" y="2289" width="330" height="1" fill="#DCCFC3"/>
+<g id="半減期モデル_25" clip-path="url(#clip139_0_1)">
+<text id="半減期モデル_26" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="101" y="2320.65">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;</tspan></text>
+<text id="固定 5.0h_13" fill="#75685C" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="16" letter-spacing="0em"><tspan x="360" y="2320.96">&#x56fa;&#x5b9a; 5.0h</tspan></text>
+</g>
+<rect id="区切り線_50" x="101" y="2342" width="330" height="1" fill="#DCCFC3"/>
+<g id="1日の摂取上限_25" clip-path="url(#clip140_0_1)">
+<text id="1日の摂取上限_26" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="101" y="2375.4">1&#x65e5;&#x306e;&#x6442;&#x53d6;&#x4e0a;&#x9650;</tspan></text>
+<g id="上限値_13" clip-path="url(#clip141_0_1)">
+<g id="数値入力_13" clip-path="url(#clip142_0_1)">
+<text id="400_9" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="17" letter-spacing="0em"><tspan x="378" y="2374.38">400</tspan></text>
+<rect id="入力の下線_13" x="349" y="2383" width="60" height="1.5" fill="#994A08"/>
+</g>
+<text id="mg_13" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="13" letter-spacing="0em"><tspan x="415" y="2375.62">mg</tspan></text>
+</g>
+</g>
+<rect id="区切り線_51" x="101" y="2398.5" width="330" height="1" fill="#DCCFC3"/>
+<g id="外観の設定_13" clip-path="url(#clip143_0_1)">
+<text id="外観_13" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="101" y="2440.15">&#x5916;&#x89b3;</tspan></text>
+<g id="外観メニューボタン_13">
+<path d="M331 2414H409C420.874 2414 430.5 2423.63 430.5 2435.5C430.5 2447.37 420.874 2457 409 2457H331C319.126 2457 309.5 2447.37 309.5 2435.5C309.5 2423.63 319.126 2414 331 2414Z" fill="white"/>
+<path d="M331 2414H409C420.874 2414 430.5 2423.63 430.5 2435.5C430.5 2447.37 420.874 2457 409 2457H331C319.126 2457 309.5 2447.37 309.5 2435.5C309.5 2423.63 319.126 2414 331 2414Z" stroke="#897769"/>
+<g id="Icon / sun_9">
+<path id="Vector_147" d="M337.333 2435.5C337.333 2437.34 335.841 2438.83 334 2438.83C332.159 2438.83 330.667 2437.34 330.667 2435.5C330.667 2433.66 332.159 2432.17 334 2432.17C335.841 2432.17 337.333 2433.66 337.333 2435.5Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_148" d="M334 2427.17V2428.83" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_149" d="M334 2442.17V2443.83" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_150" d="M328.108 2429.61L329.283 2430.78" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_151" d="M338.717 2440.22L339.892 2441.39" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_152" d="M325.667 2435.5H327.333" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_153" d="M340.667 2435.5H342.333" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_154" d="M329.283 2440.22L328.108 2441.39" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_155" d="M339.892 2429.61L338.717 2430.78" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+<text id="ライト_13" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="352" y="2439.84">&#x30e9;&#x30a4;&#x30c8;</tspan></text>
+<g id="Icon / chevron-down_9">
+<path id="Vector_156" d="M406 2433.5L410 2437.5L414 2433.5" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+</g>
+</g>
+</g>
+<text id="半減期モデルは要件どおりの固定値のため変更できません。_13" fill="#75685C" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="12" letter-spacing="0em"><tspan x="84" y="2501.22">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;&#x306f;&#x8981;&#x4ef6;&#x3069;&#x304a;&#x308a;&#x306e;&#x56fa;&#x5b9a;&#x5024;&#x306e;&#x305f;&#x3081;&#x5909;&#x66f4;&#x3067;&#x304d;&#x307e;&#x305b;&#x3093;&#x3002;</tspan></text>
+<text id="保存できませんでした。もう一度お試しください。" fill="#B42339" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="84" y="2535.34">&#x4fdd;&#x5b58;&#x3067;&#x304d;&#x307e;&#x305b;&#x3093;&#x3067;&#x3057;&#x305f;&#x3002;&#x3082;&#x3046;&#x4e00;&#x5ea6;&#x304a;&#x8a66;&#x3057;&#x304f;&#x3060;&#x3055;&#x3044;&#x3002;</tspan></text>
+</g>
+<g id="画面下部_13" clip-path="url(#clip144_0_1)">
+<g id="メインナビゲーション_13">
+<rect id="区切り線_52" x="84" y="2922" width="362" height="1" fill="#DCCFC3"/>
+<g id="タブ_13">
+<g id="タブ / 今日_13">
+<mask id="stroke24_0_1" fill="white">
+<path d="M120 2940C120 2937.24 122.239 2935 125 2935H133C135.761 2935 138 2937.24 138 2940V2948C138 2950.76 135.761 2953 133 2953H125C122.239 2953 120 2950.76 120 2948V2940Z"/>
+</mask>
+<path id="タブ記号_49" d="M125 2953H133C135.761 2953 138 2950.76 138 2948V2940C138 2937.24 135.761 2935 133 2935H125C122.239 2935 120 2937.24 120 2940V2948C120 2950.76 122.239 2953 125 2953Z" stroke-width="3" stroke="#897769" mask="url(#stroke24_0_1)"/>
+<text id="今日_13" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="118" y="2968.91">&#x4eca;&#x65e5;</tspan></text>
+</g>
+<g id="タブ / 履歴_13">
+<mask id="stroke25_0_1" fill="white">
+<path d="M210 2940C210 2937.24 212.239 2935 215 2935H223C225.761 2935 228 2937.24 228 2940V2948C228 2950.76 225.761 2953 223 2953H215C212.239 2953 210 2950.76 210 2948V2940Z"/>
+</mask>
+<path id="タブ記号_50" d="M215 2953H223C225.761 2953 228 2950.76 228 2948V2940C228 2937.24 225.761 2935 223 2935H215C212.239 2935 210 2937.24 210 2940V2948C210 2950.76 212.239 2953 215 2953Z" stroke-width="3" stroke="#897769" mask="url(#stroke25_0_1)"/>
+<text id="履歴_13" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="208" y="2968.91">&#x5c65;&#x6b74;</tspan></text>
+</g>
+<g id="タブ / 統計_13">
+<circle id="タブ記号_51" cx="309" cy="2944" r="8.25" stroke-width="1.5" stroke="#897769"/>
+<text id="統計_13" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="298" y="2968.91">&#x7d71;&#x8a08;</tspan></text>
+</g>
+<g id="タブ / 設定_13">
+<circle id="タブ記号_52" cx="399" cy="2944" r="9" fill="#994A08"/>
+<text id="設定_26" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" font-weight="600" letter-spacing="0em"><tspan x="388" y="2968.91">&#x8a2d;&#x5b9a;</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="設定 · 設定の保存エラー / Dark">
+<rect width="402" height="874" transform="translate(488 2122)" fill="#17130F"/>
+<g id="画面コンテンツ_14" clip-path="url(#clip145_0_1)">
+<text id="設定_27" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="26" font-weight="600" letter-spacing="0em"><tspan x="508" y="2209.56">&#x8a2d;&#x5b9a;</tspan></text>
+<g id="設定カード_14">
+<path d="M530 2235.5H848C859.874 2235.5 869.5 2245.13 869.5 2257V2452.5C869.5 2464.37 859.874 2474 848 2474H530C518.126 2474 508.5 2464.37 508.5 2452.5V2257C508.5 2245.13 518.126 2235.5 530 2235.5Z" fill="#221C16"/>
+<path d="M530 2235.5H848C859.874 2235.5 869.5 2245.13 869.5 2257V2452.5C869.5 2464.37 859.874 2474 848 2474H530C518.126 2474 508.5 2464.37 508.5 2452.5V2257C508.5 2245.13 518.126 2235.5 530 2235.5Z" stroke="#3B3128"/>
+<g id="就寝時刻_27" clip-path="url(#clip146_0_1)">
+<text id="就寝時刻_28" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="525" y="2268.15">&#x5c31;&#x5bdd;&#x6642;&#x523b;</tspan></text>
+<g id="就寝時刻の入力_14" clip-path="url(#clip147_0_1)">
+<text id="23:00_14" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="16" letter-spacing="0em"><tspan x="785" y="2269.5">23:00</tspan></text>
+<g id="Icon / clock_14">
+<path id="Vector_157" d="M853.667 2263.5C853.667 2267.18 850.682 2270.17 847 2270.17C843.318 2270.17 840.333 2267.18 840.333 2263.5C840.333 2259.82 843.318 2256.83 847 2256.83C850.682 2256.83 853.667 2259.82 853.667 2263.5Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_158" d="M847 2259.5V2263.5H849.667" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+</g>
+</g>
+<rect id="区切り線_53" x="525" y="2289" width="330" height="1" fill="#3B3128"/>
+<g id="半減期モデル_27" clip-path="url(#clip148_0_1)">
+<text id="半減期モデル_28" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="525" y="2320.65">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;</tspan></text>
+<text id="固定 5.0h_14" fill="#9B8D80" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="16" letter-spacing="0em"><tspan x="784" y="2320.96">&#x56fa;&#x5b9a; 5.0h</tspan></text>
+</g>
+<rect id="区切り線_54" x="525" y="2342" width="330" height="1" fill="#3B3128"/>
+<g id="1日の摂取上限_27" clip-path="url(#clip149_0_1)">
+<text id="1日の摂取上限_28" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="525" y="2375.4">1&#x65e5;&#x306e;&#x6442;&#x53d6;&#x4e0a;&#x9650;</tspan></text>
+<g id="上限値_14" clip-path="url(#clip150_0_1)">
+<g id="数値入力_14" clip-path="url(#clip151_0_1)">
+<text id="400_10" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="17" letter-spacing="0em"><tspan x="802" y="2374.38">400</tspan></text>
+<rect id="入力の下線_14" x="773" y="2383" width="60" height="1.5" fill="#E8913F"/>
+</g>
+<text id="mg_14" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="13" letter-spacing="0em"><tspan x="839" y="2375.62">mg</tspan></text>
+</g>
+</g>
+<rect id="区切り線_55" x="525" y="2398.5" width="330" height="1" fill="#3B3128"/>
+<g id="外観の設定_14" clip-path="url(#clip152_0_1)">
+<text id="外観_14" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="525" y="2440.15">&#x5916;&#x89b3;</tspan></text>
+<g id="外観メニューボタン_14">
+<path d="M755 2414H833C844.874 2414 854.5 2423.63 854.5 2435.5C854.5 2447.37 844.874 2457 833 2457H755C743.126 2457 733.5 2447.37 733.5 2435.5C733.5 2423.63 743.126 2414 755 2414Z" fill="#221C16"/>
+<path d="M755 2414H833C844.874 2414 854.5 2423.63 854.5 2435.5C854.5 2447.37 844.874 2457 833 2457H755C743.126 2457 733.5 2447.37 733.5 2435.5C733.5 2423.63 743.126 2414 755 2414Z" stroke="#827367"/>
+<g id="Icon / moon_9">
+<path id="Vector_159" d="M765.487 2435.9C765.409 2437.35 764.914 2438.74 764.061 2439.92C763.208 2441.09 762.034 2441.99 760.681 2442.5C759.328 2443.02 757.853 2443.14 756.436 2442.84C755.019 2442.53 753.72 2441.83 752.695 2440.8C751.671 2439.78 750.965 2438.48 750.663 2437.06C750.361 2435.65 750.476 2434.17 750.994 2432.82C751.512 2431.47 752.411 2430.29 753.582 2429.44C754.753 2428.59 756.146 2428.09 757.593 2428.01C757.931 2427.99 758.107 2428.39 757.928 2428.68C757.329 2429.64 757.072 2430.77 757.2 2431.9C757.328 2433.02 757.833 2434.07 758.633 2434.87C759.432 2435.67 760.479 2436.17 761.602 2436.3C762.726 2436.43 763.859 2436.17 764.818 2435.57C765.105 2435.39 765.506 2435.57 765.487 2435.9Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+<text id="ダーク_13" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="776" y="2439.84">&#x30c0;&#x30fc;&#x30af;</tspan></text>
+<g id="Icon / chevron-down_10">
+<path id="Vector_160" d="M830 2433.5L834 2437.5L838 2433.5" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+</g>
+</g>
+</g>
+<text id="半減期モデルは要件どおりの固定値のため変更できません。_14" fill="#9B8D80" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="12" letter-spacing="0em"><tspan x="508" y="2501.22">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;&#x306f;&#x8981;&#x4ef6;&#x3069;&#x304a;&#x308a;&#x306e;&#x56fa;&#x5b9a;&#x5024;&#x306e;&#x305f;&#x3081;&#x5909;&#x66f4;&#x3067;&#x304d;&#x307e;&#x305b;&#x3093;&#x3002;</tspan></text>
+<text id="保存できませんでした。もう一度お試しください。_2" fill="#EF886C" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="508" y="2535.34">&#x4fdd;&#x5b58;&#x3067;&#x304d;&#x307e;&#x305b;&#x3093;&#x3067;&#x3057;&#x305f;&#x3002;&#x3082;&#x3046;&#x4e00;&#x5ea6;&#x304a;&#x8a66;&#x3057;&#x304f;&#x3060;&#x3055;&#x3044;&#x3002;</tspan></text>
+</g>
+<g id="画面下部_14" clip-path="url(#clip153_0_1)">
+<g id="メインナビゲーション_14">
+<rect id="区切り線_56" x="508" y="2922" width="362" height="1" fill="#3B3128"/>
+<g id="タブ_14">
+<g id="タブ / 今日_14">
+<mask id="stroke26_0_1" fill="white">
+<path d="M544 2940C544 2937.24 546.239 2935 549 2935H557C559.761 2935 562 2937.24 562 2940V2948C562 2950.76 559.761 2953 557 2953H549C546.239 2953 544 2950.76 544 2948V2940Z"/>
+</mask>
+<path id="タブ記号_53" d="M549 2953H557C559.761 2953 562 2950.76 562 2948V2940C562 2937.24 559.761 2935 557 2935H549C546.239 2935 544 2937.24 544 2940V2948C544 2950.76 546.239 2953 549 2953Z" stroke-width="3" stroke="#827367" mask="url(#stroke26_0_1)"/>
+<text id="今日_14" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="542" y="2968.91">&#x4eca;&#x65e5;</tspan></text>
+</g>
+<g id="タブ / 履歴_14">
+<mask id="stroke27_0_1" fill="white">
+<path d="M634 2940C634 2937.24 636.239 2935 639 2935H647C649.761 2935 652 2937.24 652 2940V2948C652 2950.76 649.761 2953 647 2953H639C636.239 2953 634 2950.76 634 2948V2940Z"/>
+</mask>
+<path id="タブ記号_54" d="M639 2953H647C649.761 2953 652 2950.76 652 2948V2940C652 2937.24 649.761 2935 647 2935H639C636.239 2935 634 2937.24 634 2940V2948C634 2950.76 636.239 2953 639 2953Z" stroke-width="3" stroke="#827367" mask="url(#stroke27_0_1)"/>
+<text id="履歴_14" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="632" y="2968.91">&#x5c65;&#x6b74;</tspan></text>
+</g>
+<g id="タブ / 統計_14">
+<circle id="タブ記号_55" cx="733" cy="2944" r="8.25" stroke-width="1.5" stroke="#827367"/>
+<text id="統計_14" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="722" y="2968.91">&#x7d71;&#x8a08;</tspan></text>
+</g>
+<g id="タブ / 設定_14">
+<circle id="タブ記号_56" cx="823" cy="2944" r="9" fill="#E8913F"/>
+<text id="設定_28" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" font-weight="600" letter-spacing="0em"><tspan x="812" y="2968.91">&#x8a2d;&#x5b9a;</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+<text id="設定 · 読み込みエラー" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="16" font-weight="600" letter-spacing="0em"><tspan x="956" y="2106.96">&#x8a2d;&#x5b9a; &#xb7; &#x8aad;&#x307f;&#x8fbc;&#x307f;&#x30a8;&#x30e9;&#x30fc;</tspan></text>
+<g id="設定 · 読み込みエラー / Light">
+<rect width="402" height="874" transform="translate(956 2122)" fill="#FBF8F4"/>
+<g id="画面コンテンツ_15" clip-path="url(#clip154_0_1)">
+<text id="設定_29" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="26" font-weight="600" letter-spacing="0em"><tspan x="976" y="2209.56">&#x8a2d;&#x5b9a;</tspan></text>
+<g id="設定を読み込めませんでした。既定値を表示しています。保存はできません。">
+<path d="M992 2235.5H1322C1330.56 2235.5 1337.5 2242.44 1337.5 2251V2291C1337.5 2299.56 1330.56 2306.5 1322 2306.5H992C983.44 2306.5 976.5 2299.56 976.5 2291V2251C976.5 2242.44 983.44 2235.5 992 2235.5Z" fill="white"/>
+<path d="M992 2235.5H1322C1330.56 2235.5 1337.5 2242.44 1337.5 2251V2291C1337.5 2299.56 1330.56 2306.5 1322 2306.5H992C983.44 2306.5 976.5 2299.56 976.5 2291V2251C976.5 2242.44 983.44 2235.5 992 2235.5Z" stroke="#B42339"/>
+<text id="ステータス" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" font-weight="500" letter-spacing="0em"><tspan x="991" y="2264.84">&#x8a2d;&#x5b9a;&#x3092;&#x8aad;&#x307f;&#x8fbc;&#x3081;&#x307e;&#x305b;&#x3093;&#x3067;&#x3057;&#x305f;&#x3002;&#x65e2;&#x5b9a;&#x5024;&#x3092;&#x8868;&#x793a;&#x3057;&#x3066;&#x3044;</tspan><tspan x="991" y="2285.84">&#x307e;&#x3059;&#x3002;&#x4fdd;&#x5b58;&#x306f;&#x3067;&#x304d;&#x307e;&#x305b;&#x3093;&#x3002;</tspan></text>
+</g>
+<g id="設定カード_15">
+<path d="M998 2321.5H1316C1327.87 2321.5 1337.5 2331.13 1337.5 2343V2538.5C1337.5 2550.37 1327.87 2560 1316 2560H998C986.126 2560 976.5 2550.37 976.5 2538.5V2343C976.5 2331.13 986.126 2321.5 998 2321.5Z" fill="white"/>
+<path d="M998 2321.5H1316C1327.87 2321.5 1337.5 2331.13 1337.5 2343V2538.5C1337.5 2550.37 1327.87 2560 1316 2560H998C986.126 2560 976.5 2550.37 976.5 2538.5V2343C976.5 2331.13 986.126 2321.5 998 2321.5Z" stroke="#DCCFC3"/>
+<g id="就寝時刻_29" clip-path="url(#clip155_0_1)">
+<text id="就寝時刻_30" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="993" y="2354.15">&#x5c31;&#x5bdd;&#x6642;&#x523b;</tspan></text>
+<g id="就寝時刻の入力_15" clip-path="url(#clip156_0_1)">
+<text id="23:00_15" fill="#75685C" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="16" letter-spacing="0em"><tspan x="1253" y="2355.5">23:00</tspan></text>
+<g id="Icon / clock_15">
+<path id="Vector_161" d="M1321.67 2349.5C1321.67 2353.18 1318.68 2356.17 1315 2356.17C1311.32 2356.17 1308.33 2353.18 1308.33 2349.5C1308.33 2345.82 1311.32 2342.83 1315 2342.83C1318.68 2342.83 1321.67 2345.82 1321.67 2349.5Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_162" d="M1315 2345.5V2349.5H1317.67" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+</g>
+</g>
+<rect id="区切り線_57" x="993" y="2375" width="330" height="1" fill="#DCCFC3"/>
+<g id="半減期モデル_29" clip-path="url(#clip157_0_1)">
+<text id="半減期モデル_30" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="993" y="2406.65">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;</tspan></text>
+<text id="固定 5.0h_15" fill="#75685C" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="16" letter-spacing="0em"><tspan x="1252" y="2406.96">&#x56fa;&#x5b9a; 5.0h</tspan></text>
+</g>
+<rect id="区切り線_58" x="993" y="2428" width="330" height="1" fill="#DCCFC3"/>
+<g id="1日の摂取上限_29" clip-path="url(#clip158_0_1)">
+<text id="1日の摂取上限_30" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="993" y="2461.4">1&#x65e5;&#x306e;&#x6442;&#x53d6;&#x4e0a;&#x9650;</tspan></text>
+<g id="上限値_15" clip-path="url(#clip159_0_1)">
+<g id="数値入力_15" clip-path="url(#clip160_0_1)">
+<text id="400_11" fill="#75685C" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="17" letter-spacing="0em"><tspan x="1270" y="2460.38">400</tspan></text>
+<rect id="入力の下線_15" x="1241" y="2469" width="60" height="1.5" fill="#994A08"/>
+</g>
+<text id="mg_15" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="13" letter-spacing="0em"><tspan x="1307" y="2461.62">mg</tspan></text>
+</g>
+</g>
+<rect id="区切り線_59" x="993" y="2484.5" width="330" height="1" fill="#DCCFC3"/>
+<g id="外観の設定_15" clip-path="url(#clip161_0_1)">
+<text id="外観_15" fill="#5F5348" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="993" y="2526.15">&#x5916;&#x89b3;</tspan></text>
+<g id="外観メニューボタン_15">
+<path d="M1223 2500H1301C1312.87 2500 1322.5 2509.63 1322.5 2521.5C1322.5 2533.37 1312.87 2543 1301 2543H1223C1211.13 2543 1201.5 2533.37 1201.5 2521.5C1201.5 2509.63 1211.13 2500 1223 2500Z" fill="white"/>
+<path d="M1223 2500H1301C1312.87 2500 1322.5 2509.63 1322.5 2521.5C1322.5 2533.37 1312.87 2543 1301 2543H1223C1211.13 2543 1201.5 2533.37 1201.5 2521.5C1201.5 2509.63 1211.13 2500 1223 2500Z" stroke="#897769"/>
+<g id="Icon / sun_10">
+<path id="Vector_163" d="M1229.33 2521.5C1229.33 2523.34 1227.84 2524.83 1226 2524.83C1224.16 2524.83 1222.67 2523.34 1222.67 2521.5C1222.67 2519.66 1224.16 2518.17 1226 2518.17C1227.84 2518.17 1229.33 2519.66 1229.33 2521.5Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_164" d="M1226 2513.17V2514.83" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_165" d="M1226 2528.17V2529.83" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_166" d="M1220.11 2515.61L1221.28 2516.78" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_167" d="M1230.72 2526.22L1231.89 2527.39" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_168" d="M1217.67 2521.5H1219.33" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_169" d="M1232.67 2521.5H1234.33" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_170" d="M1221.28 2526.22L1220.11 2527.39" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+<path id="Vector_171" d="M1231.89 2515.61L1230.72 2516.78" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+<text id="ライト_14" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="1244" y="2525.84">&#x30e9;&#x30a4;&#x30c8;</tspan></text>
+<g id="Icon / chevron-down_11">
+<path id="Vector_172" d="M1298 2519.5L1302 2523.5L1306 2519.5" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2118"/>
+</g>
+</g>
+</g>
+</g>
+<text id="半減期モデルは要件どおりの固定値のため変更できません。_15" fill="#75685C" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="12" letter-spacing="0em"><tspan x="976" y="2587.22">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;&#x306f;&#x8981;&#x4ef6;&#x3069;&#x304a;&#x308a;&#x306e;&#x56fa;&#x5b9a;&#x5024;&#x306e;&#x305f;&#x3081;&#x5909;&#x66f4;&#x3067;&#x304d;&#x307e;&#x305b;&#x3093;&#x3002;</tspan></text>
+</g>
+<g id="画面下部_15" clip-path="url(#clip162_0_1)">
+<g id="メインナビゲーション_15">
+<rect id="区切り線_60" x="976" y="2922" width="362" height="1" fill="#DCCFC3"/>
+<g id="タブ_15">
+<g id="タブ / 今日_15">
+<mask id="stroke28_0_1" fill="white">
+<path d="M1012 2940C1012 2937.24 1014.24 2935 1017 2935H1025C1027.76 2935 1030 2937.24 1030 2940V2948C1030 2950.76 1027.76 2953 1025 2953H1017C1014.24 2953 1012 2950.76 1012 2948V2940Z"/>
+</mask>
+<path id="タブ記号_57" d="M1017 2953H1025C1027.76 2953 1030 2950.76 1030 2948V2940C1030 2937.24 1027.76 2935 1025 2935H1017C1014.24 2935 1012 2937.24 1012 2940V2948C1012 2950.76 1014.24 2953 1017 2953Z" stroke-width="3" stroke="#897769" mask="url(#stroke28_0_1)"/>
+<text id="今日_15" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="1010" y="2968.91">&#x4eca;&#x65e5;</tspan></text>
+</g>
+<g id="タブ / 履歴_15">
+<mask id="stroke29_0_1" fill="white">
+<path d="M1102 2940C1102 2937.24 1104.24 2935 1107 2935H1115C1117.76 2935 1120 2937.24 1120 2940V2948C1120 2950.76 1117.76 2953 1115 2953H1107C1104.24 2953 1102 2950.76 1102 2948V2940Z"/>
+</mask>
+<path id="タブ記号_58" d="M1107 2953H1115C1117.76 2953 1120 2950.76 1120 2948V2940C1120 2937.24 1117.76 2935 1115 2935H1107C1104.24 2935 1102 2937.24 1102 2940V2948C1102 2950.76 1104.24 2953 1107 2953Z" stroke-width="3" stroke="#897769" mask="url(#stroke29_0_1)"/>
+<text id="履歴_15" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="1100" y="2968.91">&#x5c65;&#x6b74;</tspan></text>
+</g>
+<g id="タブ / 統計_15">
+<circle id="タブ記号_59" cx="1201" cy="2944" r="8.25" stroke-width="1.5" stroke="#897769"/>
+<text id="統計_15" fill="#6B5E52" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="1190" y="2968.91">&#x7d71;&#x8a08;</tspan></text>
+</g>
+<g id="タブ / 設定_15">
+<circle id="タブ記号_60" cx="1291" cy="2944" r="9" fill="#994A08"/>
+<text id="設定_30" fill="#2B2118" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" font-weight="600" letter-spacing="0em"><tspan x="1280" y="2968.91">&#x8a2d;&#x5b9a;</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="設定 · 読み込みエラー / Dark">
+<rect width="402" height="874" transform="translate(1380 2122)" fill="#17130F"/>
+<g id="画面コンテンツ_16" clip-path="url(#clip163_0_1)">
+<text id="設定_31" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="26" font-weight="600" letter-spacing="0em"><tspan x="1400" y="2209.56">&#x8a2d;&#x5b9a;</tspan></text>
+<g id="設定を読み込めませんでした。既定値を表示しています。保存はできません。_2">
+<path d="M1416 2235.5H1746C1754.56 2235.5 1761.5 2242.44 1761.5 2251V2291C1761.5 2299.56 1754.56 2306.5 1746 2306.5H1416C1407.44 2306.5 1400.5 2299.56 1400.5 2291V2251C1400.5 2242.44 1407.44 2235.5 1416 2235.5Z" fill="#221C16"/>
+<path d="M1416 2235.5H1746C1754.56 2235.5 1761.5 2242.44 1761.5 2251V2291C1761.5 2299.56 1754.56 2306.5 1746 2306.5H1416C1407.44 2306.5 1400.5 2299.56 1400.5 2291V2251C1400.5 2242.44 1407.44 2235.5 1416 2235.5Z" stroke="#EF886C"/>
+<text id="ステータス_2" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" font-weight="500" letter-spacing="0em"><tspan x="1415" y="2264.84">&#x8a2d;&#x5b9a;&#x3092;&#x8aad;&#x307f;&#x8fbc;&#x3081;&#x307e;&#x305b;&#x3093;&#x3067;&#x3057;&#x305f;&#x3002;&#x65e2;&#x5b9a;&#x5024;&#x3092;&#x8868;&#x793a;&#x3057;&#x3066;&#x3044;</tspan><tspan x="1415" y="2285.84">&#x307e;&#x3059;&#x3002;&#x4fdd;&#x5b58;&#x306f;&#x3067;&#x304d;&#x307e;&#x305b;&#x3093;&#x3002;</tspan></text>
+</g>
+<g id="設定カード_16">
+<path d="M1422 2321.5H1740C1751.87 2321.5 1761.5 2331.13 1761.5 2343V2538.5C1761.5 2550.37 1751.87 2560 1740 2560H1422C1410.13 2560 1400.5 2550.37 1400.5 2538.5V2343C1400.5 2331.13 1410.13 2321.5 1422 2321.5Z" fill="#221C16"/>
+<path d="M1422 2321.5H1740C1751.87 2321.5 1761.5 2331.13 1761.5 2343V2538.5C1761.5 2550.37 1751.87 2560 1740 2560H1422C1410.13 2560 1400.5 2550.37 1400.5 2538.5V2343C1400.5 2331.13 1410.13 2321.5 1422 2321.5Z" stroke="#3B3128"/>
+<g id="就寝時刻_31" clip-path="url(#clip164_0_1)">
+<text id="就寝時刻_32" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="1417" y="2354.15">&#x5c31;&#x5bdd;&#x6642;&#x523b;</tspan></text>
+<g id="就寝時刻の入力_16" clip-path="url(#clip165_0_1)">
+<text id="23:00_16" fill="#9B8D80" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="16" letter-spacing="0em"><tspan x="1677" y="2355.5">23:00</tspan></text>
+<g id="Icon / clock_16">
+<path id="Vector_173" d="M1745.67 2349.5C1745.67 2353.18 1742.68 2356.17 1739 2356.17C1735.32 2356.17 1732.33 2353.18 1732.33 2349.5C1732.33 2345.82 1735.32 2342.83 1739 2342.83C1742.68 2342.83 1745.67 2345.82 1745.67 2349.5Z" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+<path id="Vector_174" d="M1739 2345.5V2349.5H1741.67" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+</g>
+</g>
+<rect id="区切り線_61" x="1417" y="2375" width="330" height="1" fill="#3B3128"/>
+<g id="半減期モデル_31" clip-path="url(#clip166_0_1)">
+<text id="半減期モデル_32" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="1417" y="2406.65">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;</tspan></text>
+<text id="固定 5.0h_16" fill="#9B8D80" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="16" letter-spacing="0em"><tspan x="1676" y="2406.96">&#x56fa;&#x5b9a; 5.0h</tspan></text>
+</g>
+<rect id="区切り線_62" x="1417" y="2428" width="330" height="1" fill="#3B3128"/>
+<g id="1日の摂取上限_31" clip-path="url(#clip167_0_1)">
+<text id="1日の摂取上限_32" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="1417" y="2461.4">1&#x65e5;&#x306e;&#x6442;&#x53d6;&#x4e0a;&#x9650;</tspan></text>
+<g id="上限値_16" clip-path="url(#clip168_0_1)">
+<g id="数値入力_16" clip-path="url(#clip169_0_1)">
+<text id="400_12" fill="#9B8D80" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="17" letter-spacing="0em"><tspan x="1694" y="2460.38">400</tspan></text>
+<rect id="入力の下線_16" x="1665" y="2469" width="60" height="1.5" fill="#E8913F"/>
+</g>
+<text id="mg_16" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Mono" font-size="13" letter-spacing="0em"><tspan x="1731" y="2461.62">mg</tspan></text>
+</g>
+</g>
+<rect id="区切り線_63" x="1417" y="2484.5" width="330" height="1" fill="#3B3128"/>
+<g id="外観の設定_16" clip-path="url(#clip170_0_1)">
+<text id="外観_16" fill="#AFA296" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="15" letter-spacing="0em"><tspan x="1417" y="2526.15">&#x5916;&#x89b3;</tspan></text>
+<g id="外観メニューボタン_16">
+<path d="M1647 2500H1725C1736.87 2500 1746.5 2509.63 1746.5 2521.5C1746.5 2533.37 1736.87 2543 1725 2543H1647C1635.13 2543 1625.5 2533.37 1625.5 2521.5C1625.5 2509.63 1635.13 2500 1647 2500Z" fill="#221C16"/>
+<path d="M1647 2500H1725C1736.87 2500 1746.5 2509.63 1746.5 2521.5C1746.5 2533.37 1736.87 2543 1725 2543H1647C1635.13 2543 1625.5 2533.37 1625.5 2521.5C1625.5 2509.63 1635.13 2500 1647 2500Z" stroke="#827367"/>
+<g id="Icon / moon_10">
+<path id="Vector_175" d="M1657.49 2521.9C1657.41 2523.35 1656.91 2524.74 1656.06 2525.92C1655.21 2527.09 1654.03 2527.99 1652.68 2528.5C1651.33 2529.02 1649.85 2529.14 1648.44 2528.84C1647.02 2528.53 1645.72 2527.83 1644.7 2526.8C1643.67 2525.78 1642.97 2524.48 1642.66 2523.06C1642.36 2521.65 1642.48 2520.17 1642.99 2518.82C1643.51 2517.47 1644.41 2516.29 1645.58 2515.44C1646.75 2514.59 1648.15 2514.09 1649.59 2514.01C1649.93 2513.99 1650.11 2514.39 1649.93 2514.68C1649.33 2515.64 1649.07 2516.77 1649.2 2517.9C1649.33 2519.02 1649.83 2520.07 1650.63 2520.87C1651.43 2521.67 1652.48 2522.17 1653.6 2522.3C1654.73 2522.43 1655.86 2522.17 1656.82 2521.57C1657.11 2521.39 1657.51 2521.57 1657.49 2521.9Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+<text id="ダーク_14" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="14" letter-spacing="0em"><tspan x="1668" y="2525.84">&#x30c0;&#x30fc;&#x30af;</tspan></text>
+<g id="Icon / chevron-down_12">
+<path id="Vector_176" d="M1722 2519.5L1726 2523.5L1730 2519.5" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#F4EEE5"/>
+</g>
+</g>
+</g>
+</g>
+<text id="半減期モデルは要件どおりの固定値のため変更できません。_16" fill="#9B8D80" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="12" letter-spacing="0em"><tspan x="1400" y="2587.22">&#x534a;&#x6e1b;&#x671f;&#x30e2;&#x30c7;&#x30eb;&#x306f;&#x8981;&#x4ef6;&#x3069;&#x304a;&#x308a;&#x306e;&#x56fa;&#x5b9a;&#x5024;&#x306e;&#x305f;&#x3081;&#x5909;&#x66f4;&#x3067;&#x304d;&#x307e;&#x305b;&#x3093;&#x3002;</tspan></text>
+</g>
+<g id="画面下部_16" clip-path="url(#clip171_0_1)">
+<g id="メインナビゲーション_16">
+<rect id="区切り線_64" x="1400" y="2922" width="362" height="1" fill="#3B3128"/>
+<g id="タブ_16">
+<g id="タブ / 今日_16">
+<mask id="stroke30_0_1" fill="white">
+<path d="M1436 2940C1436 2937.24 1438.24 2935 1441 2935H1449C1451.76 2935 1454 2937.24 1454 2940V2948C1454 2950.76 1451.76 2953 1449 2953H1441C1438.24 2953 1436 2950.76 1436 2948V2940Z"/>
+</mask>
+<path id="タブ記号_61" d="M1441 2953H1449C1451.76 2953 1454 2950.76 1454 2948V2940C1454 2937.24 1451.76 2935 1449 2935H1441C1438.24 2935 1436 2937.24 1436 2940V2948C1436 2950.76 1438.24 2953 1441 2953Z" stroke-width="3" stroke="#827367" mask="url(#stroke30_0_1)"/>
+<text id="今日_16" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="1434" y="2968.91">&#x4eca;&#x65e5;</tspan></text>
+</g>
+<g id="タブ / 履歴_16">
+<mask id="stroke31_0_1" fill="white">
+<path d="M1526 2940C1526 2937.24 1528.24 2935 1531 2935H1539C1541.76 2935 1544 2937.24 1544 2940V2948C1544 2950.76 1541.76 2953 1539 2953H1531C1528.24 2953 1526 2950.76 1526 2948V2940Z"/>
+</mask>
+<path id="タブ記号_62" d="M1531 2953H1539C1541.76 2953 1544 2950.76 1544 2948V2940C1544 2937.24 1541.76 2935 1539 2935H1531C1528.24 2935 1526 2937.24 1526 2940V2948C1526 2950.76 1528.24 2953 1531 2953Z" stroke-width="3" stroke="#827367" mask="url(#stroke31_0_1)"/>
+<text id="履歴_16" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="1524" y="2968.91">&#x5c65;&#x6b74;</tspan></text>
+</g>
+<g id="タブ / 統計_16">
+<circle id="タブ記号_63" cx="1625" cy="2944" r="8.25" stroke-width="1.5" stroke="#827367"/>
+<text id="統計_16" fill="#9F9183" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" letter-spacing="0em"><tspan x="1614" y="2968.91">&#x7d71;&#x8a08;</tspan></text>
+</g>
+<g id="タブ / 設定_16">
+<circle id="タブ記号_64" cx="1715" cy="2944" r="9" fill="#E8913F"/>
+<text id="設定_32" fill="#F4EEE5" style="white-space: pre" xml:space="preserve" font-family="IBM Plex Sans JP" font-size="11" font-weight="600" letter-spacing="0em"><tspan x="1704" y="2968.91">&#x8a2d;&#x5b9a;</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_1" x="1075" y="501" width="264" height="186" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="5"/>
+<feGaussianBlur stdDeviation="8"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0705882 0 0 0 0 0.0509804 0 0 0 0 0.0392157 0 0 0 0.188235 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape"/>
+</filter>
+<filter id="filter1_d_0_1" x="1499" y="501" width="264" height="186" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="5"/>
+<feGaussianBlur stdDeviation="8"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0705882 0 0 0 0 0.0509804 0 0 0 0 0.0392157 0 0 0 0.188235 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape"/>
+</filter>
+<filter id="filter2_d_0_1" x="183" y="1477" width="264" height="186" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="5"/>
+<feGaussianBlur stdDeviation="8"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0705882 0 0 0 0 0.0509804 0 0 0 0 0.0392157 0 0 0 0.188235 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape"/>
+</filter>
+<filter id="filter3_d_0_1" x="607" y="1477" width="264" height="186" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="5"/>
+<feGaussianBlur stdDeviation="8"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0705882 0 0 0 0 0.0509804 0 0 0 0 0.0392157 0 0 0 0.188235 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape"/>
+</filter>
+<clipPath id="clip0_0_1">
+<rect width="362" height="324.5" fill="white" transform="translate(84 230)"/>
+</clipPath>
+<clipPath id="clip1_0_1">
+<rect width="330" height="23" fill="white" transform="translate(101 300)"/>
+</clipPath>
+<clipPath id="clip2_0_1">
+<rect width="70" height="21" fill="white" transform="translate(361 301)"/>
+</clipPath>
+<clipPath id="clip3_0_1">
+<rect width="330" height="24" fill="white" transform="translate(101 352)"/>
+</clipPath>
+<clipPath id="clip4_0_1">
+<rect width="330" height="27.5" fill="white" transform="translate(101 405)"/>
+</clipPath>
+<clipPath id="clip5_0_1">
+<rect width="82" height="27.5" fill="white" transform="translate(349 405)"/>
+</clipPath>
+<clipPath id="clip6_0_1">
+<rect width="60" height="27.5" fill="white" transform="translate(349 405)"/>
+</clipPath>
+<clipPath id="clip7_0_1">
+<rect width="330" height="44" fill="white" transform="translate(101 461.5)"/>
+</clipPath>
+<clipPath id="clip8_0_1">
+<rect width="362" height="74" fill="white" transform="translate(84 970)"/>
+</clipPath>
+<clipPath id="clip9_0_1">
+<rect width="362" height="324.5" fill="white" transform="translate(508 230)"/>
+</clipPath>
+<clipPath id="clip10_0_1">
+<rect width="330" height="23" fill="white" transform="translate(525 300)"/>
+</clipPath>
+<clipPath id="clip11_0_1">
+<rect width="70" height="21" fill="white" transform="translate(785 301)"/>
+</clipPath>
+<clipPath id="clip12_0_1">
+<rect width="330" height="24" fill="white" transform="translate(525 352)"/>
+</clipPath>
+<clipPath id="clip13_0_1">
+<rect width="330" height="27.5" fill="white" transform="translate(525 405)"/>
+</clipPath>
+<clipPath id="clip14_0_1">
+<rect width="82" height="27.5" fill="white" transform="translate(773 405)"/>
+</clipPath>
+<clipPath id="clip15_0_1">
+<rect width="60" height="27.5" fill="white" transform="translate(773 405)"/>
+</clipPath>
+<clipPath id="clip16_0_1">
+<rect width="330" height="44" fill="white" transform="translate(525 461.5)"/>
+</clipPath>
+<clipPath id="clip17_0_1">
+<rect width="362" height="74" fill="white" transform="translate(508 970)"/>
+</clipPath>
+<clipPath id="clip18_0_1">
+<rect width="362" height="324.5" fill="white" transform="translate(976 230)"/>
+</clipPath>
+<clipPath id="clip19_0_1">
+<rect width="330" height="23" fill="white" transform="translate(993 300)"/>
+</clipPath>
+<clipPath id="clip20_0_1">
+<rect width="70" height="21" fill="white" transform="translate(1253 301)"/>
+</clipPath>
+<clipPath id="clip21_0_1">
+<rect width="330" height="24" fill="white" transform="translate(993 352)"/>
+</clipPath>
+<clipPath id="clip22_0_1">
+<rect width="330" height="27.5" fill="white" transform="translate(993 405)"/>
+</clipPath>
+<clipPath id="clip23_0_1">
+<rect width="82" height="27.5" fill="white" transform="translate(1241 405)"/>
+</clipPath>
+<clipPath id="clip24_0_1">
+<rect width="60" height="27.5" fill="white" transform="translate(1241 405)"/>
+</clipPath>
+<clipPath id="clip25_0_1">
+<rect width="330" height="44" fill="white" transform="translate(993 461.5)"/>
+</clipPath>
+<clipPath id="clip26_0_1">
+<rect width="362" height="74" fill="white" transform="translate(976 970)"/>
+</clipPath>
+<clipPath id="clip27_0_1">
+<rect width="196" height="21" fill="white" transform="translate(1110 532.5)"/>
+</clipPath>
+<clipPath id="clip28_0_1">
+<rect width="128" height="21" fill="white" transform="translate(1110 532.5)"/>
+</clipPath>
+<clipPath id="clip29_0_1">
+<rect width="196" height="21" fill="white" transform="translate(1110 578.5)"/>
+</clipPath>
+<clipPath id="clip30_0_1">
+<rect width="72" height="21" fill="white" transform="translate(1110 578.5)"/>
+</clipPath>
+<clipPath id="clip31_0_1">
+<rect width="20" height="20" fill="white" transform="translate(1110 579)"/>
+</clipPath>
+<clipPath id="clip32_0_1">
+<rect width="196" height="21" fill="white" transform="translate(1110 624.5)"/>
+</clipPath>
+<clipPath id="clip33_0_1">
+<rect width="72" height="21" fill="white" transform="translate(1110 624.5)"/>
+</clipPath>
+<clipPath id="clip34_0_1">
+<rect width="362" height="324.5" fill="white" transform="translate(1400 230)"/>
+</clipPath>
+<clipPath id="clip35_0_1">
+<rect width="330" height="23" fill="white" transform="translate(1417 300)"/>
+</clipPath>
+<clipPath id="clip36_0_1">
+<rect width="70" height="21" fill="white" transform="translate(1677 301)"/>
+</clipPath>
+<clipPath id="clip37_0_1">
+<rect width="330" height="24" fill="white" transform="translate(1417 352)"/>
+</clipPath>
+<clipPath id="clip38_0_1">
+<rect width="330" height="27.5" fill="white" transform="translate(1417 405)"/>
+</clipPath>
+<clipPath id="clip39_0_1">
+<rect width="82" height="27.5" fill="white" transform="translate(1665 405)"/>
+</clipPath>
+<clipPath id="clip40_0_1">
+<rect width="60" height="27.5" fill="white" transform="translate(1665 405)"/>
+</clipPath>
+<clipPath id="clip41_0_1">
+<rect width="330" height="44" fill="white" transform="translate(1417 461.5)"/>
+</clipPath>
+<clipPath id="clip42_0_1">
+<rect width="362" height="74" fill="white" transform="translate(1400 970)"/>
+</clipPath>
+<clipPath id="clip43_0_1">
+<rect width="196" height="21" fill="white" transform="translate(1534 532.5)"/>
+</clipPath>
+<clipPath id="clip44_0_1">
+<rect width="128" height="21" fill="white" transform="translate(1534 532.5)"/>
+</clipPath>
+<clipPath id="clip45_0_1">
+<rect width="196" height="21" fill="white" transform="translate(1534 578.5)"/>
+</clipPath>
+<clipPath id="clip46_0_1">
+<rect width="72" height="21" fill="white" transform="translate(1534 578.5)"/>
+</clipPath>
+<clipPath id="clip47_0_1">
+<rect width="20" height="20" fill="white" transform="translate(1534 579)"/>
+</clipPath>
+<clipPath id="clip48_0_1">
+<rect width="196" height="21" fill="white" transform="translate(1534 624.5)"/>
+</clipPath>
+<clipPath id="clip49_0_1">
+<rect width="72" height="21" fill="white" transform="translate(1534 624.5)"/>
+</clipPath>
+<clipPath id="clip50_0_1">
+<rect width="362" height="324.5" fill="white" transform="translate(1868 230)"/>
+</clipPath>
+<clipPath id="clip51_0_1">
+<rect width="330" height="23" fill="white" transform="translate(1885 300)"/>
+</clipPath>
+<clipPath id="clip52_0_1">
+<rect width="70" height="21" fill="white" transform="translate(2145 301)"/>
+</clipPath>
+<clipPath id="clip53_0_1">
+<rect width="330" height="24" fill="white" transform="translate(1885 352)"/>
+</clipPath>
+<clipPath id="clip54_0_1">
+<rect width="330" height="27.5" fill="white" transform="translate(1885 405)"/>
+</clipPath>
+<clipPath id="clip55_0_1">
+<rect width="82" height="27.5" fill="white" transform="translate(2133 405)"/>
+</clipPath>
+<clipPath id="clip56_0_1">
+<rect width="60" height="27.5" fill="white" transform="translate(2133 405)"/>
+</clipPath>
+<clipPath id="clip57_0_1">
+<rect width="330" height="44" fill="white" transform="translate(1885 461.5)"/>
+</clipPath>
+<clipPath id="clip58_0_1">
+<rect width="362" height="74" fill="white" transform="translate(1868 970)"/>
+</clipPath>
+<clipPath id="clip59_0_1">
+<rect width="362" height="324.5" fill="white" transform="translate(2292 230)"/>
+</clipPath>
+<clipPath id="clip60_0_1">
+<rect width="330" height="23" fill="white" transform="translate(2309 300)"/>
+</clipPath>
+<clipPath id="clip61_0_1">
+<rect width="70" height="21" fill="white" transform="translate(2569 301)"/>
+</clipPath>
+<clipPath id="clip62_0_1">
+<rect width="330" height="24" fill="white" transform="translate(2309 352)"/>
+</clipPath>
+<clipPath id="clip63_0_1">
+<rect width="330" height="27.5" fill="white" transform="translate(2309 405)"/>
+</clipPath>
+<clipPath id="clip64_0_1">
+<rect width="82" height="27.5" fill="white" transform="translate(2557 405)"/>
+</clipPath>
+<clipPath id="clip65_0_1">
+<rect width="60" height="27.5" fill="white" transform="translate(2557 405)"/>
+</clipPath>
+<clipPath id="clip66_0_1">
+<rect width="330" height="44" fill="white" transform="translate(2309 461.5)"/>
+</clipPath>
+<clipPath id="clip67_0_1">
+<rect width="362" height="74" fill="white" transform="translate(2292 970)"/>
+</clipPath>
+<clipPath id="clip68_0_1">
+<rect width="362" height="324.5" fill="white" transform="translate(84 1206)"/>
+</clipPath>
+<clipPath id="clip69_0_1">
+<rect width="330" height="23" fill="white" transform="translate(101 1276)"/>
+</clipPath>
+<clipPath id="clip70_0_1">
+<rect width="70" height="21" fill="white" transform="translate(361 1277)"/>
+</clipPath>
+<clipPath id="clip71_0_1">
+<rect width="330" height="24" fill="white" transform="translate(101 1328)"/>
+</clipPath>
+<clipPath id="clip72_0_1">
+<rect width="330" height="27.5" fill="white" transform="translate(101 1381)"/>
+</clipPath>
+<clipPath id="clip73_0_1">
+<rect width="82" height="27.5" fill="white" transform="translate(349 1381)"/>
+</clipPath>
+<clipPath id="clip74_0_1">
+<rect width="60" height="27.5" fill="white" transform="translate(349 1381)"/>
+</clipPath>
+<clipPath id="clip75_0_1">
+<rect width="330" height="44" fill="white" transform="translate(101 1437.5)"/>
+</clipPath>
+<clipPath id="clip76_0_1">
+<rect width="362" height="74" fill="white" transform="translate(84 1946)"/>
+</clipPath>
+<clipPath id="clip77_0_1">
+<rect width="196" height="21" fill="white" transform="translate(218 1508.5)"/>
+</clipPath>
+<clipPath id="clip78_0_1">
+<rect width="128" height="21" fill="white" transform="translate(218 1508.5)"/>
+</clipPath>
+<clipPath id="clip79_0_1">
+<rect width="196" height="21" fill="white" transform="translate(218 1554.5)"/>
+</clipPath>
+<clipPath id="clip80_0_1">
+<rect width="72" height="21" fill="white" transform="translate(218 1554.5)"/>
+</clipPath>
+<clipPath id="clip81_0_1">
+<rect width="20" height="20" fill="white" transform="translate(218 1555)"/>
+</clipPath>
+<clipPath id="clip82_0_1">
+<rect width="196" height="21" fill="white" transform="translate(218 1600.5)"/>
+</clipPath>
+<clipPath id="clip83_0_1">
+<rect width="72" height="21" fill="white" transform="translate(218 1600.5)"/>
+</clipPath>
+<clipPath id="clip84_0_1">
+<rect width="362" height="324.5" fill="white" transform="translate(508 1206)"/>
+</clipPath>
+<clipPath id="clip85_0_1">
+<rect width="330" height="23" fill="white" transform="translate(525 1276)"/>
+</clipPath>
+<clipPath id="clip86_0_1">
+<rect width="70" height="21" fill="white" transform="translate(785 1277)"/>
+</clipPath>
+<clipPath id="clip87_0_1">
+<rect width="330" height="24" fill="white" transform="translate(525 1328)"/>
+</clipPath>
+<clipPath id="clip88_0_1">
+<rect width="330" height="27.5" fill="white" transform="translate(525 1381)"/>
+</clipPath>
+<clipPath id="clip89_0_1">
+<rect width="82" height="27.5" fill="white" transform="translate(773 1381)"/>
+</clipPath>
+<clipPath id="clip90_0_1">
+<rect width="60" height="27.5" fill="white" transform="translate(773 1381)"/>
+</clipPath>
+<clipPath id="clip91_0_1">
+<rect width="330" height="44" fill="white" transform="translate(525 1437.5)"/>
+</clipPath>
+<clipPath id="clip92_0_1">
+<rect width="362" height="74" fill="white" transform="translate(508 1946)"/>
+</clipPath>
+<clipPath id="clip93_0_1">
+<rect width="196" height="21" fill="white" transform="translate(642 1508.5)"/>
+</clipPath>
+<clipPath id="clip94_0_1">
+<rect width="128" height="21" fill="white" transform="translate(642 1508.5)"/>
+</clipPath>
+<clipPath id="clip95_0_1">
+<rect width="196" height="21" fill="white" transform="translate(642 1554.5)"/>
+</clipPath>
+<clipPath id="clip96_0_1">
+<rect width="72" height="21" fill="white" transform="translate(642 1554.5)"/>
+</clipPath>
+<clipPath id="clip97_0_1">
+<rect width="20" height="20" fill="white" transform="translate(642 1555)"/>
+</clipPath>
+<clipPath id="clip98_0_1">
+<rect width="196" height="21" fill="white" transform="translate(642 1600.5)"/>
+</clipPath>
+<clipPath id="clip99_0_1">
+<rect width="72" height="21" fill="white" transform="translate(642 1600.5)"/>
+</clipPath>
+<clipPath id="clip100_0_1">
+<rect width="362" height="328.5" fill="white" transform="translate(976 1206)"/>
+</clipPath>
+<clipPath id="clip101_0_1">
+<rect width="330" height="23" fill="white" transform="translate(993 1276)"/>
+</clipPath>
+<clipPath id="clip102_0_1">
+<rect width="70" height="21" fill="white" transform="translate(1253 1277)"/>
+</clipPath>
+<clipPath id="clip103_0_1">
+<rect width="330" height="24" fill="white" transform="translate(993 1328)"/>
+</clipPath>
+<clipPath id="clip104_0_1">
+<rect width="330" height="31.5" fill="white" transform="translate(993 1381)"/>
+</clipPath>
+<clipPath id="clip105_0_1">
+<rect width="82" height="31.5" fill="white" transform="translate(1241 1381)"/>
+</clipPath>
+<clipPath id="clip106_0_1">
+<path d="M1241 1386C1241 1383.24 1243.24 1381 1246 1381H1296C1298.76 1381 1301 1383.24 1301 1386V1407.5C1301 1410.26 1298.76 1412.5 1296 1412.5H1246C1243.24 1412.5 1241 1410.26 1241 1407.5V1386Z" fill="white"/>
+</clipPath>
+<clipPath id="clip107_0_1">
+<rect width="330" height="44" fill="white" transform="translate(993 1441.5)"/>
+</clipPath>
+<clipPath id="clip108_0_1">
+<rect width="362" height="74" fill="white" transform="translate(976 1946)"/>
+</clipPath>
+<clipPath id="clip109_0_1">
+<rect width="362" height="328.5" fill="white" transform="translate(1400 1206)"/>
+</clipPath>
+<clipPath id="clip110_0_1">
+<rect width="330" height="23" fill="white" transform="translate(1417 1276)"/>
+</clipPath>
+<clipPath id="clip111_0_1">
+<rect width="70" height="21" fill="white" transform="translate(1677 1277)"/>
+</clipPath>
+<clipPath id="clip112_0_1">
+<rect width="330" height="24" fill="white" transform="translate(1417 1328)"/>
+</clipPath>
+<clipPath id="clip113_0_1">
+<rect width="330" height="31.5" fill="white" transform="translate(1417 1381)"/>
+</clipPath>
+<clipPath id="clip114_0_1">
+<rect width="82" height="31.5" fill="white" transform="translate(1665 1381)"/>
+</clipPath>
+<clipPath id="clip115_0_1">
+<path d="M1665 1386C1665 1383.24 1667.24 1381 1670 1381H1720C1722.76 1381 1725 1383.24 1725 1386V1407.5C1725 1410.26 1722.76 1412.5 1720 1412.5H1670C1667.24 1412.5 1665 1410.26 1665 1407.5V1386Z" fill="white"/>
+</clipPath>
+<clipPath id="clip116_0_1">
+<rect width="330" height="44" fill="white" transform="translate(1417 1441.5)"/>
+</clipPath>
+<clipPath id="clip117_0_1">
+<rect width="362" height="74" fill="white" transform="translate(1400 1946)"/>
+</clipPath>
+<clipPath id="clip118_0_1">
+<rect width="362" height="359.5" fill="white" transform="translate(1868 1206)"/>
+</clipPath>
+<clipPath id="clip119_0_1">
+<rect width="330" height="23" fill="white" transform="translate(1885 1276)"/>
+</clipPath>
+<clipPath id="clip120_0_1">
+<rect width="70" height="21" fill="white" transform="translate(2145 1277)"/>
+</clipPath>
+<clipPath id="clip121_0_1">
+<rect width="330" height="24" fill="white" transform="translate(1885 1328)"/>
+</clipPath>
+<clipPath id="clip122_0_1">
+<rect width="330" height="27.5" fill="white" transform="translate(1885 1381)"/>
+</clipPath>
+<clipPath id="clip123_0_1">
+<rect width="82" height="27.5" fill="white" transform="translate(2133 1381)"/>
+</clipPath>
+<clipPath id="clip124_0_1">
+<rect width="60" height="27.5" fill="white" transform="translate(2133 1381)"/>
+</clipPath>
+<clipPath id="clip125_0_1">
+<rect width="330" height="44" fill="white" transform="translate(1885 1437.5)"/>
+</clipPath>
+<clipPath id="clip126_0_1">
+<rect width="362" height="74" fill="white" transform="translate(1868 1946)"/>
+</clipPath>
+<clipPath id="clip127_0_1">
+<rect width="362" height="359.5" fill="white" transform="translate(2292 1206)"/>
+</clipPath>
+<clipPath id="clip128_0_1">
+<rect width="330" height="23" fill="white" transform="translate(2309 1276)"/>
+</clipPath>
+<clipPath id="clip129_0_1">
+<rect width="70" height="21" fill="white" transform="translate(2569 1277)"/>
+</clipPath>
+<clipPath id="clip130_0_1">
+<rect width="330" height="24" fill="white" transform="translate(2309 1328)"/>
+</clipPath>
+<clipPath id="clip131_0_1">
+<rect width="330" height="27.5" fill="white" transform="translate(2309 1381)"/>
+</clipPath>
+<clipPath id="clip132_0_1">
+<rect width="82" height="27.5" fill="white" transform="translate(2557 1381)"/>
+</clipPath>
+<clipPath id="clip133_0_1">
+<rect width="60" height="27.5" fill="white" transform="translate(2557 1381)"/>
+</clipPath>
+<clipPath id="clip134_0_1">
+<rect width="330" height="44" fill="white" transform="translate(2309 1437.5)"/>
+</clipPath>
+<clipPath id="clip135_0_1">
+<rect width="362" height="74" fill="white" transform="translate(2292 1946)"/>
+</clipPath>
+<clipPath id="clip136_0_1">
+<rect width="362" height="359.5" fill="white" transform="translate(84 2182)"/>
+</clipPath>
+<clipPath id="clip137_0_1">
+<rect width="330" height="23" fill="white" transform="translate(101 2252)"/>
+</clipPath>
+<clipPath id="clip138_0_1">
+<rect width="70" height="21" fill="white" transform="translate(361 2253)"/>
+</clipPath>
+<clipPath id="clip139_0_1">
+<rect width="330" height="24" fill="white" transform="translate(101 2304)"/>
+</clipPath>
+<clipPath id="clip140_0_1">
+<rect width="330" height="27.5" fill="white" transform="translate(101 2357)"/>
+</clipPath>
+<clipPath id="clip141_0_1">
+<rect width="82" height="27.5" fill="white" transform="translate(349 2357)"/>
+</clipPath>
+<clipPath id="clip142_0_1">
+<rect width="60" height="27.5" fill="white" transform="translate(349 2357)"/>
+</clipPath>
+<clipPath id="clip143_0_1">
+<rect width="330" height="44" fill="white" transform="translate(101 2413.5)"/>
+</clipPath>
+<clipPath id="clip144_0_1">
+<rect width="362" height="74" fill="white" transform="translate(84 2922)"/>
+</clipPath>
+<clipPath id="clip145_0_1">
+<rect width="362" height="359.5" fill="white" transform="translate(508 2182)"/>
+</clipPath>
+<clipPath id="clip146_0_1">
+<rect width="330" height="23" fill="white" transform="translate(525 2252)"/>
+</clipPath>
+<clipPath id="clip147_0_1">
+<rect width="70" height="21" fill="white" transform="translate(785 2253)"/>
+</clipPath>
+<clipPath id="clip148_0_1">
+<rect width="330" height="24" fill="white" transform="translate(525 2304)"/>
+</clipPath>
+<clipPath id="clip149_0_1">
+<rect width="330" height="27.5" fill="white" transform="translate(525 2357)"/>
+</clipPath>
+<clipPath id="clip150_0_1">
+<rect width="82" height="27.5" fill="white" transform="translate(773 2357)"/>
+</clipPath>
+<clipPath id="clip151_0_1">
+<rect width="60" height="27.5" fill="white" transform="translate(773 2357)"/>
+</clipPath>
+<clipPath id="clip152_0_1">
+<rect width="330" height="44" fill="white" transform="translate(525 2413.5)"/>
+</clipPath>
+<clipPath id="clip153_0_1">
+<rect width="362" height="74" fill="white" transform="translate(508 2922)"/>
+</clipPath>
+<clipPath id="clip154_0_1">
+<rect width="362" height="410.5" fill="white" transform="translate(976 2182)"/>
+</clipPath>
+<clipPath id="clip155_0_1">
+<rect width="330" height="23" fill="white" transform="translate(993 2338)"/>
+</clipPath>
+<clipPath id="clip156_0_1">
+<rect width="70" height="21" fill="white" transform="translate(1253 2339)"/>
+</clipPath>
+<clipPath id="clip157_0_1">
+<rect width="330" height="24" fill="white" transform="translate(993 2390)"/>
+</clipPath>
+<clipPath id="clip158_0_1">
+<rect width="330" height="27.5" fill="white" transform="translate(993 2443)"/>
+</clipPath>
+<clipPath id="clip159_0_1">
+<rect width="82" height="27.5" fill="white" transform="translate(1241 2443)"/>
+</clipPath>
+<clipPath id="clip160_0_1">
+<rect width="60" height="27.5" fill="white" transform="translate(1241 2443)"/>
+</clipPath>
+<clipPath id="clip161_0_1">
+<rect width="330" height="44" fill="white" transform="translate(993 2499.5)"/>
+</clipPath>
+<clipPath id="clip162_0_1">
+<rect width="362" height="74" fill="white" transform="translate(976 2922)"/>
+</clipPath>
+<clipPath id="clip163_0_1">
+<rect width="362" height="410.5" fill="white" transform="translate(1400 2182)"/>
+</clipPath>
+<clipPath id="clip164_0_1">
+<rect width="330" height="23" fill="white" transform="translate(1417 2338)"/>
+</clipPath>
+<clipPath id="clip165_0_1">
+<rect width="70" height="21" fill="white" transform="translate(1677 2339)"/>
+</clipPath>
+<clipPath id="clip166_0_1">
+<rect width="330" height="24" fill="white" transform="translate(1417 2390)"/>
+</clipPath>
+<clipPath id="clip167_0_1">
+<rect width="330" height="27.5" fill="white" transform="translate(1417 2443)"/>
+</clipPath>
+<clipPath id="clip168_0_1">
+<rect width="82" height="27.5" fill="white" transform="translate(1665 2443)"/>
+</clipPath>
+<clipPath id="clip169_0_1">
+<rect width="60" height="27.5" fill="white" transform="translate(1665 2443)"/>
+</clipPath>
+<clipPath id="clip170_0_1">
+<rect width="330" height="44" fill="white" transform="translate(1417 2499.5)"/>
+</clipPath>
+<clipPath id="clip171_0_1">
+<rect width="362" height="74" fill="white" transform="translate(1400 2922)"/>
+</clipPath>
+</defs>
+</svg>
+    </div>
+  </main>
+  <script>
+    const zoom = document.querySelector("#handoff-zoom");
+    const canvas = document.querySelector("#handoff-canvas");
+
+    zoom.addEventListener("change", () => {
+      const width = zoom.value === "fit" ? "100%" : `${2756 * Number(zoom.value)}px`;
+      canvas.style.setProperty("--drawing-width", width);
+    });
+  </script>
+</body>
+</html>

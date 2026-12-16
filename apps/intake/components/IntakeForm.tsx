@@ -123,7 +123,7 @@ export default function IntakeForm({ open, onClose }: IntakeFormProps) {
         aria-modal="true"
         aria-labelledby="intake-form-title"
         onClick={(event) => event.stopPropagation()}
-        className={`mx-auto flex max-h-[90dvh] w-full flex-col rounded-t-radius-30 border-t border-[rgba(244,238,229,0.09)] bg-bg-base px-space-20 pt-space-22 pb-[max(34px,env(safe-area-inset-bottom))] transition-transform duration-[240ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] min-[600px]:max-w-[420px] ${open ? "translate-y-0" : "translate-y-full"}`}
+        className={`mx-auto flex max-h-[90dvh] w-full flex-col rounded-t-radius-30 border-t border-border-subtle bg-bg-base px-space-20 pt-space-22 pb-[max(34px,env(safe-area-inset-bottom))] transition-transform duration-[240ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] min-[600px]:max-w-[420px] ${open ? "translate-y-0" : "translate-y-full"}`}
       >
         <span aria-hidden="true" className="mb-space-20 h-space-4 w-11 shrink-0 self-center rounded-radius-99 bg-border-strong" />
         <div className="mb-space-20 flex shrink-0 items-baseline justify-between">
@@ -133,7 +133,7 @@ export default function IntakeForm({ open, onClose }: IntakeFormProps) {
 
         <div className="min-h-0 flex-1 overflow-y-auto">
           {broken && (
-            <p role="alert" className="mb-space-16 rounded-radius-16 border border-danger bg-surface-card p-space-16 text-size-14">
+            <p role="alert" className="mb-space-16 rounded-radius-16 border border-danger bg-danger-soft p-space-16 text-size-14 text-danger">
               記録または設定を読み込めませんでした。データを確認できないため、追加を停止しています。
             </p>
           )}
@@ -147,10 +147,10 @@ export default function IntakeForm({ open, onClose }: IntakeFormProps) {
                   aria-pressed={selected}
                   disabled={broken}
                   onClick={() => selectPreset(preset.id, preset.caffeineMg)}
-                  className={`flex flex-col gap-space-6 rounded-radius-18 px-[12px] py-space-14 text-left disabled:opacity-50 ${focus} ${selected ? "border-[1.5px] border-accent bg-accent-soft" : "border border-border-subtle bg-surface-card"}`}
+                  className={`flex min-w-0 flex-col gap-space-6 rounded-radius-14 border px-space-10 py-space-8 text-left disabled:opacity-50 ${focus} ${selected ? "border-accent bg-accent-soft inset-ring-1 inset-ring-accent" : "border-border-subtle bg-surface-card"}`}
                 >
-                  <span className="break-words text-size-14 font-medium">{preset.name}</span>
-                  <span className={`font-mono text-size-12 ${selected ? "text-accent" : "text-text-tertiary"}`}>{displayMg(preset.caffeineMg)}mg</span>
+                  <span className="text-size-14 font-medium wrap-anywhere">{preset.name}</span>
+                  <span className={`mt-auto font-mono text-size-12 ${selected ? "text-accent" : "text-text-tertiary"}`}>{displayMg(preset.caffeineMg)}mg</span>
                 </button>
               );
             })}
@@ -236,7 +236,7 @@ export default function IntakeForm({ open, onClose }: IntakeFormProps) {
           type="button"
           disabled={broken}
           onClick={handleSubmit}
-          className={`mt-space-16 w-full shrink-0 rounded-radius-18 bg-accent p-[18px] text-center text-size-17 font-semibold text-bg-base disabled:opacity-50 ${focus}`}
+          className={`mt-space-16 w-full shrink-0 rounded-radius-18 bg-accent p-[18px] text-center text-size-17 font-semibold text-on-accent disabled:opacity-50 ${focus}`}
         >記録する</button>
       </div>
     </div>

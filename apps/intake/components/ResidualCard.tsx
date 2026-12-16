@@ -31,9 +31,9 @@ const CURVE_END_HOUR = 26;
 const CURVE_INTERVAL_MINUTES = 5;
 
 const VB_WIDTH = 320;
-const VB_HEIGHT = 150;
-const CHART_TOP = 14;
-const CHART_BOTTOM = 142;
+const CHART_TOP = 18;
+const CHART_BOTTOM = 178;
+const LABEL_GAP = 5;
 const HEADROOM = 1.15;
 
 export interface ResidualCardProps {
@@ -45,7 +45,7 @@ export interface ResidualCardProps {
   onClose: () => void;
 }
 
-/** 体内残量の詳細ビュー。全画面オーバーレイとしてIntakeFormと同じ開閉契約で提供する。 */
+/** 体内残量の詳細をボトムシートで表示する。 */
 export default function ResidualCard({ open, onClose, now: suppliedNow }: ResidualCardProps) {
   const intake = useIntakeRecords();
   const preferences = useSettings();
@@ -102,25 +102,26 @@ export default function ResidualCard({ open, onClose, now: suppliedNow }: Residu
       role="presentation"
       aria-hidden={!open}
       inert={!open}
-      className={`fixed inset-0 z-50 bg-bg-overlay transition-opacity duration-[240ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      className={`fixed inset-0 z-50 flex flex-col justify-end bg-bg-overlay transition-opacity duration-[240ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="residual-card-title"
-        className={`mx-auto flex h-full w-full flex-col bg-bg-base px-space-20 pt-[max(60px,env(safe-area-inset-top))] pb-[max(34px,env(safe-area-inset-bottom))] transition-transform duration-[240ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] min-[600px]:max-w-[420px] ${open ? "translate-y-0" : "translate-y-full"}`}
+        className={`mx-auto flex max-h-[92dvh] min-h-[min(60dvh,480px)] w-full flex-col rounded-t-radius-30 border-t border-border-subtle bg-bg-base px-space-20 pt-space-20 pb-[max(22px,env(safe-area-inset-bottom))] transition-transform duration-[240ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none min-[600px]:max-w-[420px] ${open ? "translate-y-0" : "translate-y-full"}`}
       >
-        <header className="mb-space-24 flex shrink-0 items-center justify-between">
-          <div className="-ml-space-6 flex items-center gap-space-8">
-            <button type="button" onClick={onClose} aria-label="戻る" className={`flex size-[34px] items-center justify-center rounded-radius-99 text-size-22 text-text-tertiary ${focus}`}>←</button>
-            <h1 id="residual-card-title" className="text-size-26 font-semibold tracking-[-0.01em]">体内残量</h1>
+        <span aria-hidden="true" className="mb-space-12 h-space-4 w-11 shrink-0 self-center rounded-radius-99 bg-border-strong" />
+        <header className="mb-space-24 flex shrink-0 flex-wrap items-center justify-between gap-space-8">
+          <h1 id="residual-card-title" className="text-size-26 font-semibold tracking-[-0.01em]">体内残量</h1>
+          <div className="flex items-center gap-space-14">
+            <span className="font-mono text-size-13 text-text-tertiary">半減期 {HALF_LIFE_HOURS.toFixed(1)}h</span>
+            <button type="button" onClick={onClose} className={`min-h-11 rounded-radius-5 text-size-15 text-text-tertiary ${focus}`}>閉じる</button>
           </div>
-          <span className="font-mono text-size-13 text-text-tertiary">半減期 {HALF_LIFE_HOURS.toFixed(1)}h</span>
         </header>
 
         <div className="min-h-0 flex-1 overflow-y-auto">
           {broken ? (
-            <p role="alert" className="rounded-radius-18 border border-danger bg-surface-card p-space-16 text-size-14">
+            <p role="alert" className="rounded-radius-18 border border-danger bg-danger-soft p-space-16 text-size-14 text-danger">
               記録または設定を読み込めませんでした。データを確認できないため、詳細を表示できません。再読み込みしてお試しください。
             </p>
           ) : loading ? (
@@ -138,31 +139,24 @@ export default function ResidualCard({ open, onClose, now: suppliedNow }: Residu
               )}
 
               <div className="rounded-radius-22 border border-border-subtle bg-surface-card px-space-16 pb-[12px] pt-[18px]">
-                <svg viewBox={`0 0 ${VB_WIDTH} ${VB_HEIGHT}`} width="100%" height="170" style={{ display: "block", overflow: "visible" }}>
+                <svg viewBox={`0 0 ${VB_WIDTH} ${CHART_BOTTOM}`} className="block h-auto w-full overflow-visible font-mono">
                   <defs>
                     <linearGradient id="residual-curve-fill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#E8913F" stopOpacity="0.28" />
-                      <stop offset="100%" stopColor="#E8913F" stopOpacity="0" />
+                      <stop offset="0%" stopColor="var(--color-accent)" stopOpacity="0.28" />
+                      <stop offset="100%" stopColor="var(--color-accent)" stopOpacity="0" />
                     </linearGradient>
                   </defs>
 
-                  <line x1={0} y1={limitY} x2={VB_WIDTH} y2={limitY} stroke="rgba(210,96,63,0.4)" strokeWidth={1} strokeDasharray="4 5" />
-                  <text x={VB_WIDTH} y={limitY - 6} textAnchor="end" fill="#D2603F" fontSize={10} fontFamily="IBM Plex Mono, monospace">上限 {displayMg(settings.dailyLimitMg)}mg</text>
-
                   {areaPath && <path d={areaPath} fill="url(#residual-curve-fill)" />}
-                  {linePath && <path d={linePath} fill="none" stroke="#E8913F" strokeWidth={2.2} strokeLinejoin="round" />}
+                  <line x1={0} y1={limitY} x2={VB_WIDTH} y2={limitY} stroke="var(--color-danger)" strokeWidth={1} strokeDasharray="4 5" />
+                  {bedtimeX !== null && <line x1={bedtimeX} y1={CHART_TOP} x2={bedtimeX} y2={CHART_BOTTOM} stroke="var(--color-sleep)" strokeWidth={1} />}
+                  {nowX !== null && <line x1={nowX} y1={CHART_TOP} x2={nowX} y2={CHART_BOTTOM} stroke="var(--color-chart-marker)" strokeWidth={1} strokeDasharray="3 4" />}
+                  {linePath && <path d={linePath} fill="none" stroke="var(--color-accent)" strokeWidth={2.2} strokeLinejoin="round" />}
+                  {nowX !== null && <circle cx={nowX} cy={mapY(current)} r={4.5} fill="var(--color-accent)" stroke="var(--color-surface-card)" strokeWidth={1.5} />}
 
-                  {nowX !== null && (
-                    <>
-                      <line x1={nowX} y1={0} x2={nowX} y2={VB_HEIGHT} stroke="rgba(244,238,229,0.22)" strokeWidth={1} strokeDasharray="3 4" />
-                      <circle cx={nowX} cy={mapY(current)} r={5} fill="#E8913F" stroke="#221C16" strokeWidth={2.5} />
-                    </>
-                  )}
+                  <text x={0} y={limitY - LABEL_GAP} fill="var(--color-danger)" fontSize={11}>上限 {displayMg(settings.dailyLimitMg)}mg</text>
                   {bedtimeX !== null && (
-                    <>
-                      <line x1={bedtimeX} y1={0} x2={bedtimeX} y2={VB_HEIGHT} stroke="rgba(122,160,190,0.45)" strokeWidth={1} />
-                      <text x={bedtimeX} y={10} textAnchor={bedtimeX > VB_WIDTH - 30 ? "end" : bedtimeX < 30 ? "start" : "middle"} fill="#7AA0BE" fontSize={10} fontFamily="IBM Plex Mono, monospace">就寝 {settings.bedtime}</text>
-                    </>
+                    <text x={bedtimeX} y={CHART_TOP - LABEL_GAP} textAnchor={bedtimeX > VB_WIDTH - 32 ? "end" : bedtimeX < 32 ? "start" : "middle"} fill="var(--color-sleep)" fontSize={11}>就寝 {settings.bedtime}</text>
                   )}
                 </svg>
                 <div className="flex justify-between pt-space-6 font-mono text-size-11 text-text-quaternary">
