@@ -213,9 +213,9 @@ HTML/インラインスタイルはそのまま流用せず、Next.js（App Rout
 - 詳細な実施環境、確認結果、未検証事項は `docs/evidence/comprehensive-qa/README.md` に記録した。
 
 ## フェーズ7: デプロイ
-- [ ] GitHubリポジトリへプッシュ
-- [ ] Vercelプロジェクトの作成・連携
-- [ ] 本番環境での動作確認
+- [x] GitHubリポジトリへプッシュ
+- [x] Vercelプロジェクトの作成・連携
+- [x] 本番環境での動作確認
 
 ## フェーズ8: 飲み物マスタサービス（[#48](https://github.com/hopes-ai-club/caffeineIntakeHistory/issues/48)）
 
