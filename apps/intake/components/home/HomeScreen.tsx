@@ -149,7 +149,7 @@ export default function HomeScreen() {
         {now && <time dateTime={now.toISOString()} className="font-mono text-size-13 text-text-tertiary">{formatDateLabel(now)}</time>}
       </header>
       {failed ? (
-        <p role="alert" className="rounded-radius-18 border border-danger bg-surface-card p-space-16 text-size-14">
+        <p role="alert" className="rounded-radius-18 border border-danger bg-danger-soft p-space-16 text-size-14 text-danger">
           {intake.error === "write-failed" ? "記録を保存できませんでした。" : "記録または設定を読み込めませんでした。"}
           データを確認できないため、追加を停止しています。再読み込みしてお試しください。
         </p>
@@ -161,7 +161,7 @@ export default function HomeScreen() {
               <span className="pb-space-5 text-[16px] text-text-tertiary">/ {displayMg(limit)} mg</span>
             </div>
             <div role="progressbar" aria-label="今日の摂取上限に対する割合" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-valuetext={`${displayMg(total)} mg / ${displayMg(limit)} mg`}
-              className="h-space-8 overflow-hidden rounded-radius-99 bg-text-primary/[0.09]">
+              className="h-space-8 overflow-hidden rounded-radius-99 bg-chart-track">
               <div className={`h-full rounded-radius-99 transition-[width,background-color] duration-180 motion-reduce:transition-none ${reached ? "bg-danger" : "bg-accent"}`} style={{ width: `${progress}%` }} />
             </div>
             <div className="flex flex-wrap justify-between gap-space-8 text-size-14 text-text-secondary">
@@ -175,7 +175,7 @@ export default function HomeScreen() {
             <section
               aria-label="カフェイン摂取量のお知らせ"
               role="status"
-              className={`mt-space-14 rounded-radius-18 border px-space-16 py-space-14 text-size-14 ${warningStatus === "exceeded" ? "border-danger/50 bg-danger/[0.10]" : "border-accent/40 bg-accent/[0.10]"}`}
+              className={`mt-space-14 rounded-radius-16 border p-space-14 text-size-14 ${warningStatus === "exceeded" ? "border-danger bg-danger-soft" : "border-accent bg-accent-soft"}`}
             >
               <p className={`font-medium ${warningStatus === "exceeded" ? "text-danger" : "text-accent"}`}>
                 {LIMIT_WARNING_COPY[warningStatus].title}
@@ -184,8 +184,7 @@ export default function HomeScreen() {
             </section>
           )}
           <ResidualSummary records={intake.records} now={now!} dailyLimitMg={limit} triggerRef={residualTriggerRef} onOpen={() => setResidualOpen(true)} />
-          <section aria-label="最後の1杯の目安" className="mt-space-14 flex items-start gap-space-12 rounded-radius-18 border border-accent/30 bg-accent/[0.10] px-space-16 py-space-14 text-size-14 text-[#EBD9C4]">
-            <span aria-hidden="true" className="mt-space-5 size-space-8 shrink-0 rounded-radius-99 bg-accent" />
+          <section aria-label="最後の1杯の目安" className="mt-space-14 rounded-radius-18 border border-border-subtle bg-accent-soft px-space-16 py-space-14 text-size-14 text-banner-text">
             <p>
               {cutoff?.status === "available" ? <><span className="font-mono">{preferences.settings.bedtime}</span>に就寝する場合は、最後の1杯を<span className="font-mono">{formatTime(cutoff.cutoff)}</span>までに摂取するのがおすすめです</> : cutoff && unavailableCutoffMessage(cutoff, limit)}
               <span className="mt-space-4 block text-size-12 text-text-secondary">この目安は、これから90mgのカフェインを摂取した場合と、就寝時の目標カフェイン残量を50mgとする前提で計算しています。医学的な安全性を保証するものではありません。</span>
@@ -212,17 +211,21 @@ export default function HomeScreen() {
       )}
       <div className="mt-auto pt-space-14">
         {notice && (!notice.ok || !failed) && <p role={notice.ok ? "status" : "alert"} className={`mb-space-10 break-words text-size-14 ${notice.ok ? "text-text-secondary" : "text-danger"}`}>{notice.text}</p>}
-        <div aria-label="クイック追加" className="flex items-center gap-space-10 pb-[12px]">
-          <div className="flex min-w-0 flex-1 flex-wrap gap-space-8">
+        <div className="flex items-center gap-space-10 pb-[12px]">
+          <div
+            role={candidates.length > 0 ? "group" : undefined}
+            aria-label={candidates.length > 0 ? "クイック追加" : undefined}
+            className="flex min-w-0 flex-1 flex-wrap gap-space-8"
+          >
             {candidates.map(candidate => (
               <button key={candidate.presetId === null ? `manual:${candidate.name}` : `preset:${candidate.presetId}`} type="button" onClick={() => quickAdd(candidate)}
                 aria-label={`${candidate.name} ${displayMg(candidate.caffeineMg)}mgを追加`}
-                className={`max-w-full rounded-radius-99 border border-text-primary/[0.09] bg-surface-chip px-space-14 py-[11px] text-left text-size-14 ${focus}`}>
+                className={`max-w-full rounded-radius-99 border border-border-subtle bg-surface-chip px-space-14 py-[11px] text-left text-size-14 ${focus}`}>
                 <span className="break-words">{candidate.name}</span>{" "}<span className="inline-block font-mono text-text-tertiary">{displayMg(candidate.caffeineMg)}mg</span>
               </button>
             ))}
           </div>
-          <button ref={fabRef} type="button" disabled={!ready} onClick={() => { if (ready) setFormOpen(true); }} aria-label="記録を追加" className={`flex size-[52px] shrink-0 items-center justify-center rounded-radius-99 bg-accent text-[28px] font-medium text-bg-base disabled:opacity-50 ${focus}`}>+</button>
+          <button ref={fabRef} type="button" disabled={!ready} onClick={() => { if (ready) setFormOpen(true); }} aria-label="記録を追加" className={`flex size-[52px] shrink-0 items-center justify-center rounded-radius-99 bg-accent text-[28px] font-medium text-on-accent disabled:opacity-50 ${focus}`}>+</button>
         </div>
         <TabBar />
       </div>

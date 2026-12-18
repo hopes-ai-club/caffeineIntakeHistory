@@ -2,9 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { join } from "node:path";
+import { runInNewContext } from "node:vm";
 
 const require = createRequire(import.meta.url);
 const load = (path) => require(join(process.env.LOGIC_BUILD_DIR, path));
+const appearance = load("lib/appearance.js");
 const caffeine = load("lib/caffeine.js");
 const datetime = load("lib/datetime.js");
 const history = load("lib/history.js");
@@ -23,6 +25,40 @@ const memory = () => {
   const values = new Map();
   return { getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };
 };
+
+test("appearance bootstrap applies a saved override before hydration and ignores invalid or unavailable storage", () => {
+  for (const [value, expected] of [
+    ["light", "light"], ["dark", "dark"], [null, "system"], ["unsupported", "system"],
+    [new Error("storage denied"), "system"],
+  ]) {
+    const attributes = new Map();
+    const head = [];
+    const keys = [];
+    runInNewContext(appearance.appearanceBootstrap, {
+      localStorage: { getItem(key) {
+        keys.push(key);
+        if (value instanceof Error) throw value;
+        return value;
+      } },
+      document: {
+        documentElement: { setAttribute: (key, selected) => attributes.set(key, selected) },
+        createElement: () => ({}),
+        head: { prepend: (node) => head.unshift(node) },
+      },
+    });
+
+    assert.deepEqual(keys, [appearance.APPEARANCE_KEY]);
+    assert.equal(appearance.parseAppearance(value instanceof Error ? null : value), expected);
+    if (expected === "system") {
+      assert.equal(attributes.has("data-theme"), false);
+      assert.equal(head.length, 0);
+    } else {
+      assert.equal(attributes.get("data-theme"), expected);
+      assert.equal(head[0].name, "theme-color");
+      assert.equal(head[0].content, appearance.THEME_COLORS[expected]);
+    }
+  }
+});
 
 test("10 immutable presets have stable unique IDs, serving sizes and positive amounts", () => {
   assert.equal(PRESETS.length, 10);

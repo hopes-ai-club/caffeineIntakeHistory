@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import TabBar from "@/components/TabBar";
+import AppearanceMenu from "@/components/settings/AppearanceMenu";
 import { useSettings } from "@/hooks/useSettings";
 import { HALF_LIFE_HOURS } from "@/lib/caffeine";
 import { isBedtime } from "@/lib/datetime";
@@ -49,13 +50,13 @@ export default function SettingsScreen() {
       </header>
 
       {broken && (
-        <p role="alert" className="mb-space-16 rounded-radius-16 border border-danger bg-surface-card p-space-16 text-size-14">
+        <p role="alert" className="mb-space-16 rounded-radius-16 border border-danger bg-danger-soft p-space-16 text-size-14 text-danger">
           設定を読み込めませんでした。既定値を表示しています。保存はできません。
         </p>
       )}
 
-      <div className="overflow-hidden rounded-radius-22 border border-border-subtle bg-surface-card">
-        <div className="flex items-center justify-between gap-space-10 px-space-16 py-space-16">
+      <div className="rounded-radius-22 border border-border-subtle bg-surface-card px-space-16">
+        <div className="flex items-center justify-between gap-space-10 py-space-14">
           <label htmlFor="settings-bedtime" className="text-size-15 text-text-secondary">就寝時刻</label>
           <input
             id="settings-bedtime"
@@ -67,12 +68,12 @@ export default function SettingsScreen() {
           />
         </div>
 
-        <div className="flex items-center justify-between gap-space-10 border-t border-border-subtle px-space-16 py-space-16">
+        <div className="flex items-center justify-between gap-space-10 border-t border-border-subtle py-space-14">
           <span className="text-size-15 text-text-secondary">半減期モデル</span>
           <span className="font-mono text-size-16 text-text-quaternary">固定 {HALF_LIFE_HOURS.toFixed(1)}h</span>
         </div>
 
-        <div className="flex items-center justify-between gap-space-10 border-t border-border-subtle px-space-16 py-space-16">
+        <div className="flex items-center justify-between gap-space-10 border-t border-border-subtle py-space-14">
           <label htmlFor="settings-daily-limit" className="text-size-15 text-text-secondary">1日の摂取上限</label>
           <div className="flex items-baseline gap-space-4">
             <input
@@ -91,6 +92,7 @@ export default function SettingsScreen() {
             <span className="font-mono text-size-13 text-text-tertiary">mg</span>
           </div>
         </div>
+        <AppearanceMenu />
       </div>
       <p className="mt-space-10 text-size-12 text-text-quaternary">半減期モデルは要件どおりの固定値のため変更できません。</p>
       {limitError && <p role="alert" className="mt-space-10 text-size-14 text-danger">{limitError}</p>}
