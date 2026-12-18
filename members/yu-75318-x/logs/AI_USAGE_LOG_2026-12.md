@@ -49,3 +49,22 @@
 | 根拠コミット | `663dfe1` — docs(intake): add appearance design guide<br>`1c6805e` — feat(intake): add light and dark appearance modes<br>`70166c9` — fix(intake): expose named control groups<br>`23f80c8` — docs(intake): add light and dark screenshot evidence |
 | Issue | [#39](https://github.com/hopes-ai-club/caffeineIntakeHistory/issues/39) |
 | Pull Request | [#71 — Issue #39 外観デザインガイドとライト／ダーク切り替えを追加](https://github.com/hopes-ai-club/caffeineIntakeHistory/pull/71) |
+
+### 2026-12-18 — 飲み物マスタサービスの設計書基盤作成
+
+| 項目 | 内容 |
+|---|---|
+| 日付 | 2026-12-18 |
+| 工程 | 調査／設計／文書化 |
+| ツール | Codex |
+| タスク概要 | Issue #48の決定事項と#49〜#58の検討項目、#68の管理システム設計書作成に向けた要件を整理した。 `apps/master/docs/` にシステム概要と6分野の設計書を作成し、決定済み事項・未決定事項・詳細設計・関連Issueを記載する共通テンプレートと、設計書の追加・分割方法を整備した。通常作業をコミット・pushし、PR #72を作成した。 |
+| 採用状況 | 採用。ユーザー確認済みの7ファイル構成、共通テンプレート、設計書の追加・分割方針をPRに反映した。 |
+| プロンプトの要点 | #48とサブIssueから最低限必要な設計書の構成を検討し、構成の承認後に配置する。追加設計書用のテンプレートと、内容に応じて同名ディレクトリへ分割する運用方針・構成例を記載する。PR作成後に、そのURLをAI活用ログへ記録する。 |
+| 手戻り・誤り | 初期案では設計書の配置先を `apps/master/design/` としていたが、ユーザーの指摘を受け、UIデザイン資料とシステム設計書の役割に合わせて `apps/master/docs/` に変更した。 |
+| 所要時間 | 1h |
+| 学び | 既存の決定事項と未決定事項を区別し、設計論点を対応するIssueと設計書に結び付けることで、AIが設計を進める際の重複や矛盾を防ぎやすくなる。共通テンプレートと分割方針を事前に定めると、設計書を段階的に拡張できる。 |
+| 実施した検証 | `CLAUDE.md`、`TODO.md`、#48〜#58・#68を確認し、7つの設計書と共通テンプレートの見出し、Markdown構文、ローカルリンク、関連Issue参照、差分チェックを検証した。通常作業のコミットと作業ブランチのpush、PR作成を確認した。 |
+| 未検証事項 | 各サブIssueの詳細設計、技術選定、実装は今後実施する。文書のみの変更のため、アプリのテスト・lint・型チェック・buildは未実施。 |
+| 根拠コミット | `5cb291b` — docs: add master service design documentation |
+| Issue | [#68 — マスタ管理システムの設計書を作成する](https://github.com/hopes-ai-club/caffeineIntakeHistory/issues/68)、[#48](https://github.com/hopes-ai-club/caffeineIntakeHistory/issues/48) |
+| Pull Request | [#72 — docs: 飲み物マスタサービスの設計書基盤を追加](https://github.com/hopes-ai-club/caffeineIntakeHistory/pull/72) |
